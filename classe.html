@@ -77,6 +77,21 @@ a{color:#3b6563}
 .aide span.t{display:flex;flex-direction:column;gap:2px}
 .aide small{font-size:13px;color:#5c6660}
 .aide[aria-checked=false] b{color:#6b746f;text-decoration:line-through;text-decoration-thickness:1px}
+.etape{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5c6660;margin:18px 0 8px}
+.sel{background:var(--pale);border-radius:16px;padding:14px;margin-bottom:6px}
+.sel .etape{margin-top:0}
+.sel.vide p{margin:0 0 10px;font-size:15px}
+.rac{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:0 0 12px;margin-bottom:10px;border-bottom:1px solid #17541b22}
+.rac>span{font-size:14px;font-weight:650}
+.tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.trow{display:flex;align-items:flex-start;gap:12px;background:white;border-radius:14px;padding:10px;box-shadow:0 1px 0 #17541b14}
+.trow img{width:72px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;flex:none}
+.tcol{flex:1;min-width:0}
+.ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.ttl b{color:var(--teal);font-size:16px}.ttl small{color:#5c6660;font-size:13px}
+.chip.mini{padding:5px 11px;font-size:14px;min-height:36px;justify-content:center}
+.chip[aria-pressed=mixed]{border-color:var(--teal);background:repeating-linear-gradient(135deg,#dfece6 0 6px,white 6px 12px);color:var(--teal)}
+.retire{flex:none;width:38px;height:38px;padding:0;border-radius:50%;font-size:16px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .quick button{font-size:14px;padding:6px 12px;min-height:38px}
 /* Code QR */
@@ -104,7 +119,7 @@ a{color:#3b6563}
 #tbi .close{position:absolute;top:16px;right:16px}
 footer{margin:24px 0;text-align:center}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.qrcard{position:static}}
-@media(max-width:520px){.brand{gap:12px}header p{font-size:15px}.card{padding:17px}.tiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+@media(max-width:520px){.trow img{display:none}.trow{position:relative}.ttl{padding-right:44px}.retire{position:absolute;top:8px;right:8px}.sel{padding:10px}.chip.mini{font-size:13px;padding:4px 9px;min-height:34px}.chips{gap:6px}.brand{gap:12px}header p{font-size:15px}.card{padding:17px}.tiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -141,8 +156,8 @@ footer{margin:24px 0;text-align:center}
   <p class="tconsigne">📷 Ouvre l’appareil photo de l’iPad et vise le code.</p>
 </dialog>
 
-<script src="js/catalogue.js?v=20261130genres"></script>
-<script src="js/classe.js?v=20261125l"></script>
+<script src="js/catalogue.js?v=20261130blocs"></script>
+<script src="js/classe.js?v=20261130blocs"></script>
 <script src="js/qrcode.js?v=20261125l"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -150,9 +165,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 let cfg = new URLSearchParams(location.search).has('classe') ? Classe.lire(new URLSearchParams(location.search)) : Classe.initial();
 
 /* Activités qu'une thématique peut offrir (même logique que le jeu; « Trie les noms »
-   n'apparaît que si le genre des mots de la thématique est indiqué). */
+   n'apparaît que si le genre des mots de la thématique est indiqué : TRI_THEMES). */
 function dispo(t) {
-  let m = t === 'genre' ? ['explore', 'sort'] : t === 'pluriel' || t === 'alphabet' ? ['explore'] : ['explore', 'find', 'choose', 'sort'];
+  let m = t === 'genre' ? ['explore', 'sort'] : t === 'pluriel' || t === 'alphabet' ? ['explore'] : ['explore', 'find', 'choose'];
+  if (TRI_THEMES.includes(t)) m.push('sort');
   (DEFIS[t] || []).forEach(d => m.push(d[0]));
   if (PLURIEL_THEMES.includes(t)) m.push('plur');
   if (cfg.mode === 'oral') m = m.filter(x => !WRITTEN_ONLY.includes(x));
@@ -165,14 +181,47 @@ function optionUtile(r, o) {
   return true;
 }
 
+/* ---------- Activités par thématique (jetons « thématique.activité » dans act) ---------- */
+const ACT = () => Classe.reglages().find(r => r.id === 'act');
+const actLabel = id => ((Classe.options(ACT()).find(o => o.id === id) || {}).label || id);
+const themeNom = id => ((THEMES.find(t => t.id === id) || {}).name || id);
+/* Activités cochées pour une thématique (toutes si rien n'est réglé) */
+function actsFor(t) {
+  let d = dispo(t), a = Classe.activites(cfg, t).filter(x => d.includes(x));
+  return a.length ? a : d;
+}
+/* Enregistre les activités d'une thématique; toutes cochées = aucun jeton */
+function setActs(t, list) {
+  let d = dispo(t);
+  cfg.act = cfg.act.filter(x => !x.startsWith(t + '.'));
+  list = d.filter(x => list.includes(x));
+  if (list.length && list.length < d.length) list.forEach(x => cfg.act.push(t + '.' + x));
+}
+/* Transforme d'anciennes activités communes en réglages par thématique avant une modification */
+function materialise() {
+  if (!cfg.themes.length || !cfg.act.some(x => !x.includes('.'))) return;
+  let m = {}; cfg.themes.forEach(t => m[t] = actsFor(t));
+  cfg.act = cfg.act.filter(x => x.includes('.'));
+  cfg.themes.forEach(t => setActs(t, m[t]));
+}
+function toggleAct(t, a) {
+  materialise();
+  let cur = actsFor(t);
+  if (cur.includes(a)) { if (cur.length === 1) return false; cur = cur.filter(x => x !== a); }
+  else cur.push(a);
+  setActs(t, cur); return true;
+}
+/* Raccourci : coche ou décoche une activité dans toutes les thématiques choisies */
+function toggleActPartout(a) {
+  materialise();
+  let cibles = cfg.themes.filter(t => dispo(t).includes(a)), tous = cibles.every(t => actsFor(t).includes(a));
+  cibles.forEach(t => { let cur = actsFor(t); cur = tous ? cur.filter(x => x !== a) : [...cur, a]; if (!cur.length) cur = [dispo(t)[0]]; setActs(t, cur); });
+}
+
 /* ---------- Rendu générique des réglages (un bloc par entrée de CLASSE_REGLAGES) ---------- */
 const RENDUS = {
   themes(r) {
-    let used = new Set(GROUPS.flatMap(g => g.ids)), rest = THEMES.filter(t => !used.has(t.id)).map(t => t.id);
-    let gs = rest.length ? [...GROUPS, { name: 'Autres thématiques', ids: rest }] : GROUPS;
-    return gs.map(g => `<div class="tgroup"><h3>${esc(g.name)}</h3><div class="tiles">${g.ids.map(id => THEMES.find(t => t.id === id)).filter(Boolean).map(t =>
-      `<button type="button" class="tile" data-r="${r.id}" data-v="${t.id}" aria-pressed="${cfg.themes.includes(t.id)}"><span class="art"><img src="img/themes/${t.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="tx">${t.innu ? `<b lang="moe">${esc(t.innu)}</b>` : ''}<i>${esc(t.name)}</i></span></button>`).join('')}</div></div>`).join('')
-      + `<div class="quick"><button type="button" data-clear="${r.id}">Tout décocher (toutes les thématiques)</button></div>`;
+    return blocActivites() + grilleThemes(r);
   },
   cases(r) {
     return `<div class="chips">${Classe.options(r).map(o => {
@@ -192,10 +241,35 @@ const RENDUS = {
   }
 };
 
+function grilleThemes(r) {
+    let used = new Set(GROUPS.flatMap(g => g.ids)), rest = THEMES.filter(t => !used.has(t.id)).map(t => t.id);
+    let gs = rest.length ? [...GROUPS, { name: 'Autres thématiques', ids: rest }] : GROUPS;
+    return `<h3 class="etape">${cfg.themes.length ? 'Ajouter ou retirer des thématiques' : 'Choisir des thématiques'}</h3>` + gs.map(g => `<div class="tgroup"><h3>${esc(g.name)}</h3><div class="tiles">${g.ids.map(id => THEMES.find(t => t.id === id)).filter(Boolean).map(t =>
+      `<button type="button" class="tile" data-r="${r.id}" data-v="${t.id}" aria-pressed="${cfg.themes.includes(t.id)}"><span class="art"><img src="img/themes/${t.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="tx">${t.innu ? `<b lang="moe">${esc(t.innu)}</b>` : ''}<i>${esc(t.name)}</i></span></button>`).join('')}</div></div>`).join('')
+      + `<div class="quick"><button type="button" data-clear="${r.id}">Retirer toutes les thématiques</button></div>`;
+}
+
+/* Haut du bloc 2 : ce qui est activé, thématique par thématique */
+function blocActivites() {
+  if (!cfg.themes.length) return `<div class="sel vide"><p><b>Aucune thématique choisie :</b> l’élève les voit toutes. Les activités cochées ici sont offertes partout (aucune cochée : toutes). Pour régler les activités d’une thématique en particulier, choisis-la plus bas.</p>${RENDUS.cases(ACT())}</div>`;
+  let communes = ACTIVITES.map(a => a[0] || a.id || a).filter(a => cfg.themes.some(t => dispo(t).includes(a)));
+  let rac = communes.map(a => {
+    let c = cfg.themes.filter(t => dispo(t).includes(a)), n = c.filter(t => actsFor(t).includes(a)).length;
+    return `<button type="button" class="chip mini" data-tall="${a}" aria-pressed="${n === c.length ? 'true' : n ? 'mixed' : 'false'}">${esc(actLabel(a))}</button>`;
+  }).join('');
+  let rows = cfg.themes.map(t => {
+    let d = dispo(t), cur = actsFor(t);
+    return `<li class="trow"><img src="img/themes/${t}.webp" alt="" onerror="this.remove()"><div class="tcol"><div class="ttl"><b>${esc(themeNom(t))}</b><small>${cur.length === d.length ? 'Toutes les activités' : cur.length + ' activité' + (cur.length > 1 ? 's' : '') + ' sur ' + d.length}</small></div><div class="chips">${d.map(a =>
+      `<button type="button" class="chip mini" data-ta="${t}|${a}" aria-pressed="${cur.includes(a)}" ${cur.length === 1 && cur[0] === a ? 'title="Il faut garder au moins une activité"' : ''}>${esc(actLabel(a))}</button>`).join('')}</div></div><button type="button" class="retire" data-tdel="${t}" aria-label="Retirer ${esc(themeNom(t))}">✕</button></li>`;
+  }).join('');
+  return `<div class="sel"><h3 class="etape">Thématiques choisies (${cfg.themes.length}) et leurs activités</h3>${cfg.themes.length > 1 && communes.length ? `<div class="rac"><span>Pour toutes les thématiques choisies :</span><div class="chips">${rac}</div></div>` : ''}<ul class="tlist">${rows}</ul></div>`;
+}
+
 function renderReglages() {
   let focus = document.activeElement && document.activeElement.dataset ? [document.activeElement.dataset.r, document.activeElement.dataset.v] : null;
-  $('reglages').innerHTML = Classe.reglages().map((r, i) =>
+  $('reglages').innerHTML = Classe.reglages().filter(r => !r.dans).map((r, i) =>
     `<section class="card" aria-labelledby="h-${r.id}"><div class="rhead"><h2 id="h-${r.id}">${i + 1}. ${esc(r.titre)}</h2></div>${r.aide ? `<p class="small raide">${esc(r.aide)}</p>` : ''}${(RENDUS[r.type] || (() => ''))(r)}</section>`).join('');
+  if (renderReglages.f) { let b = document.querySelector(renderReglages.f); renderReglages.f = null; if (b) { b.focus(); return; } }
   if (focus && focus[0]) { let b = document.querySelector(`[data-r="${focus[0]}"][data-v="${focus[1]}"]`); if (b && !b.disabled) b.focus(); }
 }
 
@@ -203,7 +277,10 @@ function renderReglages() {
 function nettoye() {
   let c = JSON.parse(JSON.stringify(cfg));
   for (const r of Classe.reglages()) {
-    if (r.type === 'cases') c[r.id] = c[r.id].filter(v => { let o = Classe.options(r).find(x => x.id === v); return o && optionUtile(r, o); });
+    if (r.type === 'cases') c[r.id] = c[r.id].filter(v => {
+      if (v.includes('.')) { let [t, a] = v.split('.'); return c.themes.includes(t) && dispo(t).includes(a); }
+      let o = Classe.options(r).find(x => x.id === v); return o && optionUtile(r, o);
+    });
     if (r.type === 'sans') c[r.id] = c[r.id].filter(v => { let o = Classe.options(r).find(x => x.id === v); return o && Classe.utile(o, cfg); });
   }
   return c;
@@ -211,12 +288,13 @@ function nettoye() {
 
 function avertissements(c) {
   let w = [];
-  if (c.act.length) {
-    let names = themesChoisis().filter(t => !dispo(t).some(a => c.act.includes(a))).map(t => THEMES.find(x => x.id === t).name);
+  let gl = c.act.filter(x => !x.includes('.'));
+  if (gl.length && !c.themes.length) {
+    let names = themesChoisis().filter(t => !dispo(t).some(a => gl.includes(a))).map(themeNom);
     if (names.length) w.push(`${names.join(', ')} : aucune activité cochée n’y est offerte. L’élève y arrivera dans 🔎 Explorer.`);
-    if (c.act.includes('sort') && themesChoisis().some(t => t !== 'genre')) w.push('🗂️ Trie les noms n’est offert que dans les thématiques où le genre des mots est indiqué.');
+    if (gl.includes('sort')) w.push('🗂️ Trie les noms n’est offert que dans les thématiques où le genre des mots est indiqué.');
   }
-  if (c.mode === 'oral' && cfg.act.some(a => WRITTEN_ONLY.includes(a))) w.push('Les défis de lecture (🧁 Muffins, 🔢 Construis le nombre, ➕ Le bon pluriel…) sont retirés en mode oral.');
+  if (c.mode === 'oral' && cfg.act.some(a => WRITTEN_ONLY.includes(a.split('.').pop()))) w.push('Les défis de lecture (🧁 Muffins, 🔢 Construis le nombre, ➕ Le bon pluriel…) sont retirés en mode oral.');
   return w;
 }
 
@@ -241,9 +319,13 @@ document.addEventListener('click', e => {
     let v = b.dataset.v;
     if (r.type === 'choix') cfg[r.id] = v;
     else { let a = cfg[r.id], i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); }
-  } else if (b.dataset.clear) cfg[b.dataset.clear] = [];
+  } else if (b.dataset.ta) { let [t, a] = b.dataset.ta.split('|'); renderReglages.f = `[data-ta="${b.dataset.ta}"]`; if (!toggleAct(t, a)) return; }
+  else if (b.dataset.tall) { renderReglages.f = `[data-tall="${b.dataset.tall}"]`; toggleActPartout(b.dataset.tall); }
+  else if (b.dataset.tdel) { cfg.themes = cfg.themes.filter(t => t !== b.dataset.tdel); renderReglages.f = '#h-themes'; }
+  else if (b.dataset.clear) { cfg[b.dataset.clear] = []; if (b.dataset.clear === 'themes') cfg.act = cfg.act.filter(x => !x.includes('.')); }
   else if (b.dataset.sans) { let r2 = Classe.reglages().find(x => x.type === 'sans'); cfg[r2.id] = b.dataset.sans === 'tout' ? Classe.options(r2).map(o => o.id) : []; }
   else return;
+  cfg.act = cfg.act.filter(x => !x.includes('.') || cfg.themes.includes(x.split('.')[0]));
   renderReglages(); update();
 });
 document.addEventListener('keydown', e => {

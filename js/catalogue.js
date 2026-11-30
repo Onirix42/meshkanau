@@ -7,6 +7,11 @@ const GROUPS=[{name:'Moi et les autres',ids:['corps','famille','vetements','pron
 const DEFIS={alphabet:[['amd','👂 Même début','Le même début : quels deux mots commencent pareil ?'],['ain','👂 Intrus','L’intrus à l’oreille : quel mot ne commence pas comme les autres ?'],['aqs','👂 Quel son ?','Quel son entends-tu ? Le début du mot mystère'],['ach','🔍 Chasse','La chasse aux lettres : trouve les mots qui contiennent un son'],['asd','🧩 Son disparu','Le son disparu : choisis le son qui manque'],['amc','🧱 Morceaux','Mot en morceaux : reconstruis le mot avec ses sons']],cuisine:[['tray','🍽️ Plateau','Prépare le plateau'],['muffins','🧁 Muffins','Prépare les muffins']],fruits:[['tray','🧺 Panier','Remplis le panier']],genre:[['sort','🗂️ Trier','Trie les noms : animé ou inanimé ?']],chiffres:[['build','🔢 Construis le nombre','Construis le nombre en mots']],couleurs:[['combo','🎨 Forme + couleur','Nomme la forme et la couleur']],calendrier:[['date','📅 La date','Écris la date d’aujourd’hui']]};
 /* Thématiques où le singulier et le pluriel des noms sont offerts (phase 2, js/pluriel.js) */
 const PLURIEL_THEMES=['corps','famille','animaux','poissons','bestioles','arbres','minisha','transport','batiments','vetements','cuisine','fruits','maison','meteo','territoire','genre','pluriel'];
+/* Thématiques où « Trie les noms » est offert (au moins un nom animé, un nom inanimé et six noms
+   dont le genre est connu). Le jeu le calcule lui-même (sortable dans index.html); cette liste sert
+   à la page de l'enseignant (classe.html), qui ne charge pas les mots. La mettre à jour quand on
+   ajoute des genres. */
+const TRI_THEMES=['corps','couleurs','arbres','minisha','calendrier','transport','vetements','cuisine','fruits','maison','meteo','territoire'];
 /* Activités communes, dans l'ordre de la barre d'activités */
 const ACTIVITES=[{id:'explore',label:'🔎 Explorer'},{id:'find',label:'🎯 Trouver le repère'},{id:'choose',label:'🧩 Choisir le son / le mot'},{id:'sort',label:'🗂️ Trie les noms',note:'Animé ou inanimé ?'},{id:'plur',label:'➕ Le bon pluriel',note:'Genre, puis -at ou -a',themes:PLURIEL_THEMES}];
 /* Défis de lecture : offerts seulement en mode écrit */

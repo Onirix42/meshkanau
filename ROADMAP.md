@@ -128,6 +128,9 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
       sans compte ni serveur. Le paramètre `?ecrit` reste valable hors du mode Classe.
 - [x] Une thématique ouvre directement l'activité; plusieurs : accueil filtré.
       Une seule thématique et une seule activité : l'élève arrive dans l'exercice.
+- [x] Page enseignant en quatre blocs (30 nov. 2026) : Mode de jeu, Thématiques et activités
+      (fusionnés, activités réglables thématique par thématique : `act=cuisine.find,…`),
+      Singulier ou pluriel, Aides affichées. Les anciennes adresses restent valables.
 - [x] Aides retirables une à une : traductions et bouton « Afficher la traduction »,
       consignes en français, lexique, indices grammaticaux, « Afficher ce mot » (oral).
 - [x] Bandeau « 🏫 Mode Classe »; réglage gardé 3 h dans l'onglet; sortie par appui

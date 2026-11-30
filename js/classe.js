@@ -4,6 +4,8 @@
 
    Le mode Classe tient entièrement dans l'adresse :
      index.html?classe&themes=cuisine,fruits&act=find,choose&mode=oral&sans=trad,lex
+   act accepte aussi des activités par thématique : act=cuisine.find,cuisine.tray,fruits.choose
+   (une thématique sans jeton garde les activités communes, ou toutes s'il n'y en a pas).
    Aucun compte, aucun serveur : l'enseignant prépare l'adresse dans classe.html,
    affiche le code QR, et les élèves le scannent avec l'appareil photo de l'iPad.
 
@@ -27,6 +29,8 @@
    - initial  : valeur proposée au départ dans classe.html (sinon : defaut)
    - pour     : 'oral' ou 'ecrit' si l'option ne sert que dans ce mode
    - pret     : false pour préparer un réglage sans l'afficher encore
+   - dans     : id d'un autre réglage qui l'affiche dans son bloc (ex. act dans themes)
+   - parTheme : accepte aussi les jetons « thématique.activité » (act=cuisine.tray,fruits.find)
    Un paramètre inconnu ou une valeur invalide est simplement ignoré.
    ---------------------------------------------------------------------------- */
 
@@ -34,16 +38,6 @@ const CLASSE_SESSION_MAX = 3 * 60 * 60 * 1000; // le réglage tient 3 h dans l'o
 const CLASSE_CLE = 'meshkanau.classe';
 
 const CLASSE_REGLAGES = [
-  { id: 'themes', param: 'themes', type: 'themes', titre: 'Thématiques',
-    aide: 'Une seule thématique ouvre directement l’activité. Plusieurs : l’élève choisit parmi elles. Aucune cochée : toutes.' },
-
-  { id: 'act', param: 'act', type: 'cases', titre: 'Activités',
-    aide: 'Seules les activités cochées sont offertes. Aucune cochée : toutes. Une seule activité avec une seule thématique : l’élève arrive directement dans l’exercice.',
-    options: () => [
-      ...ACTIVITES.map(a => ({ id: a.id, label: a.label, note: a.note, themes: a.themes, pour: WRITTEN_ONLY.includes(a.id) ? 'ecrit' : '' })),
-      ...Object.entries(DEFIS).flatMap(([t, ds]) => ds.map(d => ({ id: d[0], label: d[0] === 'tray' ? '🍽️ Plateau / 🧺 Panier' : d[1], note: d[2], themes: d[0] === 'tray' ? ['cuisine', 'fruits'] : [t], pour: WRITTEN_ONLY.includes(d[0]) ? 'ecrit' : '' })))
-    ].filter((o, i, a) => a.findIndex(x => x.id === o.id) === i) },
-
   { id: 'mode', param: 'mode', type: 'choix', titre: 'Mode de jeu', defaut: 'libre', initial: 'oral',
     aide: 'Oral : écouter et répéter, sans mots écrits. Écrit : lire les mots en innu-aimun. Le sélecteur Oral | Écrit est caché aux élèves, sauf avec « Au choix ».',
     options: [
@@ -51,6 +45,20 @@ const CLASSE_REGLAGES = [
       { id: 'ecrit', label: '📖 Écrit' },
       { id: 'libre', label: 'Au choix de l’élève' }
     ] },
+
+  { id: 'themes', param: 'themes', type: 'themes', titre: 'Thématiques et activités',
+    aide: 'Touche une thématique pour la choisir : ses activités s’affichent en haut, toutes cochées. Décoche celles que tu ne veux pas offrir. Une seule thématique ouvre directement l’activité; une seule activité ouvre directement l’exercice. Aucune thématique choisie : l’élève les voit toutes.' },
+
+  { id: 'act', param: 'act', type: 'cases', titre: 'Activités', dans: 'themes', parTheme: true,
+    aide: 'Seules les activités cochées sont offertes. Aucune cochée : toutes. Une seule activité avec une seule thématique : l’élève arrive directement dans l’exercice.',
+    options: () => [
+      ...ACTIVITES.map(a => ({ id: a.id, label: a.label, note: a.note, themes: a.themes, pour: WRITTEN_ONLY.includes(a.id) ? 'ecrit' : '' })),
+      ...Object.entries(DEFIS).flatMap(([t, ds]) => ds.map(d => ({ id: d[0], label: d[0] === 'tray' ? '🍽️ Plateau / 🧺 Panier' : d[1], note: d[2], themes: d[0] === 'tray' ? ['cuisine', 'fruits'] : [t], pour: WRITTEN_ONLY.includes(d[0]) ? 'ecrit' : '' })))
+    ].filter((o, i, a) => a.findIndex(x => x.id === o.id) === i) },
+
+  { id: 'nombre', param: 'nombre', type: 'choix', titre: 'Singulier ou pluriel', defaut: 'tous',
+    aide: 'Pour les noms des thématiques qui ont un pluriel (corps, famille, animaux, vêtements, cuisine…). Singulier ou Pluriel : le sélecteur est caché aux élèves. Au choix : l’élève bascule d’un mot à plusieurs et voit les marques du pluriel s’ajouter.',
+    options: [ { id: 'sg', label: '● Singulier' }, { id: 'pl', label: '●●● Pluriel' }, { id: 'tous', label: 'Au choix de l’élève' } ] },
 
   { id: 'sans', param: 'sans', type: 'sans', titre: 'Aides affichées',
     aide: 'Décoche une aide pour la retirer pendant l’activité.',
@@ -61,11 +69,7 @@ const CLASSE_REGLAGES = [
       { id: 'gram', label: '🏷️ Indices grammaticaux', note: 'Étiquettes Animé / Inanimé (NA, NI…) et encadré « Comment reconnaître le genre ? »', resume: 'indices grammaticaux' },
       { id: 'mot', label: '🔤 « Afficher ce mot » en mode oral', note: 'Pour les images dont le son est à venir', pour: 'oral', resume: 'mot écrit' },
       { id: 'derriere', label: '🔍 « Derrière le mot »', note: 'Petit dessin et explication facultative sur la provenance du mot (couleurs, mois, jours)', resume: 'Derrière le mot' }
-    ] },
-
-  { id: 'nombre', param: 'nombre', type: 'choix', titre: 'Singulier ou pluriel', defaut: 'tous',
-    aide: 'Pour les noms des thématiques qui ont un pluriel (corps, famille, animaux, vêtements, cuisine…). Singulier ou Pluriel : le sélecteur est caché aux élèves. Au choix : l’élève bascule d’un mot à plusieurs et voit les marques du pluriel s’ajouter.',
-    options: [ { id: 'sg', label: '● Singulier' }, { id: 'pl', label: '●●● Pluriel' }, { id: 'tous', label: 'Au choix de l’élève' } ] }
+    ] }
 
   /* Réglages à venir : décommenter et adapter quand le jeu les prendra en charge.
   ,{ id: 'poss', param: 'poss', type: 'choix', titre: 'Possessifs', defaut: 'non', pret: false,
@@ -88,9 +92,21 @@ const Classe = {
       const ids = Classe.options(r).map(o => o.id);
       const brut = (params.get(r.param) || '').trim();
       if (r.type === 'choix') cfg[r.id] = ids.includes(brut) ? brut : r.defaut;
-      else cfg[r.id] = [...new Set(brut.split(',').map(s => s.trim()).filter(v => ids.includes(v)))];
+      else cfg[r.id] = [...new Set(brut.split(',').map(s => s.trim()).filter(v => ids.includes(v) || (r.parTheme && Classe.jeton(v, ids))))];
     }
     return cfg;
+  },
+
+  /* Jeton « thématique.activité » (ex. cuisine.tray) : l'activité n'est réglée que pour cette thématique */
+  jeton(v, ids) {
+    const i = v.indexOf('.');
+    return i > 0 && THEMES.some(t => t.id === v.slice(0, i)) && (ids || Classe.options(CLASSE_REGLAGES.find(r => r.id === 'act')).map(o => o.id)).includes(v.slice(i + 1));
+  },
+
+  /* Activités réglées pour une thématique : ses jetons, sinon les activités communes; [] = toutes */
+  activites(cfg, t) {
+    const a = cfg.act || [], sp = a.filter(x => x.startsWith(t + '.')).map(x => x.slice(t.length + 1));
+    return sp.length ? sp : a.filter(x => !x.includes('.'));
   },
 
   /* Valeur de départ dans classe.html */
@@ -116,8 +132,14 @@ const Classe = {
     const out = [];
     for (const r of Classe.reglages()) {
       const v = cfg[r.id], opts = Classe.options(r), lab = id => (opts.find(o => o.id === id) || {}).label || id;
-      if (r.type === 'themes') out.push(v.length ? v.map(id => { const t = THEMES.find(x => x.id === id); return t ? t.name : id; }).join(', ') : 'Toutes les thématiques');
-      else if (r.type === 'cases') { if (v.length) out.push(v.map(lab).join(', ')); else if (!court) out.push('Toutes les activités'); }
+      if (r.type === 'themes') {
+        const actOpts = Classe.options(CLASSE_REGLAGES.find(x => x.id === 'act')), al = id => ((actOpts.find(o => o.id === id) || {}).label || id);
+        out.push(v.length ? v.map(id => {
+          const t = THEMES.find(x => x.id === id), sp = (cfg.act || []).filter(x => x.startsWith(id + '.')).map(x => x.slice(id.length + 1));
+          return (t ? t.name : id) + (sp.length && !court ? ' (' + sp.map(al).join(', ') + ')' : '');
+        }).join(', ') : 'Toutes les thématiques');
+      }
+      else if (r.type === 'cases') { const g = v.filter(x => !x.includes('.')); if (g.length) out.push((v.length > g.length ? 'Ailleurs : ' : '') + g.map(lab).join(', ')); else if (!court && !v.length) out.push('Toutes les activités'); }
       else if (r.type === 'choix') { if (v !== r.defaut || !court) out.push(v === 'libre' && r.id === 'mode' ? 'Oral ou écrit au choix' : v === 'tous' && r.id === 'nombre' ? 'Singulier ou pluriel au choix' : lab(v)); }
       else if (r.type === 'sans') {
         const utiles = v.filter(id => { const o = opts.find(x => x.id === id); return o && Classe.utile(o, cfg); });

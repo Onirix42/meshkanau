@@ -101,6 +101,8 @@ La page affiche un code QR (créé dans le navigateur, sans service externe) à 
 ?classe&themes=cuisine,fruits&act=find,tray&mode=oral&sans=consignes,lex
 ```
 
+La page enseignant compte quatre blocs : 1. Mode de jeu, 2. Thématiques et activités (chaque thématique choisie affiche ses activités, toutes cochées; on décoche celles qu'on ne veut pas, avec un raccourci pour toutes les thématiques à la fois), 3. Singulier ou pluriel, 4. Aides affichées. Les activités réglées pour une thématique s'écrivent `thématique.activité`, par exemple `act=cuisine.find,cuisine.tray,fruits.choose`; une thématique sans jeton garde toutes ses activités. Les anciennes adresses (`act=find,tray`, activités communes à toutes les thématiques) restent valables.
+
 Un bandeau « 🏫 Mode Classe » rappelle le réglage. Le réglage tient 3 heures dans l'onglet, même si l'élève recharge la page; pour le quitter avant, garder le doigt appuyé 3 secondes sur « 🔒 Quitter ». Le mode Classe ne modifie pas les réglages enregistrés sur l'iPad. Un paramètre inconnu est ignoré.
 
 **Ajouter un réglage** (possessifs…) : ajouter une entrée dans `CLASSE_REGLAGES` (`js/classe.js`). Elle apparaît alors automatiquement dans `classe.html`, dans l'adresse, dans le code QR et dans le résumé; il reste à en tenir compte dans le jeu (`CL.<id>` dans `index.html`).
