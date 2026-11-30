@@ -5,7 +5,7 @@ Apprendre la langue innu-aimun avec les sons de Uashat Mak Mani-utenam.
 
 Outil web gratuit et non commercial pour apprendre le vocabulaire et les bases de l'**innu-aimun**, à l'école et à la maison. Il s'adresse aux élèves, à leurs familles, aux parents et à toute personne qui veut apprendre la langue ou la transmettre. Les sons proviennent du dialecte de **Uashat mak Mani-utenam**.
 
-**Ouvrir l'application : [onirix42.github.io/missions-innu-aimun](https://onirix42.github.io/missions-innu-aimun/)**
+**Ouvrir l'application : [onirix42.github.io/meshkanau](https://onirix42.github.io/meshkanau/)**
 
 Le projet est développé au secteur de l'éducation d'Innu Takuaikan Uashat mak Mani-utenam (ITUM). La langue est validée avec des personnes locutrices de la communauté. Les couleurs et la police (Inter) suivent le guide d'identification visuelle d'ITUM 2026.
 
