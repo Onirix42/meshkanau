@@ -290,7 +290,7 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
         enregistrer à Uashat.
 - [x] Cahier de Virginie, premier lot (branche `chantier-virginie`, 30 nov. 2026) :
       nouvelles thématiques « Les objets de la maison » (39 mots), « La météo et
-      les saisons » (Eshi-tshishikat, 18 mots) et « Le territoire et les
+      les saisons » (Eshi-tshishikat, 20 mots) et « Le territoire et les
       paysages » (Innu-assi, 12 mots, dont la fiche Meshkanau, « le chemin »);
       ajouts en cuisine (4), animaux (3), poissons (« D'autres animaux de la
       mer », 4) et bâtiments (piscine). Bulle « le chemin » dans l'entête avec

@@ -148,11 +148,11 @@ const PLURIEL_TOUJOURS = {
 const PLURIEL_MARQUE = { glasses: 'a', ve_suspenders: 'a', fa_ancestors: 'at', fa_children: 'at', fa_relatives: 'at', cu_flour: 'at', cu_tea: 'a' };
 
 /* Noms non comptables : pas de pluriel */
-const PLURIEL_NC = ['cu_sugar', 'cu_bakingpowder', 'cu_bakingsoda', 'cu_yeast', 'cu_salt', 'cu_milk', 'cu_butter', 'cu_lard', 'cu_honey', 'cu_jam', 'cu_molasses', 'cu_coffee', 'cu_saltshaker', 'cu_pepper', 'cu_butterdish',
+const PLURIEL_NC = ['me_groundsnow', 'te_earth', 'cu_soup', 'cu_meat', 'cu_sugar', 'cu_bakingpowder', 'cu_bakingsoda', 'cu_yeast', 'cu_salt', 'cu_milk', 'cu_butter', 'cu_lard', 'cu_honey', 'cu_jam', 'cu_molasses', 'cu_coffee', 'cu_saltshaker', 'cu_pepper', 'cu_butterdish',
   'ar_moss', 'ar_bark', 'ar_glowwood'];
 
 /* Une seule chose ou une seule personne : le pluriel n'est pas proposé dans le jeu */
-const PLURIEL_SENS = ['head', 'face', 'chest', 'body_all', 'neck', 'back', 'lower_back', 'forehead', 'nose', 'mouth', 'tongue', 'chin', 'left_hand', 'right_hand',
+const PLURIEL_SENS = ['me_sun', 'me_moon', 'me_sky', 'head', 'face', 'chest', 'body_all', 'neck', 'back', 'lower_back', 'forehead', 'nose', 'mouth', 'tongue', 'chin', 'left_hand', 'right_hand',
   'fa_mother', 'fa_father', 'fa_husband', 'fa_wife', 'fa_sweetheart', 'fa_eldest', 'fa_youngest',
   'g_g2_6', 'g_g2_7', 'g_g2_8', 'g_g2_9', 'g_g2_10'];
 
@@ -166,6 +166,7 @@ const PLURIEL_A_VALIDER = ['bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recr
 /* Pluriel montré selon le genre du jeu, mais retiré du défi « Le bon pluriel » tant que l'équipe n'a pas tranché */
 const PLURIEL_DOUTE = {};
 const PLURIEL_ATTENTE = {
+  me_storm: 'Nanimissuat finit déjà par -at : c’est peut-être déjà une forme du pluriel (les tonnerres). À vérifier avec Noëlla Mckenzie.',
   ar_drystanding: 'Pashteu-mit est formé de deux parties : où se place la marque du pluriel ?'
 };
 
