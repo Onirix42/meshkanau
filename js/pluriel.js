@@ -52,6 +52,12 @@ const PLURIEL_FORMES = {
   g_g1_1: { pl: 'Atimuat', src: 'grammaire' },
   g_g1_8: { pl: 'Mitshuapa', src: 'G6' },
   bt_house: { pl: 'Mitshuapa', src: 'G6' },
+  /* Petits fruits (30 nov. 2026) : pluriels enregistrés dans les Leçons d'innu */
+  pf_uteiminan: { pl: 'Uteiminana', src: 'Leçons d’innu : enregistrement du pluriel, dialecte central', audio: 'uteiminana' },
+  pf_shikuteu: { pl: 'Shikuteua', src: 'Leçons d’innu : enregistrement du pluriel, dialecte central', audio: 'shikuteua' },
+  pf_anushkan: { pl: 'Anushkanat', src: 'Leçons d’innu : enregistrement du pluriel, dialecte central', audio: 'anushkanat' },
+  pf_uishatshimin: { pl: 'Uishatshimina', src: 'Leçons d’innu : enregistrement du pluriel, dialecte central', audio: 'uishatshimina' },
+  pf_inniminan: { pl: 'Inniminana', src: 'fiche' },
   /* Thématique des arbres (30 nov. 2026) : le titre du livre donne le pluriel */
   ar_tree: { pl: 'Mishtikuat', src: 'Titre « Mishtikuat » du livre (p. 40 à 42)' },
   /* Thématique des bâtiments (26 nov. 2026) : la maison, l'église et le magasin
@@ -168,7 +174,8 @@ const PLURIEL_SENS = ['head', 'face', 'chest', 'body_all', 'neck', 'back', 'lowe
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
 const PLURIEL_A_VALIDER = ['bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
-  'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree'];
+  'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree',
+  'pf_inniminan', 'pf_massekuminan', 'pf_assimin', 'pf_nissimin', 'pf_shapumin', 'pf_innitshimin', 'pf_kakumin', 'pf_upueiminan', 'pf_mushumin', 'pf_kakatshimin', 'pf_pineminanish', 'pf_shashakuminan', 'pf_anikutshashimin', 'pf_uapushimin', 'pp_inniminan', 'pp_shikuteu', 'pp_uishatshimin', 'pp_anushkan', 'pp_uteiminan', 'pp_massekuminan', 'pp_assimin', 'pp_nissimin', 'pp_shapumin', 'pp_innitshimin', 'pp_kakumin', 'pp_upueiminan', 'pp_mushumin', 'pp_kakatshimin', 'pp_pineminanish', 'pp_shashakuminan', 'pp_anikutshashimin', 'pp_uapushimin'];
 
 /* Pluriels à confirmer avant de les afficher (raison donnée à l'équipe) */
 /* Pluriel montré selon le genre du jeu, mais retiré du défi « Le bon pluriel » tant que l'équipe n'a pas tranché */
@@ -230,7 +237,8 @@ const PLURIEL_FR = {
   ar_driftree: 'Des arbres échoués sur la rive', ar_driftwood: 'Des morceaux de bois échoué (bois de grève)', ar_greenstump: 'Des souches d’arbres verts',
   ar_oldstump: 'De vieilles souches (sèches ou pourries)', ar_axestump: 'Des souches (arbres coupés à la hache ou à la scie)', ar_chip: 'Des copeaux de bois',
   ar_blackspruce: 'Des épinettes noires', ar_whitespruce: 'Des épinettes blanches', ar_fir: 'Des sapins baumiers', ar_jackpine: 'Des pins gris',
-  ar_paperbirch: 'Des bouleaux à papier', ar_heartbirch: 'Des bouleaux à feuilles cordées', ar_aspen: 'Des peupliers faux-trembles'
+  ar_paperbirch: 'Des bouleaux à papier', ar_heartbirch: 'Des bouleaux à feuilles cordées', ar_aspen: 'Des peupliers faux-trembles',
+  pf_inniminan: 'Des bleuets', pf_shikuteu: 'Des chicoutés (plaquebières)', pf_uishatshimin: 'Des graines rouges (airelles vigne-d’Ida)', pf_anushkan: 'Des framboises', pf_uteiminan: 'Des fraises', pf_massekuminan: 'Des atocas (canneberges)', pf_assimin: 'Des graines noires (camarines noires)', pf_nissimin: 'Des airelles des marécages', pf_shapumin: 'Des groseilles', pf_innitshimin: 'Des gadelles rouges', pf_kakumin: 'Des gadelles noires', pf_upueiminan: 'Des merises', pf_mushumin: 'Des pimbinas (fruits de la viorne)', pf_kakatshimin: 'Des baies de genévrier', pf_pineminanish: 'Des fruits du petit thé', pf_shashakuminan: 'Des fruits du quatre-temps', pf_anikutshashimin: 'Des fruits du maïanthème du Canada', pf_uapushimin: 'Des fruits de la salsepareille', pp_inniminan: 'Des plants de bleuets', pp_shikuteu: 'Des plants de chicoutés', pp_uishatshimin: 'Des plants de graines rouges', pp_anushkan: 'Des framboisiers', pp_uteiminan: 'Des fraisiers', pp_massekuminan: 'Des plants d’atocas', pp_assimin: 'Des plants de graines noires (camarine)', pp_nissimin: 'Des plants d’airelles des marécages', pp_shapumin: 'Des groseilliers', pp_innitshimin: 'Des gadelliers glanduleux (gadelles rouges)', pp_kakumin: 'Des gadelliers lacustres (gadelles noires)', pp_upueiminan: 'Des petits merisiers', pp_mushumin: 'Des arbustes de pimbina (viornes)', pp_kakatshimin: 'Des genévriers', pp_pineminanish: 'Des plants de petit thé', pp_shashakuminan: 'Des quatre-temps (cornouillers du Canada)', pp_anikutshashimin: 'Des maïanthèmes du Canada', pp_uapushimin: 'Des salsepareilles'
 };
 
 const Pluriel = (() => {
