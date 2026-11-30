@@ -52,6 +52,8 @@ const PLURIEL_FORMES = {
   g_g1_1: { pl: 'Atimuat', src: 'grammaire' },
   g_g1_8: { pl: 'Mitshuapa', src: 'G6' },
   bt_house: { pl: 'Mitshuapa', src: 'G6' },
+  /* Thématique des arbres (30 nov. 2026) : le titre du livre donne le pluriel */
+  ar_tree: { pl: 'Mishtikuat', src: 'Titre « Mishtikuat » du livre (p. 40 à 42)' },
   /* Thématique des bâtiments (26 nov. 2026) : la maison, l'église et le magasin
      reprennent les formes revues dans « Animé ou inanimé ? » */
   bt_church: { pl: 'Aiamieutshuapa', src: 'noella' },
@@ -155,7 +157,8 @@ const PLURIEL_TOUJOURS = {
 const PLURIEL_MARQUE = { glasses: 'a', ve_suspenders: 'a', fa_ancestors: 'at', fa_children: 'at', fa_relatives: 'at', cu_flour: 'at', cu_tea: 'a' };
 
 /* Noms non comptables : pas de pluriel */
-const PLURIEL_NC = ['cu_sugar', 'cu_bakingpowder', 'cu_bakingsoda', 'cu_yeast', 'cu_salt', 'cu_milk', 'cu_butter', 'cu_lard', 'cu_honey', 'cu_jam', 'cu_molasses', 'cu_coffee', 'cu_saltshaker', 'cu_pepper', 'cu_butterdish'];
+const PLURIEL_NC = ['cu_sugar', 'cu_bakingpowder', 'cu_bakingsoda', 'cu_yeast', 'cu_salt', 'cu_milk', 'cu_butter', 'cu_lard', 'cu_honey', 'cu_jam', 'cu_molasses', 'cu_coffee', 'cu_saltshaker', 'cu_pepper', 'cu_butterdish',
+  'ar_moss', 'ar_bark', 'ar_glowwood'];
 
 /* Une seule chose ou une seule personne : le pluriel n'est pas proposé dans le jeu */
 const PLURIEL_SENS = ['head', 'face', 'chest', 'body_all', 'neck', 'back', 'lower_back', 'forehead', 'nose', 'mouth', 'tongue', 'chin', 'left_hand', 'right_hand',
@@ -164,12 +167,15 @@ const PLURIEL_SENS = ['head', 'face', 'chest', 'body_all', 'neck', 'back', 'lowe
 
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
-const PLURIEL_A_VALIDER = ['bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation'];
+const PLURIEL_A_VALIDER = ['bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
+  'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree'];
 
 /* Pluriels à confirmer avant de les afficher (raison donnée à l'équipe) */
 /* Pluriel montré selon le genre du jeu, mais retiré du défi « Le bon pluriel » tant que l'équipe n'a pas tranché */
 const PLURIEL_DOUTE = {};
 const PLURIEL_ATTENTE = {
+  ar_drystanding: 'Pashteu-mit est formé de deux parties : où se place la marque du pluriel ?',
+  ar_shavings: 'Kapishataikanishiti est un nom de forme participiale (NIP) : quel pluriel, s’il y a lieu ?'
 };
 
 /* Traductions françaises au pluriel, quand la règle simple ne suffit pas */
@@ -216,7 +222,15 @@ const PLURIEL_FR = {
   g_g1_5: 'Des grenouilles, des crapauds', g_g1_6: 'Des truites mouchetées', g_g1_13: 'Des chapeaux, des tuques',
   g_g1_14: 'Des robes; des manteaux', g_g2_1: 'Des mitaines, des gants', g_g2_2: 'Des foulards, des écharpes',
   g_g2_12: 'Des manteaux, des blousons', g_g2_13: 'Des robes de nuit',
-  bt_postoffice: 'Des bureaux de poste, des bureaux', bt_recreation: 'Des centres récréatifs, des salles des loisirs', bt_hospital: 'Des hôpitaux'
+  bt_postoffice: 'Des bureaux de poste, des bureaux', bt_recreation: 'Des centres récréatifs, des salles des loisirs', bt_hospital: 'Des hôpitaux',
+  ar_cedar: 'Des cèdres (thuyas)', ar_mountainash: 'Des cormiers (sorbiers d’Amérique)', ar_top: 'Des cimes d’arbres',
+  ar_conebranch: 'Des branches de conifère (sapinage)', ar_branch: 'Des branches, des branches mortes', ar_outerwood: 'Des couches du bois sous l’écorce',
+  ar_pith: 'Des moelles d’arbres (cœurs de billots)', ar_greentree: 'Des arbres verts debout', ar_burnt: 'Des arbres secs dans un brûlis',
+  ar_drywhitespruce: 'Des épinettes blanches sèches (mortes debout)', ar_dryjackpine: 'Des pins gris secs', ar_drylarch: 'Des mélèzes secs', ar_marker: 'Des petits conifères plantés comme balises',
+  ar_driftree: 'Des arbres échoués sur la rive', ar_driftwood: 'Des morceaux de bois échoué (bois de grève)', ar_greenstump: 'Des souches d’arbres verts',
+  ar_oldstump: 'De vieilles souches (sèches ou pourries)', ar_axestump: 'Des souches (arbres coupés à la hache ou à la scie)', ar_chip: 'Des copeaux de bois',
+  ar_blackspruce: 'Des épinettes noires', ar_whitespruce: 'Des épinettes blanches', ar_fir: 'Des sapins baumiers', ar_jackpine: 'Des pins gris',
+  ar_paperbirch: 'Des bouleaux à papier', ar_heartbirch: 'Des bouleaux à feuilles cordées', ar_aspen: 'Des peupliers faux-trembles'
 };
 
 const Pluriel = (() => {
