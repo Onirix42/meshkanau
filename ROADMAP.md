@@ -288,6 +288,21 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
   - [ ] Son de Uashat de Kapeshkutshemuess et de Pikush : aucun
         enregistrement dans le dictionnaire ni dans les Leçons d'innu; à
         enregistrer à Uashat.
+- [x] Cahier de Virginie, premier lot (branche `chantier-virginie`, 30 nov. 2026) :
+      nouvelles thématiques « Les objets de la maison » (39 mots), « La météo et
+      les saisons » (Eshi-tshishikat, 18 mots) et « Le territoire et les
+      paysages » (Innu-assi, 12 mots, dont la fiche Meshkanau, « le chemin »);
+      ajouts en cuisine (4), animaux (3), poissons (« D'autres animaux de la
+      mer », 4) et bâtiments (piscine). Bulle « le chemin » dans l'entête avec
+      le son « meshkanat » (Atlas linguistique, Doris Vollant, Uashat).
+      Sections de l'accueil revues : À la maison, Le territoire, Les animaux,
+      Dans la communauté (bâtiments et transport). Sons : Leçons d'innu et
+      Atlas linguistique seulement; aucune image du cahier n'est reprise.
+  - [ ] Validation par Noëlla Mckenzie : sens, graphie et genre des mots
+        (le cahier n'a pas de traduction), titre innu des objets de la maison.
+  - [ ] Sons à enregistrer à Uashat pour les mots sans enregistrement, dont
+        « meshkanau » seul pour la bulle de l'entête.
+  - [ ] Verbes et actions du cahier : plus tard (phase 5).
 - [x] Comparer les couleurs du cahier avec la thématique actuelle.
 - [x] Mode oral prioritaire (on parle → on lit), 19 nov. 2026 : les mots
       écrits, la traduction et les indications grammaticales sont masqués par
