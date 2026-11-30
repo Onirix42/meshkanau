@@ -222,6 +222,12 @@ Branche `phase2-pluriel` (25 nov. 2026), à tester et à valider avant la fusion
       (ex. « je les vois »), à valider avec Noëlla avant de l'ajouter.
 - [ ] Faire valider par Noëlla l'explication de l'obviatif affichée dans le défi.
 - [ ] Enregistrer les pluriels à Uashat (seuls quelques-uns le sont).
+- [x] Noms participes en ka- (NAP, NIP) : pluriel retiré du jeu le 30 nov. 2026 (remarque de
+      Hubert Lessart : ils ne suivent pas la règle -at / -a). Plus de bouton Un | Plusieurs ni de
+      défi pour ces mots; Kashkanamekush (capelan) retiré aussi. Formes remises « à valider »
+      dans `docs/pluriel-validation.md` (directement dans `main`).
+- [ ] Travailler avec les locuteurs une règle de pluriel pour les NAP et les NIP, puis remettre
+      les formes validées dans `js/pluriel.js`.
 - [ ] Adapter les défis existants (plateau, panier, muffins) au pluriel. Fait pour les
       muffins (les petits fruits restent au pluriel, comme dans la recette).
 

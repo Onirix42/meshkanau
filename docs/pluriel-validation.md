@@ -1,6 +1,6 @@
 # Le pluriel des noms (phase 2) : grille de validation
 
-Grille revue au complet avec Noëlla Mckenzie le 25 novembre 2026 : toutes les formes sont validées.
+Grille revue au complet avec Noëlla Mckenzie le 25 novembre 2026. Le 30 novembre 2026, les pluriels des noms participes en ka- (NAP, NIP) ont été retirés du jeu et remis « à valider » (voir les décisions).
 
 Aucune forme n'a été tirée du dictionnaire par script. Les pluriels viennent :
 
@@ -11,12 +11,16 @@ Aucune forme n'a été tirée du dictionnaire par script. Les pluriels viennent 
 
 Les enregistrements de Uashat de ces mots sont prononcés au singulier (vérifié par Eric Boily le 25 novembre 2026), même quand le nom du fichier est au pluriel (uteiminana, shikuteua, anushkanat, atusseussina, pishakanessina, mittens, socks). Ils restent attachés au singulier. Seule la phrase « Nitauassimat » (mes enfants) donne un pluriel enregistré.
 
-Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● Un** à **●●● Plusieurs** : la marque du pluriel s'ajoute en couleur (vert pour -at, terre cuite pour -a) et le petit ᵘ grandit en u.
+Toutes les formes ont le statut « validé », sauf celles des noms participes (NAP, NIP), retirées le 30 nov. 2026. Dans le jeu, on bascule d'**● Un** à **●●● Plusieurs** : la marque du pluriel s'ajoute en couleur (vert pour -at, terre cuite pour -a) et le petit ᵘ grandit en u.
 
 ## Décisions
 
+- [ ] **Noms participes en ka- (NAP, NIP) : pluriel retiré le 30 nov. 2026.** Hubert Lessart a fait remarquer que ces noms, formés d'un verbe au conjonctif avec ka-, ne suivent pas la règle -at / -a. Pour éviter la confusion, leur pluriel n'apparaît plus dans le jeu : ni bouton **● Un | ●●● Plusieurs**, ni défi « Le bon pluriel », ni exemple de la série des mots qui changent. Une règle sera travaillée avec les locuteurs. Mots touchés : Kauapishisht, Kaushkanusht, Kashkanamekush (classé NA, exemple donné par Hubert), Kamamatuekaneshinit, Kakanukatet, Kapeshkutshemuess, Kashutshishit, Kaneukatet, Katetapishkanakanit, Katshitshikumakanit, Kashipekuashkuak, Kanishishiht (n'est plus « toujours au pluriel »), Kamitshishunanut, Kamatau-pikutakanit, Kapishataikanishiti, ainsi que les couleurs et les formes (déjà sans pluriel). Kashiuasht (sucre) et Kaupipanit (poudre à pâte) restent des noms qui ne se comptent pas.
+  - Quelle règle pour le pluriel des NAP et des NIP ? Varie-t-elle selon la finale du verbe (-t, -k, -it, -ush…) ?
+  - Kashkanamekush (capelan) : nom animé (NA) ou nom participe (NAP) ?
+  - Kaushusht (casserole à manche, NI → Kaushushta) et Katepuesht (bouilloire, NA → Katepueshtat) commencent aussi par ka- : sont-ils des noms participes ? Leur pluriel reste affiché en attendant.
 - [x] **Mots du jeu au singulier.** Les chaussures, les petits fruits, les mitaines, les gants, les bas et les cheveux sont maintenant au singulier (Atusseussin, Inniminan, Ashtish, Pishkueun…). Le singulier a été obtenu en retirant la marque du pluriel de la fiche; *inniminan*, *uteiminan*, *anushkan*, *pipunassin* et *pishakanassin* sont confirmés par la fiche G3-f ou le dictionnaire. **Shikuteu** (une plaquebière) est à confirmer.
-- [x] **Toujours au pluriel** : Ussishikukauna (lunettes), Utashpishuna (bretelles), Tshiashinnuat (ancêtres), Kanishishiht (jumeaux), Nitauassimat (mes enfants), Nikanishat (ma parenté), Nushkuauat (farine), Nipisha (thé). Le singulier *utashpishun* existe-t-il ?
+- [x] **Toujours au pluriel** : Ussishikukauna (lunettes), Utashpishuna (bretelles), Tshiashinnuat (ancêtres), Nitauassimat (mes enfants), Nikanishat (ma parenté), Nushkuauat (farine), Nipisha (thé). Le singulier *utashpishun* existe-t-il ?
 - [x] **Sans pluriel dans le jeu** : les parties uniques du corps (tête, visage, nez, bouche, langue, menton, cou, dos, front, poitrine, main gauche, main droite), ma mère, mon père, mon mari, ma femme, l'aîné, le benjamin, les mois et les jours, et les ingrédients qui ne se comptent pas.
 - [x] **Obviatif** : Umamama (son sourcil), Utenikuma (sa narine) et Ushkashia (son ongle) gardent la même forme au pluriel (fiche G5-f : peikᵘ atikua, mitshet atikua). Est-ce juste ?
 - [x] **Ishkuteutapan** (le train) : inanimé (NI) à Uashat, pluriel **Ishkuteutapana**, comme la fiche G6-f (confirmé par Eric Boily le 25 nov. 2026). La forme animée appartient au parler de Mamit.
@@ -95,7 +99,7 @@ Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● U
 | Nishtesh | Mon grand frère | NAD | **Nishteshat** | Mes grands frères | page « Le nombre des noms » |  | [x] |
 | Nimish | Ma grande sœur | NAD | **Nimishat** | Mes grandes sœurs | règle -at / -a |  | [x] |
 | Nishim | Mon petit frère ou ma petite sœur | NAD | **Nishimat** | Mes petits frères ou mes petites sœurs | fiche G5-f |  | [x] |
-| Kanishishiht | Les jumeaux | NAP | **(toujours au pluriel)** |  | Les jumeaux : le mot est au pluriel. |  | [x] |
+| Kanishishiht | Les jumeaux | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (présenté avant comme toujours au pluriel) |  | [ ] |
 | Nukumish | Mon oncle | NAD | **Nukumishat** | Mes oncles | règle -at / -a |  | [x] |
 | Nituss | Ma tante | NAD | **Nitussat** | Mes tantes | règle -at / -a |  | [x] |
 | Nishteshikauna | Mon cousin aîné | NAD | **Nishteshikaunat** | Mes cousins aînés | Eric Boily, 25 nov. 2026 (-a → -at) |  | [x] |
@@ -155,9 +159,9 @@ Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● U
 | Upimishui | Anguille d’Amérique | NA | **Upimishuiat** | Anguilles d’Amérique | règle -at / -a |  | [x] |
 | Utshashumekᵘ | Saumon atlantique | NA | **Utshashumekuat** | Saumons atlantiques | règle -at / -a |  | [x] |
 | Uinipeku-matamekᵘ | Truite de mer | NA | **Uinipeku-matamekuat** | Truites de mer | règle -at / -a |  | [x] |
-| Kauapishisht | Éperlan arc-en-ciel | NAP | **Kauapishishtat** | Éperlans arc-en-ciel | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
-| Kashkanamekush | Capelan | NA | **Kashkanamekushat** | Capelans | règle -at / -a |  | [x] |
-| Kaushkanusht | Hareng atlantique | NAP | **Kaushkanushtat** | Harengs atlantiques | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Kauapishisht | Éperlan arc-en-ciel | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kauapishishtat) |  | [ ] |
+| Kashkanamekush | Capelan | NA | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kashkanamekushat) |  | [ ] |
+| Kaushkanusht | Hareng atlantique | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kaushkanushtat) |  | [ ] |
 | Unushu | Morue franche | NA | **Unushuat** | Morues franches | règle -at / -a |  | [x] |
 | Tamakat | Un poisson des chenaux, poulamon atlantique | NA | **Tamakatat** | Des poissons des chenaux, poulamons atlantiques | règle -at / -a |  | [x] |
 | Papakatishu | Plie ou flétan | NA | **Papakatishuat** | Plies ou flétans | règle -at / -a |  | [x] |
@@ -169,15 +173,15 @@ Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● U
 | Anik | Crapaud | NA | **Anikat** | Crapauds | règle -at / -a |  | [x] |
 | Umatshashkukᵘ | Grenouille | NA | **Umatshashkukuat** | Grenouilles | règle -at / -a |  | [x] |
 | Utemikuanishu | Têtard | NA | **Utemikuanishuat** | Têtards | règle -at / -a |  | [x] |
-| Kamamatuekaneshinit | Criquet, grillon | NAP | **Kamamatuekaneshinat** | Criquets, grillons | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Kamamatuekaneshinit | Criquet, grillon | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kamamatuekaneshinat) |  | [ ] |
 | Atshinepikᵘ | Couleuvre, serpent | NA | **Atshinepikuat** | Couleuvres, serpents | règle -at / -a |  | [x] |
 | Enikᵘ | Araignée | NA | **Enikuat** | Araignées | règle -at / -a |  | [x] |
 | Anishku-enikᵘ | Fourmi | NA | **Anishku-enikuat** | Fourmis | règle -at / -a |  | [x] |
 | Shatshimeu | Moustique (insecte qui pique) | NA | **Shatshimeuat** | Moustiques (insectes qui piquent) | règle -at / -a |  | [x] |
-| Kakanukatet | Maringouin | NAP | **Kakanukatetat** | Maringouins | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Kakanukatet | Maringouin | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kakanukatetat) |  | [ ] |
 | Utsheu | Mouche | NA | **Utsheuat** | Mouches | règle -at / -a |  | [x] |
 | Missakᵘ | Taon, bourdon | NA | **Missakuat** | Taons, bourdons | règle -at / -a |  | [x] |
-| Kapeshkutshemuess | Mouche noire | NAP | **Kapeshkutshemuessat** | Mouches noires | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Kapeshkutshemuess | Mouche noire | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kapeshkutshemuessat) |  | [ ] |
 | Pikush | Brûlot | NA | **Pikushat** | Brûlots | règle -at / -a |  | [x] |
 | Amu | Abeille | NA | **Amuat** | Abeilles | règle -at / -a |  | [x] |
 | Tshishtaueshu | Guêpe des conifères | NA | **Tshishtaueshuat** | Guêpes des conifères | règle -at / -a |  | [x] |
@@ -197,8 +201,8 @@ Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● U
 | Akushiutapan | Ambulance | NI | **Akushiutapana** | Ambulances | règle -at / -a |  | [x] |
 | Ashtueitsheutapan | Camion de pompier | NI | **Ashtueitsheutapana** | Camions de pompier | règle -at / -a |  | [x] |
 | Ishkuteutapan | Train | NI | **Ishkuteutapana** | Trains | fiche G6-f |  | [x] |
-| Kashutshishit | Tracteur | NAP | **Kashutshishat** | Tracteurs | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
-| Kaneukatet | Véhicule tout terrain | NAP | **Kaneukatetat** | Véhicules tout terrain | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Kashutshishit | Tracteur | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kashutshishat) |  | [ ] |
+| Kaneukatet | Véhicule tout terrain | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kaneukatetat) |  | [ ] |
 | Pipunitapan | Motoneige | NI | **Pipunitapana** | Motoneiges | règle -at / -a |  | [x] |
 | Utapanashkᵘ | Tabagane | NA | **Utapanashkuat** | Tabaganes | règle -at / -a |  | [x] |
 | Nepissik | Bicyclette | NI | **Nepissika** | Bicyclettes | règle -at / -a |  | [x] |
@@ -279,7 +283,7 @@ Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● U
 | Nipisha | Thé | NI | **(toujours au pluriel)** |  | Nipisha (le thé) est le pluriel de nipish (une feuille) : le thé, ce sont des feuilles. |  | [x] |
 | Pakueshikan | Pain | NA | **Pakueshikanat** | Pains | règle -at / -a |  | [x] |
 | Innu-pakueshikan | Bannique | NA | **Innu-pakueshikanat** | Banniques | règle -at / -a |  | [x] |
-| Katetapishkanakanit | Bannique cuite sur le poêlon | NAP | **Katetapishkanakanat** | Banniques cuites sur le poêlon | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Katetapishkanakanit | Bannique cuite sur le poêlon | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Katetapishkanakanat) |  | [ ] |
 | Tekanep | Crêpe | NA | **Tekanepat** | Crêpes | règle -at / -a |  | [x] |
 | Utatshishikan | Beigne | NA | **Utatshishikanat** | Beignes | règle -at / -a |  | [x] |
 | Shipai | Grand-père, pâte molle | NA | **Shipaiat** | Grands-pères, pâtes molles | règle -at / -a |  | [x] |
@@ -325,10 +329,10 @@ Toutes les formes ont le statut « validé ». Dans le jeu, on bascule d'**● U
 | Ushkuetui | Champignon | NA | **Ushkuetuiat** | Champignons | règle -at / -a |  | [x] |
 | Ushkatiapi | Navet | NI | **Ushkatiapia** | Navets | règle -at / -a |  | [x] |
 | Shikakussu | Oignon | NA | **Shikakussuat** | Oignons | règle -at / -a |  | [x] |
-| Katshitshikumakanit | Maïs (blé d’Inde) | NAP | **Katshitshikumakanat** | Maïs (blés d’Inde) | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Katshitshikumakanit | Maïs (blé d’Inde) | NAP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Katshitshikumakanat) |  | [ ] |
 | Nepet | Betterave | NI | **Nepeta** | Betteraves | règle -at / -a |  | [x] |
 | Netamat | Tomate | NI | **Netamata** | Tomates | règle -at / -a |  | [x] |
-| Kashipekuashkuak | Céleri | NIP | **Kashipekuashkuaka** | Céleris | lexique de la thématique (Eric Boily, 25 nov. 2026) |  | [x] |
+| Kashipekuashkuak | Céleri | NIP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kashipekuashkuaka) |  | [ ] |
 
 ## Animé ou inanimé ?
 

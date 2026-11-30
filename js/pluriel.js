@@ -21,7 +21,8 @@
    - nc       : nom non comptable (sucre, lait, beurre…) : pas de pluriel
    - sens     : une seule chose par personne (sa tête, ma mère…) : pas de pluriel
                 proposé dans le jeu
-   - attente  : pluriel à confirmer avec l'équipe avant de l'afficher
+   - attente  : pluriel à confirmer avec l'équipe avant de l'afficher (dont les
+                noms participes NAP et NIP, retirés le 30 nov. 2026)
    - aucun    : mot qui n'est pas un nom (verbe, particule, nombre, couleur…)
    ---------------------------------------------------------------------------- */
 
@@ -74,23 +75,13 @@ const PLURIEL_FORMES = {
   fa_obrother: { pl: 'Nishteshat', src: 'grammaire' },
   fa_ysibling: { pl: 'Nishimat', src: 'G5' },
   /* Lexiques des thématiques, complétés par Eric Boily (25 nov. 2026) */
-  fl_celery: { pl: 'Kashipekuashkuaka', src: 'lexique', genre: 'I' },
-  fl_corn: { pl: 'Katshitshikumakanat', src: 'lexique', genre: 'A' },
-  cu_bannockpan: { pl: 'Katetapishkanakanat', src: 'lexique', genre: 'A' },
   cu_teaspoon: { pl: 'Emikuanissat', src: 'lexique', genre: 'A' },
   cu_saucepan: { pl: 'Kaushushta', src: 'lexique', genre: 'I' },
   cu_roundpot: { pl: 'Uituessikua', src: 'lexique', genre: 'I' },
   cu_kettle: { pl: 'Katepueshtat', src: 'lexique', genre: 'A' },
   b_beetle: { pl: 'Uetemikuanishuat', src: 'lexique', genre: 'A' },
   b_spider2: { pl: 'Pishku-enikuat', src: 'lexique', genre: 'A' },
-  b_cricket: { pl: 'Kamamatuekaneshinat', src: 'lexique', genre: 'A' },
-  b_bigmosq: { pl: 'Kakanukatetat', src: 'lexique', genre: 'A' },
-  b_blackfly: { pl: 'Kapeshkutshemuessat', src: 'lexique', genre: 'A' },
-  t_tractor: { pl: 'Kashutshishat', src: 'lexique', genre: 'A' },
-  t_atv: { pl: 'Kaneukatetat', src: 'lexique', genre: 'A' },
   t_shrimpboat: { pl: 'Tshanipautisha', src: 'lexique', genre: 'I' },
-  f_herring: { pl: 'Kaushkanushtat', src: 'lexique', genre: 'A' },
-  f_smelt: { pl: 'Kauapishishtat', src: 'lexique', genre: 'A' },
   /* Formes données par la grille revue avec Noëlla Mckenzie (25 nov. 2026) */
   t_ship: { pl: 'Ishkuteu-uta', src: 'noella' },
   fl_banana: { pl: 'Ka uakashkuak mina', src: 'noella' },
@@ -148,7 +139,6 @@ const PLURIEL_TOUJOURS = {
   glasses: 'Comme en français, on dit des lunettes : le mot est au pluriel (-a, nom inanimé).',
   ve_suspenders: 'Comme en français, on dit des bretelles : le mot est au pluriel (-a, nom inanimé).',
   fa_ancestors: 'Les ancêtres : le mot est au pluriel (-at, nom animé).',
-  fa_twins: 'Les jumeaux : le mot est au pluriel.',
   fa_children: 'Mes enfants : pluriel de Nitauassim (mon enfant), avec -at.',
   fa_relatives: 'Ma parenté, mes proches : le mot est au pluriel (-at, nom animé).',
   cu_flour: 'Nushkuauat (la farine) a la forme d’un pluriel animé (-at), mais il désigne une matière : il ne se compte pas.',
@@ -176,9 +166,22 @@ const PLURIEL_A_VALIDER = ['bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recr
 /* Pluriel montré selon le genre du jeu, mais retiré du défi « Le bon pluriel » tant que l'équipe n'a pas tranché */
 const PLURIEL_DOUTE = {};
 const PLURIEL_ATTENTE = {
-  ar_drystanding: 'Pashteu-mit est formé de deux parties : où se place la marque du pluriel ?',
-  ar_shavings: 'Kapishataikanishiti est un nom de forme participiale (NIP) : quel pluriel, s’il y a lieu ?'
+  ar_drystanding: 'Pashteu-mit est formé de deux parties : où se place la marque du pluriel ?'
 };
+
+/* Noms participes (NAP, NIP) : retirés du pluriel le 30 nov. 2026.
+   Hubert Lessart a fait remarquer que ces mots en ka- (formés d'un verbe au
+   conjonctif) ne suivent pas la règle -at / -a. Aucun pluriel n'est montré
+   (bouton Un | Plusieurs, « Le bon pluriel », exemples) tant qu'une règle n'a pas
+   été travaillée avec les locuteurs. Les formes retirées restent dans
+   docs/pluriel-validation.md, au statut « à valider ».
+   Les noms qui ne se comptent pas (sucre, poudre à pâte) restent sans pluriel. */
+const PLURIEL_PARTICIPE_TAGS = ['NAP', 'NIP'];
+/* Mots en ka- classés NA ou NI dans le jeu, retirés aussi (exemple donné par Hubert) */
+const PLURIEL_PARTICIPE_MOTS = {
+  f_capelin: 'Kashkanamekush (capelan) est classé NA dans le jeu; Hubert Lessart le range avec les noms en ka- qui ne suivent pas la règle -at / -a.'
+};
+const participe = w => PLURIEL_PARTICIPE_TAGS.includes(w.tag) || !!PLURIEL_PARTICIPE_MOTS[w.id];
 
 /* Traductions françaises au pluriel, quand la règle simple ne suffit pas */
 const PLURIEL_FR = {
@@ -265,11 +268,6 @@ const Pluriel = (() => {
         pl: [{ t: base, k: 'base' }, { t: 'u', k: 'u' }, { t: fin, k: 'sfx', g, regle: fin === marque }]
       };
     }
-    /* Participe en -it : la finale -it devient -at (Kashutshishit → Kashutshishat) */
-    if (sg.endsWith('it') && pl === sg.slice(0, -2) + 'at') {
-      const base = sg.slice(0, -2);
-      return { sg: [{ t: base, k: 'base' }, { t: 'it', k: 'chg' }], pl: [{ t: base, k: 'base' }, { t: 'at', k: 'chg' }], irr: true };
-    }
     /* Nom animé en -a : le -a final devient -at (Nussima → Nussimat) */
     if (g === 'A' && sg.endsWith('a') && pl === sg + 't') {
       const base = sg.slice(0, -1);
@@ -339,6 +337,7 @@ const Pluriel = (() => {
     }
     if (PLURIEL_NC.includes(id)) return { type: 'nc', g, expl: 'Ce nom désigne une matière qui ne se compte pas : on ne le met pas au pluriel.' };
     if (PLURIEL_SENS.includes(id)) return { type: 'sens', g, expl: 'Une seule par personne : le jeu ne propose pas de pluriel pour ce mot.' };
+    if (participe(w)) return { type: 'attente', g, participe: true, expl: 'Ce mot en ka- ne suit pas la règle -at / -a. Son pluriel sera travaillé avec les locuteurs.' };
     if (PLURIEL_ATTENTE[id]) return { type: 'attente', g, expl: 'Pluriel à confirmer avec l’équipe : ' + PLURIEL_ATTENTE[id] };
     if (obviatif(w)) return {
       type: 'obv', g, pl: { innu: w.innu, fr: frPluriel(w), src: PLURIEL_SRC.G5, status: st(id), audio: w.audio || '', audioNote: w.audioNote || '' },
