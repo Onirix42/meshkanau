@@ -178,6 +178,10 @@ sur la provenance du mot. Il enrichit la fiche sans nuire au jeu.
 - [x] Remplir le genre (animé ou inanimé) à partir du dictionnaire innu-aimun.ca
       (9 et 10 nov. 2026) : 244 mots sur 321. Restent les mots introuvables ou
       à genre double, listés dans « Pour les enseignants ».
+- [x] Règle des noms à deux genres (30 nov. 2026) : quand le dictionnaire écrit
+      « NA/NI GEN ni, MUSH na », on garde la valeur GEN (usage général). Appliquée à
+      11 mots; Shapumin (pas de GEN) et Utashtan (E na, O ni, validé par Noëlla)
+      restent à deux genres.
 - [x] Repérer les noms dépendants (parties du corps, parenté) : pastille
       « Nom dépendant » (NAD, NID). Parenté : à faire avec une future thématique.
 - [x] Trancher ushkush / ussun (« son nez ») : on garde ushkush (rencontre
