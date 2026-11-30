@@ -1,6 +1,6 @@
 # Meshkanau : feuille de route
 
-Dernière mise à jour : 24 novembre 2026
+Dernière mise à jour : 30 novembre 2026
 
 Outil web gratuit et non commercial pour apprendre le vocabulaire et les bases
 grammaticales de l'innu-aimun (dialecte de Uashat mak Mani-utenam), en classe
@@ -224,6 +224,30 @@ Branche `phase2-pluriel` (25 nov. 2026), à tester et à valider avant la fusion
 - [ ] Enregistrer les pluriels à Uashat (seuls quelques-uns le sont).
 - [ ] Adapter les défis existants (plateau, panier, muffins) au pluriel. Fait pour les
       muffins (les petits fruits restent au pluriel, comme dans la recette).
+
+## Lettres et sons (branche `phase-alphabet`, 30 novembre 2026)
+
+Tuile « Lettres et sons » (Innu-kapapeikushteshiti) dans « Comprendre la langue »,
+en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
+`docs/alphabet-validation.md`.
+
+- [x] Données : `js/sons.js` (11 lettres et 4 sons combinés : sh, ss, tsh, ᵘ),
+      découpage des mots de Meshkanau en sons, débuts entendus notés à la main,
+      rapport `node outils/couverture-sons.js`. Sons de Uashat seulement.
+- [x] Explorer : paires d'images à écouter (oral); rangées Voyelles, Consonnes et
+      Sons combinés avec trois mots surlignés (écrit); « Les surprises de l'écrit ».
+- [x] Défis à l'oreille : Le même début, L'intrus à l'oreille, Quel son entends-tu ?
+- [x] Défis de lecture : La chasse aux lettres, Le son disparu, Mot en morceaux.
+- [x] Accueil, Comment jouer, mode Classe, sources dans #apropos, police Andika,
+      ᵘ jamais mis en majuscule, saisie w → ᵘ et n' → ń.
+- [ ] Hubert valide à l'oreille les débuts entendus et les mots-vedettes.
+- [ ] Noëlla ou Virginie valident Innu-kapapeikushteshiti, Kauashkamueshiti et
+      Kananapeushteshiti, et les surprises marquées « à valider ».
+- [ ] Critère de fusion : une partie complète de chaque défi d'écoute, jouable
+      sans lire.
+- [ ] Enregistrements manquants : mots avec h (ehe…) et pronoms en ń.
+- [ ] Illustration de la tuile (`img/themes/alphabet.webp`).
+- [ ] Plus tard : « Les jumeaux » (paires de mots qui ne changent que par un son).
 
 ## Phase 3 — Possessifs
 
