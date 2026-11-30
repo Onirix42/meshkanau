@@ -141,11 +141,6 @@ const PLURIEL_FORMES = {
   ve_sandals: { pl: 'Tshishashteussina', src: 'fiche' },
   ve_clogs: { pl: 'Mishtikussina', src: 'fiche' },
   ve_overshoes: { pl: 'Shashapiussina', src: 'fiche' },
-  cu_blueberries: { pl: 'Inniminana', src: 'fiche' },
-  cu_strawberries: { pl: 'Uteiminana', src: 'fiche' },
-  cu_lingonberries: { pl: 'Uishatshimina', src: 'fiche' },
-  cu_cloudberries: { pl: 'Shikuteua', src: 'fiche' },
-  cu_raspberries: { pl: 'Anushkanat', src: 'fiche' }
 };
 
 /* Mots qui s'emploient au pluriel (exceptions au passage au singulier) */
@@ -216,8 +211,6 @@ const PLURIEL_FR = {
   cu_soupbowl: 'Bols à soupe', cu_cup: 'Verres, tasses', cu_tablespoon: 'Cuillères à soupe', cu_knife: 'Couteaux',
   cu_pot: 'Casseroles', cu_waterpail: 'Seaux pour puiser l’eau', cu_fryingpan: 'Poêlons', cu_breadpan: 'Moules à pain',
   cu_dutchoven: 'Chaudrons de fonte', cu_teapot: 'Théières',
-  cu_blueberries: 'Bleuets', cu_strawberries: 'Fraises', cu_lingonberries: 'Graines rouges, airelles vigne d’Ida',
-  cu_cloudberries: 'Plaquebières', cu_raspberries: 'Framboises',
   fl_potato: 'Pommes de terre (patates)', fl_cabbage: 'Choux', fl_grapes: 'Raisins', fl_plum: 'Prunes',
   fa_child: 'Mes enfants', fa_ysibling: 'Mes petits frères ou mes petites sœurs',
   fa_obrother: 'Mes grands frères', fa_osister: 'Mes grandes sœurs', fa_grandmother: 'Mes grands-mères', fa_grandfather: 'Mes grands-pères',
