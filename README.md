@@ -86,6 +86,10 @@ Au primaire, on travaille la langue parlée; l'écrit arrive au secondaire. Par 
 
 Chaque mot enregistré peut être écouté à vitesse normale ou ralentie.
 
+### 🔬 Nom scientifique
+
+À l'écrit, la fiche de l'Explorer affiche le nom scientifique (latin) des oiseaux, des arbres, des petits fruits, des animaux, des poissons et des bestioles : « Nom scientifique : *Rangifer tarandus* ». Il vient du dictionnaire innu-aimun.ca quand celui-ci le donne, sinon de la taxinomie courante (à valider). Le mode Classe peut le retirer (`sans=nom`).
+
 ### Mode Classe (pour les enseignants)
 
 La page [`classe.html`](https://onirix42.github.io/meshkanau/classe.html) prépare une activité pour toute la classe, sans compte ni serveur. L'enseignant choisit :
@@ -94,7 +98,7 @@ La page [`classe.html`](https://onirix42.github.io/meshkanau/classe.html) prépa
 - les **activités** offertes (une seule activité avec une seule thématique : l'élève arrive directement dans l'exercice);
 - le **mode** : 👂 Oral, 📖 Écrit ou au choix de l'élève;
 - le **nombre** : ● Singulier, ●●● Pluriel ou au choix de l'élève;
-- les **aides** à retirer : traductions et bouton « Afficher la traduction », consignes en français, lexique, indices grammaticaux, « Afficher ce mot » en mode oral.
+- les **aides** à retirer : traductions et bouton « Afficher la traduction », consignes en français, lexique, indices grammaticaux, « Afficher ce mot » en mode oral, nom scientifique (`sans=nom`).
 
 La page affiche un code QR (créé dans le navigateur, sans service externe) à projeter au tableau; les élèves le scannent avec l'appareil photo de l'iPad. Tout le réglage tient dans l'adresse, par exemple :
 

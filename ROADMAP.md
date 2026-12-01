@@ -372,6 +372,15 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
       mots dont le genre et le son sont connus, renouvelés à chaque ouverture,
       à chaque « Nouveau défi » et avec le bouton « D'autres mots ». Les deux
       séries fixes de 16 mots restent inchangées.
+- [x] Nom scientifique dans l'Explorer pour les oiseaux, les arbres, les petits
+      fruits, les animaux, les poissons et les bestioles (1er déc. 2026), à l'écrit
+      seulement; le mode Classe peut le retirer (`sans=nom`). Les noms absents du
+      dictionnaire sont à valider (`docs/noms-scientifiques.md`).
+- [x] Mention « Enregistrement du dictionnaire innu-aimun.ca, dialecte central »
+      retirée des fiches et du lexique (1er déc. 2026).
+- [x] « Reconnais le plumage » : plus d'étape 2 pour les manches de saison
+      (1er déc. 2026). Nipin / Pipun nomment la saison, pas le plumage; seule la
+      version d'hiver du huard (Uapi-muakᵘ) garde l'étape 2 en saison.
 - [ ] Affichage d'une planche de 9 mots sur le tableau interactif.
 - [ ] Nouvelles thématiques tirées du plan de cours annuel d'Hubert.
 

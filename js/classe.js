@@ -68,6 +68,7 @@ const CLASSE_REGLAGES = [
       { id: 'lex', label: '📖 Lexique de la thématique', note: 'Le tableau des mots, avec le français, en bas de page', resume: 'lexique' },
       { id: 'gram', label: '🏷️ Indices grammaticaux', note: 'Étiquettes Animé / Inanimé (NA, NI…) et encadré « Comment reconnaître le genre ? »', resume: 'indices grammaticaux' },
       { id: 'mot', label: '🔤 « Afficher ce mot » en mode oral', note: 'Pour les images dont le son est à venir', pour: 'oral', resume: 'mot écrit' },
+      { id: 'nom', label: '🔬 Nom scientifique', note: 'Nom latin sous l’image des oiseaux, des arbres, des petits fruits, des animaux et des poissons', pour: 'ecrit', resume: 'nom scientifique' },
       { id: 'derriere', label: '🔍 « Derrière le mot »', note: 'Petit dessin et explication facultative sur la provenance du mot (couleurs, mois, jours)', resume: 'Derrière le mot' }
     ] }
 

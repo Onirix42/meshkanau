@@ -12,7 +12,8 @@
    1. deux images de la même espèce : lequel est le mâle, la femelle, l'hiver, l'été ?
       (oral : consignes en pictogrammes ♂ ♀ ☀️ ❄️);
    2. écrit seulement : former le nom de la version
-      (Nape- / Ishkue- + -ship / -neu, ou Nipin / Pipun).
+      (Nape- / Ishkue- + -ship / -neu, ou le nom d'hiver du huard).
+      Nipin / Pipun nomment la saison, pas le plumage : pas d'étape 2 pour ces manches.
    Le fichier n'utilise WORDS, render, etc. qu'au moment des appels.
    ---------------------------------------------------------------------------- */
 const Oiseaux = (() => {
@@ -55,7 +56,6 @@ const Oiseaux = (() => {
         h += '</p>';
       }
     }
-    if (b.lat && !ORAL()) h += `<p class="small oiLat">Nom scientifique : ${esc(b.lat)}</p>`;
     return h;
   }
 
@@ -83,6 +83,9 @@ const Oiseaux = (() => {
   }
   function init() { S = { R: rounds(), i: 0, st: 1, pick: null, tries: 0, done: false, ok1: 0, ok2: 0, msg: '', bad: null, p1: null, p2: null, bad2: [] } }
   const key = (r, v) => r.dim === 'sx' ? v.sx : v.sa;
+  /* Étape 2 seulement si la version a son propre nom : Napeship, Ishkueneu, le huard en hiver…
+     Nipin / Pipun nomment la saison, pas le plumage : la manche s'arrête alors à l'étape 1. */
+  const has2 = r => r.dim === 'sx' || findWord(r.id).vers.some(x => x.innu);
   function hint(w) { return w.ind ? ' ' + esc(w.ind) : '' }
   function nameOf(r, v) {
     const w = findWord(r.id);
@@ -99,10 +102,11 @@ const Oiseaux = (() => {
       if (S.tries === 1) S.ok1++;
       S.bad = null;
       if (ORAL()) { S.done = true; S.msg = `<strong>Bravo !</strong> ${IC[key(r, r.t)]}${w.audio ? sayBtn(w) : ''}${r.dim === 'sa' ? ` <button class="mini" onclick="Oiseaux.playSeason('${r.t.sa}')" aria-label="Écouter">🔊</button>` : ''}`; if (r.dim === 'sa') playSeason(r.t.sa) }
-      else { S.st = 2; S.tries = 0; S.msg = '<strong>Bien vu !</strong> ' + (r.dim === 'sx' ? 'Maintenant, forme son nom : le début dit si c’est un mâle ou une femelle, la fin dit la famille d’oiseaux.' : 'Maintenant, choisis le bon nom pour ce plumage.') }
+      else if (!has2(r)) { S.done = true; S.msg = '<strong>Bien vu !</strong> ' + expl(r) }
+      else { S.st = 2; S.tries = 0; S.msg = '<strong>Bien vu !</strong> ' + (r.dim === 'sx' ? 'Maintenant, forme son nom : le début dit si c’est un mâle ou une femelle, la fin dit la famille d’oiseaux.' : 'Maintenant, choisis son nom pour cette saison.') }
     } else {
       S.bad = k;
-      if (S.tries >= 2) { S.done = !ORAL() ? false : true; S.msg = 'Ce n’est pas celui-là. La bonne image est encadrée en vert.' + hint(w); if (!ORAL()) { S.st = 2; S.tries = 0; S.reveal1 = true } }
+      if (S.tries >= 2) { S.done = !ORAL() ? false : true; S.msg = 'Ce n’est pas celui-là. La bonne image est encadrée en vert.' + hint(w); if (!ORAL()) { if (has2(r)) { S.st = 2; S.tries = 0; S.reveal1 = true } else { S.done = true; S.reveal1 = true; S.msg += ' ' + expl(r) } } }
       else S.msg = 'Regarde encore les deux images.' + hint(w);
     }
     render();
@@ -144,7 +148,7 @@ const Oiseaux = (() => {
     if (S.i >= N) {
       $('drawing').innerHTML = numSVG + `<div class="oiDuo"><img src="img/oi_ahaueu_m_pipun.webp" alt=""><img src="img/oi_ahaueu_m_nipin.webp" alt=""></div>`;
       $('drawingHelp').textContent = 'Défi terminé !';
-      P.innerHTML = `<span class="pill">Défi terminé</span><h2 class="word">${S.ok1} / ${N}</h2><p>Plumages reconnus du premier coup.</p>${ORAL() ? '' : `<p><strong>${S.ok2} / ${N}</strong> noms formés du premier coup.</p>`}<p class="small">Napeship, Ishkueship, Napeneu, Ishkueneu, Nipin, Pipun : rejoue pour les retrouver sans l’aide en français.</p><button class="primary" onclick="setMode('plumage')">Nouveau défi</button> <button onclick="setMode('explore')">Explorer les oiseaux</button>`;
+      P.innerHTML = `<span class="pill">Défi terminé</span><h2 class="word">${S.ok1} / ${N}</h2><p>Plumages reconnus du premier coup.</p>${ORAL() || !S.R.filter(has2).length ? '' : `<p><strong>${S.ok2} / ${S.R.filter(has2).length}</strong> noms formés du premier coup.</p>`}<p class="small">Napeship, Ishkueship, Napeneu, Ishkueneu, Nipin, Pipun : rejoue pour les retrouver sans l’aide en français.</p><button class="primary" onclick="setMode('plumage')">Nouveau défi</button> <button onclick="setMode('explore')">Explorer les oiseaux</button>`;
       return;
     }
     const r = S.R[S.i], w = findWord(r.id), t = r.t, k = key(r, t);
@@ -163,7 +167,7 @@ const Oiseaux = (() => {
         q += `<p>Comment dit-on ${IC[t.sx]}${fr ? ' ' + SAY[t.sx] : ''} ?</p><div class="combo"><h3>Le début</h3><div class="choices">${shuffleFixed(['Nape', 'Ishkue'], r.id).map(x => btn('p1', x, x + '-')).join('')}</div><h3>La fin</h3><div class="choices">${shuffleFixed(['ship', 'neu'], r.id + 'f').map(x => btn('p2', x, '-' + x)).join('')}</div></div><p class="oiForm" lang="moe">${S.p1 || '…'}${S.p2 || '…'}</p>`;
       } else {
         const opts = [r.a, r.b].map(v => nameOf(r, v));
-        q += `<p>Quel nom pour ce plumage ?</p><div class="choices">${opts.map(x => btn('p1', x, esc(x))).join('')}</div>`;
+        q += `<p>Comment s’appelle-t-il ${t.sa === 'pipun' ? 'en hiver' : 'en été'} ?</p><div class="choices">${opts.map(x => btn('p1', x, esc(x))).join('')}</div>`;
       }
     }
     P.innerHTML = `<span class="pill">Plumage ${S.i + 1} / ${N}${S.st === 2 ? ' · étape 2' : ''}</span><div class="progress"><div style="width:${S.i / N * 100}%"></div></div>${q}<div id="feedback" class="feedback" role="status" aria-live="polite">${S.msg || (S.st === 1 ? (ORAL() ? 'Touche une image.' : 'Touche une des deux images.') : 'Choisis, puis vérifie.')}</div><p>${S.done ? `<button class="primary" onclick="Oiseaux.next()">${S.i + 1 < N ? 'Oiseau suivant' : 'Voir mon résultat'}</button>` : S.st === 2 ? `<button class="primary" onclick="Oiseaux.check2()">Vérifier</button>` : ''}</p>`;
