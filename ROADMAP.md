@@ -1,6 +1,6 @@
 # Meshkanau : feuille de route
 
-Dernière mise à jour : 30 novembre 2026
+Dernière mise à jour : 1er décembre 2026
 
 Outil web gratuit et non commercial pour apprendre le vocabulaire et les bases
 grammaticales de l'innu-aimun (dialecte de Uashat mak Mani-utenam), en classe
@@ -310,6 +310,18 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
   - [ ] Sons à enregistrer à Uashat pour les mots sans enregistrement, dont
         « meshkanau » seul pour la bulle de l'entête.
   - [ ] Verbes et actions du cahier : plus tard (phase 5).
+- [x] Pineshishat · Les oiseaux (`main`, 1er déc. 2026) : 35 oiseaux de la fiche
+      de Virginie Michel en six illustrations (Pineuat, Shishipat, Pineshishat),
+      tous NA (dictionnaire innu-aimun.ca). Vignettes des versions dans
+      l'Explorer (♂ Napeship / ♀ Ishkueship, ♂ Napeneu / ♀ Ishkueneu, ☀️ Nipin /
+      ❄️ Pipun; 4 versions pour Ahaueu). Le bon pluriel offert; pas de « Trie
+      les noms » (comme les autres animaux). Nouveau défi « 🪶 Reconnais le
+      plumage » (oral et écrit). Grille : `docs/oiseaux-validation.md`.
+  - [ ] Validation (Virginie Michel, Noëlla Mckenzie, Hubert Lessart) : écarts
+        de la fiche (Ahaueu, Ashi-muakᵘ, macreuses), espèces incertaines,
+        pluriels par la règle.
+  - [ ] Sons de Uashat pour 31 oiseaux, Napeship, Ishkueship, Napeneu, Ishkueneu.
+  - [ ] Plus tard, dans Innu-assi : le nid, l'œuf, la plume (signes du territoire).
 - [x] Comparer les couleurs du cahier avec la thématique actuelle.
 - [x] Mode oral prioritaire (on parle → on lit), 19 nov. 2026 : les mots
       écrits, la traduction et les indications grammaticales sont masqués par

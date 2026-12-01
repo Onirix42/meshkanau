@@ -45,6 +45,8 @@ const PLURIEL_SRC = {
 /* Pluriels donnés tels quels par une source (priorité sur la règle).
    audio : enregistrement de la forme plurielle, s'il existe. */
 const PLURIEL_FORMES = {
+  /* Titres de la fiche Pineshishat de Virginie Michel (1er déc. 2026) */
+  oi_x_pineshish: { pl: 'Pineshishat', src: 'Titre de la fiche Pineshishat de Virginie Michel' }, oi_x_pineu: { pl: 'Pineuat', src: 'Titre de section de la fiche Pineshishat de Virginie Michel' }, oi_x_shiship: { pl: 'Shishipat', src: 'Titre de section de la fiche Pineshishat de Virginie Michel' },
   /* Exemples des fiches de grammaire : la règle est confirmée mot pour mot */
   a_caribou: { pl: 'Atikuat', src: 'grammaire' },
   a_moose: { pl: 'Mushat', src: 'G5' },
@@ -158,7 +160,8 @@ const PLURIEL_SENS = ['me_sun', 'me_moon', 'me_sky', 'head', 'face', 'chest', 'b
 
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
-const PLURIEL_A_VALIDER = ['bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
+const PLURIEL_A_VALIDER = [/* Pineshishat (1er déc. 2026) : pluriels des oiseaux calculés par la règle, à valider */ 'oi_innineu', 'oi_kashkanat', 'oi_uapineu', 'oi_pashpassu', 'oi_nishk', 'oi_apishtiss', 'oi_uapishk', 'oi_kakatshiship', 'oi_muak', 'oi_ashimuak', 'oi_inniship', 'oi_mishikushk', 'oi_ushik', 'oi_mishtashik', 'oi_ahaueu', 'oi_nutshi', 'oi_kuaikan', 'oi_kuishku', 'oi_umamuk', 'oi_missip', 'oi_ueuinni', 'oi_pashpashteu', 'oi_uishkatshan', 'oi_uapitshiminikush', 'oi_shakuekanish', 'oi_pipitsheu', 'oi_kakatshu', 'oi_ahashu', 'oi_mukamishu', 'oi_tshiashku', 'oi_uhumishu', 'oi_papanatshishish', 'oi_uapakanu', 'oi_mitshishu', 'oi_nutshineueshu',
+  'bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
   'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree',
   'pf_inniminan', 'pf_massekuminan', 'pf_assimin', 'pf_nissimin', 'pf_shapumin', 'pf_innitshimin', 'pf_kakumin', 'pf_upueiminan', 'pf_mushumin', 'pf_kakatshimin', 'pf_pineminanish', 'pf_shashakuminan', 'pf_anikutshashimin', 'pf_uapushimin', 'pp_inniminan', 'pp_shikuteu', 'pp_uishatshimin', 'pp_anushkan', 'pp_uteiminan', 'pp_massekuminan', 'pp_assimin', 'pp_nissimin', 'pp_shapumin', 'pp_innitshimin', 'pp_kakumin', 'pp_upueiminan', 'pp_mushumin', 'pp_kakatshimin', 'pp_pineminanish', 'pp_shashakuminan', 'pp_anikutshashimin', 'pp_uapushimin'];
 
@@ -186,6 +189,7 @@ const participe = w => PLURIEL_PARTICIPE_TAGS.includes(w.tag) || !!PLURIEL_PARTI
 
 /* Traductions françaises au pluriel, quand la règle simple ne suffit pas */
 const PLURIEL_FR = {
+  oi_ahaueu: 'Hareldes kakawi (canards kakawi)', oi_uishkatshan: 'Geais du Canada (mésangeais)', oi_tshiashku: 'Goélands, mouettes',
   eye: 'Ses yeux', g_g2_11: 'Ses yeux', eye_white: 'Blancs des yeux', eye_skin: 'Peau qui entoure les yeux',
   hair: 'Des cheveux', lashes: 'Des cils', tears: 'Des larmes', glasses: 'Des lunettes',
   brows: 'Ses sourcils', g_g2_5: 'Ses sourcils', nostril: 'Ses narines', nail: 'Ses ongles',
