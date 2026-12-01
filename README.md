@@ -44,6 +44,15 @@ Tuile de la section « Comprendre la langue » (branche `phase-alphabet`, à val
 
 Les débuts entendus des défis d'écoute sont notés à la main (`DEBUTS` dans `js/sons.js`), jamais déduits de l'écrit. Le rapport `node outils/couverture-sons.js` (→ `docs/alphabet-couverture.md`) compte, pour chaque son, les mots de Meshkanau qui le contiennent et ceux qui ont un son et une image.
 
+### Jouer avec la langue
+
+Section de l'accueil sous « Comprendre la langue » (1er déc. 2026, `js/jeux.js`). Deux jeux réinvestissent les mots illustrés de toutes les thématiques; l'élève choisit une thématique de mots ou toutes.
+
+- **🃏 Trouve les paires** (`#memoire`) : jeu de mémoire. 🔤 Image ↔ mot (mode écrit) ou 🔊 Image ↔ son (oral et écrit, avec les sons de Uashat). De 3 à 12 paires : 3 ou 4 pour les plus jeunes, 6 ou 8 au primaire, 10 ou 12 au secondaire. Bilan avec les mots trouvés.
+- **🟩 Devine le mot** (`#devine`) : le mot mystère en six essais, à la manière de Wordle (mode écrit). Une case par son, comme dans Mot en morceaux : tsh, sh et ss comptent pour un seul son, le petit ᵘ a sa case. Vert : bien placé; orange : ailleurs dans le mot; gris : absent. Mots courts (4–5 sons), moyens (6–7) ou longs (8–9); clavier innu à l'écran ou clavier physique (w → ᵘ); indices facultatifs (image, son). Un essai qui forme un autre mot de Meshkanau est signalé.
+
+Les jeux utilisent tous les mots des fiches, y compris ceux dont la graphie et le son sont encore à valider. Les titres en innu-aimun des deux jeux restent à trouver avec Virginie Michel.
+
 ### ● Un · ●●● Plusieurs (le pluriel)
 
 Les mots du jeu sont donnés au singulier (un mocassin, un bleuet, une mitaine), sauf ceux qui s'emploient toujours au pluriel (des lunettes, les ancêtres, mes enfants…). Dans les thématiques qui ont des noms (corps, famille, animaux, poissons, bestioles, transport, bâtiments, vêtements, cuisine, fruits, animé ou inanimé), le sélecteur « ● Singulier | ●●● Pluriel » et le bouton « ● Un | ●●● Plusieurs » de la fiche font passer le mot au pluriel.
@@ -109,6 +118,8 @@ La page affiche un code QR (créé dans le navigateur, sans service externe) à 
 La page enseignant compte quatre blocs : 1. Mode de jeu, 2. Thématiques et activités (chaque thématique choisie affiche ses activités, toutes cochées; on décoche celles qu'on ne veut pas, avec un raccourci pour toutes les thématiques à la fois), 3. Singulier ou pluriel, 4. Aides affichées. Les activités réglées pour une thématique s'écrivent `thématique.activité`, par exemple `act=cuisine.find,cuisine.tray,fruits.choose`; une thématique sans jeton garde toutes ses activités. Les anciennes adresses (`act=find,tray`, activités communes à toutes les thématiques) restent valables.
 
 Un bandeau « 🏫 Mode Classe » rappelle le réglage. Le réglage tient 3 heures dans l'onglet, même si l'élève recharge la page; pour le quitter avant, garder le doigt appuyé 3 secondes sur « 🔒 Quitter ». Le mode Classe ne modifie pas les réglages enregistrés sur l'iPad. Un paramètre inconnu est ignoré.
+
+Pour les jeux, un bloc « Jeux · Jouer avec la langue » (affiché seulement si un jeu est offert) règle le nombre de paires (`paires=3…12`), la longueur du mot mystère (`long=court|moyen|long`, mode écrit) et les thématiques de mots des jeux (`jmots=animaux,oiseaux`; sinon les thématiques de mots choisies, sinon toutes). Exemple : `?classe&themes=memoire,devine&paires=4&long=court`.
 
 **Ajouter un réglage** (possessifs…) : ajouter une entrée dans `CLASSE_REGLAGES` (`js/classe.js`). Elle apparaît alors automatiquement dans `classe.html`, dans l'adresse, dans le code QR et dans le résumé; il reste à en tenir compte dans le jeu (`CL.<id>` dans `index.html`).
 

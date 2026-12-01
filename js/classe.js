@@ -72,11 +72,35 @@ const CLASSE_REGLAGES = [
       { id: 'derriere', label: '🔍 « Derrière le mot »', note: 'Petit dessin et explication facultative sur la provenance du mot (couleurs, mois, jours)', resume: 'Derrière le mot' }
     ] }
 
+  /* Jeux de la section « Jouer avec la langue » (js/jeux.js) : un seul bloc dans classe.html (groupe: 'jeux'),
+     affiché seulement si un jeu est offert. jeu : le réglage ne sert qu'à ce jeu. */
+  ,{ id: 'jmots', param: 'jmots', type: 'cases', groupe: 'jeux', titre: 'Mots utilisés dans les jeux', prefixe: 'Mots des jeux : ', vide: 'Toutes les thématiques de mots',
+    aide: 'Les jeux tirent leurs mots de ces thématiques. Aucune cochée : les thématiques de mots choisies plus haut, sinon toutes. L’élève peut aussi choisir une seule de ces thématiques.',
+    options: () => JEUX_SOURCES.map(id => { const t = THEMES.find(x => x.id === id); return { id, label: t ? t.name : id }; }) }
+
+  ,{ id: 'paires', param: 'paires', type: 'choix', groupe: 'jeux', jeu: 'memoire', titre: '🃏 Trouve les paires : nombre de paires', defaut: 'libre',
+    aide: '3 ou 4 paires pour les plus jeunes, 6 ou 8 au primaire, 10 ou 12 au secondaire. Au choix : l’élève choisit.',
+    options: [
+      { id: '3', label: '3', resume: '3 paires' }, { id: '4', label: '4', resume: '4 paires' }, { id: '6', label: '6', resume: '6 paires' },
+      { id: '8', label: '8', resume: '8 paires' }, { id: '10', label: '10', resume: '10 paires' }, { id: '12', label: '12', resume: '12 paires' },
+      { id: 'libre', label: 'Au choix de l’élève', resume: 'paires au choix' }
+    ] }
+
+  ,{ id: 'longueur', param: 'long', type: 'choix', groupe: 'jeux', jeu: 'devine', pour: 'ecrit', titre: '🟩 Devine le mot : longueur du mot', defaut: 'libre',
+    aide: 'Le nombre de sons (de cases) du mot mystère. tsh, sh et ss comptent pour un seul son. Se joue en mode écrit.',
+    options: [
+      { id: 'court', label: 'Court · 4 ou 5 sons', resume: 'mots courts' }, { id: 'moyen', label: 'Moyen · 6 ou 7 sons', resume: 'mots moyens' },
+      { id: 'long', label: 'Long · 8 ou 9 sons', resume: 'mots longs' }, { id: 'libre', label: 'Au choix de l’élève', resume: 'longueur au choix' }
+    ] }
+
   /* Réglages à venir : décommenter et adapter quand le jeu les prendra en charge.
   ,{ id: 'poss', param: 'poss', type: 'choix', titre: 'Possessifs', defaut: 'non', pret: false,
      options: [ { id: 'non', label: 'Sans possessifs' }, { id: 'oui', label: 'Avec possessifs' } ] }
   */
 ];
+
+/* Blocs qui réunissent plusieurs réglages dans classe.html */
+const CLASSE_GROUPES = { jeux: { titre: 'Jeux · Jouer avec la langue', aide: 'Pour 🃏 Trouve les paires et 🟩 Devine le mot. Ce bloc n’apparaît que si un jeu est offert.', jeux: ['memoire', 'devine'] } };
 
 const Classe = {
   reglages: () => CLASSE_REGLAGES.filter(r => r.pret !== false),
@@ -140,14 +164,24 @@ const Classe = {
           return (t ? t.name : id) + (sp.length && !court ? ' (' + sp.map(al).join(', ') + ')' : '');
         }).join(', ') : 'Toutes les thématiques');
       }
-      else if (r.type === 'cases') { const g = v.filter(x => !x.includes('.')); if (g.length) out.push((v.length > g.length ? 'Ailleurs : ' : '') + g.map(lab).join(', ')); else if (!court && !v.length) out.push('Toutes les activités'); }
-      else if (r.type === 'choix') { if (v !== r.defaut || !court) out.push(v === 'libre' && r.id === 'mode' ? 'Oral ou écrit au choix' : v === 'tous' && r.id === 'nombre' ? 'Singulier ou pluriel au choix' : lab(v)); }
+      else if (!Classe.sert(r, cfg)) continue;
+      else if (r.type === 'cases') { const g = v.filter(x => !x.includes('.')); if (g.length) out.push((r.prefixe || (v.length > g.length ? 'Ailleurs : ' : '')) + g.map(lab).join(', ')); else if (!court && !v.length && r.id === 'act') out.push('Toutes les activités'); }
+      else if (r.type === 'choix') { if (v !== r.defaut || !court) out.push(v === 'libre' && r.id === 'mode' ? 'Oral ou écrit au choix' : v === 'tous' && r.id === 'nombre' ? 'Singulier ou pluriel au choix' : ((opts.find(o => o.id === v) || {}).resume || lab(v))); }
       else if (r.type === 'sans') {
         const utiles = v.filter(id => { const o = opts.find(x => x.id === id); return o && Classe.utile(o, cfg); });
         if (utiles.length) out.push('Sans ' + utiles.map(id => opts.find(o => o.id === id).resume || lab(id)).join(', '));
       }
     }
     return out.join(' · ');
+  },
+
+  /* Un réglage de jeu ne sert que si ce jeu (ou un des jeux du groupe) est offert */
+  sert(r, cfg) {
+    const ts = cfg.themes && cfg.themes.length ? cfg.themes : THEMES.map(t => t.id);
+    if (r.pour && cfg.mode && cfg.mode !== 'libre' && cfg.mode !== r.pour) return false;
+    if (r.jeu) return ts.includes(r.jeu);
+    if (r.groupe && CLASSE_GROUPES[r.groupe]) return CLASSE_GROUPES[r.groupe].jeux.some(j => ts.includes(j));
+    return true;
   },
 
   /* Une option liée au mode oral ou écrit ne sert que dans ce mode */

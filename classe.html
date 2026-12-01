@@ -156,8 +156,8 @@ footer{margin:24px 0;text-align:center}
   <p class="tconsigne">📷 Ouvre l’appareil photo de l’iPad et vise le code.</p>
 </dialog>
 
-<script src="js/catalogue.js?v=20261201lat"></script>
-<script src="js/classe.js?v=20261201lat"></script>
+<script src="js/catalogue.js?v=20261201jeux"></script>
+<script src="js/classe.js?v=20261201jeux"></script>
 <script src="js/qrcode.js?v=20261125l"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -167,7 +167,7 @@ let cfg = new URLSearchParams(location.search).has('classe') ? Classe.lire(new U
 /* Activités qu'une thématique peut offrir (même logique que le jeu; « Trie les noms »
    n'apparaît que si le genre des mots de la thématique est indiqué : TRI_THEMES). */
 function dispo(t) {
-  let m = t === 'genre' ? ['explore', 'sort'] : t === 'pluriel' || t === 'alphabet' ? ['explore'] : ['explore', 'find', 'choose'];
+  let m = JEUX_THEMES.includes(t) ? [] : t === 'genre' ? ['explore', 'sort'] : t === 'pluriel' || t === 'alphabet' ? ['explore'] : ['explore', 'find', 'choose'];
   if (TRI_THEMES.includes(t)) m.push('sort');
   (DEFIS[t] || []).forEach(d => m.push(d[0]));
   if (PLURIEL_THEMES.includes(t)) m.push('plur');
@@ -227,7 +227,7 @@ const RENDUS = {
     return `<div class="chips">${Classe.options(r).map(o => {
       let ok = optionUtile(r, o), why = !Classe.utile(o, cfg) ? 'Mode écrit seulement' : (o.themes && !ok ? 'Pas dans les thématiques choisies' : (o.note || ''));
       return `<button type="button" class="chip" data-r="${r.id}" data-v="${o.id}" aria-pressed="${ok && cfg[r.id].includes(o.id)}" ${ok ? '' : 'disabled'}>${esc(o.label)}${why ? `<small>${esc(why)}</small>` : ''}</button>`;
-    }).join('')}</div><div class="quick"><button type="button" data-clear="${r.id}">Tout décocher (toutes les activités)</button></div>`;
+    }).join('')}</div><div class="quick"><button type="button" data-clear="${r.id}">${r.id === 'act' ? 'Tout décocher (toutes les activités)' : 'Tout décocher (' + esc((r.vide || 'tout').toLowerCase()) + ')'}</button></div>`;
   },
   choix(r) {
     return `<div class="seg" role="radiogroup" aria-label="${esc(r.titre)}">${Classe.options(r).map(o =>
@@ -267,8 +267,17 @@ function blocActivites() {
 
 function renderReglages() {
   let focus = document.activeElement && document.activeElement.dataset ? [document.activeElement.dataset.r, document.activeElement.dataset.v] : null;
-  $('reglages').innerHTML = Classe.reglages().filter(r => !r.dans).map((r, i) =>
-    `<section class="card" aria-labelledby="h-${r.id}"><div class="rhead"><h2 id="h-${r.id}">${i + 1}. ${esc(r.titre)}</h2></div>${r.aide ? `<p class="small raide">${esc(r.aide)}</p>` : ''}${(RENDUS[r.type] || (() => ''))(r)}</section>`).join('');
+  /* Un bloc par réglage; les réglages d'un même groupe (ex. jeux) partagent un bloc, affiché seulement s'il sert */
+  let blocs = [], vus = new Set();
+  Classe.reglages().filter(r => !r.dans).forEach(r => {
+    if (!r.groupe) { blocs.push({ id: r.id, titre: r.titre, aide: r.aide, html: (RENDUS[r.type] || (() => ''))(r) }); return; }
+    if (vus.has(r.groupe)) return; vus.add(r.groupe);
+    let g = CLASSE_GROUPES[r.groupe], membres = Classe.reglages().filter(x => x.groupe === r.groupe && Classe.sert(x, cfg));
+    if (!membres.length) return;
+    blocs.push({ id: r.groupe, titre: g.titre, aide: g.aide, html: membres.map(x => `<h3 class="etape" id="h-${x.id}">${esc(x.titre)}</h3>${x.aide ? `<p class="small raide">${esc(x.aide)}</p>` : ''}${(RENDUS[x.type] || (() => ''))(x)}`).join('') });
+  });
+  $('reglages').innerHTML = blocs.map((b, i) =>
+    `<section class="card" aria-labelledby="h-${b.id}"><div class="rhead"><h2 id="h-${b.id}">${i + 1}. ${esc(b.titre)}</h2></div>${b.aide ? `<p class="small raide">${esc(b.aide)}</p>` : ''}${b.html}</section>`).join('');
   if (renderReglages.f) { let b = document.querySelector(renderReglages.f); renderReglages.f = null; if (b) { b.focus(); return; } }
   if (focus && focus[0]) { let b = document.querySelector(`[data-r="${focus[0]}"][data-v="${focus[1]}"]`); if (b && !b.disabled) b.focus(); }
 }
@@ -282,6 +291,7 @@ function nettoye() {
       let o = Classe.options(r).find(x => x.id === v); return o && optionUtile(r, o);
     });
     if (r.type === 'sans') c[r.id] = c[r.id].filter(v => { let o = Classe.options(r).find(x => x.id === v); return o && Classe.utile(o, cfg); });
+    if (!Classe.sert(r, c)) c[r.id] = r.type === 'choix' ? r.defaut : [];
   }
   return c;
 }

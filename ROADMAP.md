@@ -262,6 +262,15 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 - [ ] Illustration de la tuile (`img/themes/alphabet.webp`).
 - [ ] Plus tard : « Les jumeaux » (paires de mots qui ne changent que par un son).
 
+## Jouer avec la langue (directement dans `main`, 1er décembre 2026)
+
+- [x] Section d'accueil « Jouer avec la langue » sous « Comprendre la langue », avec deux tuiles et le mode Classe (`paires=`, `long=`, `jmots=`).
+- [x] 🃏 Trouve les paires : Image ↔ mot, Image ↔ son, 3 à 12 paires, une thématique ou toutes.
+- [x] 🟩 Devine le mot : six essais, une case par son (tsh, sh, ss, ᵘ), trois longueurs.
+- [ ] Premier essai en classe (primaire et secondaire) et retours des élèves.
+- [ ] Titres en innu-aimun des jeux avec Virginie Michel; ne garder que les mots validés quand la liste sera assez longue.
+- [ ] Jeux suivants possibles : mots mystères, mots croisés.
+
 ## Phase 3 — Possessifs
 
 - [ ] Ajouter les formes possessives (mon, ton, son), validées avec Hubert.
