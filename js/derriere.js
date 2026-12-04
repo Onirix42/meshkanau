@@ -371,7 +371,7 @@ Object.assign(DM_MOTS, {
   },
   "fa_grandfather": {
     "t": "<i>Nimushum</i> indique déjà le lien avec moi. Pour parler de ton grand-père, on dit <i>tshimushum</i> : le début du mot change avec la personne.",
-    "o": "Ce mot indique déjà le lien avec moi. Quand on parle de ta grand-père plutôt que de la mienne, le début du mot change.",
+    "o": "Ce mot indique déjà le lien avec moi. Quand on parle de ton grand-père plutôt que du mien, le début du mot change.",
     "src": [
       "FAM_G9"
     ],
