@@ -170,17 +170,537 @@ const DM_MOTS = {
     o: 'Ce mot fait penser à « faire son dimanche » : un jour sans travail.' }
 };
 
+/* ---------- Extension : propositions documentées, décembre 2026 ----------
+   true : nouvelles capsules visibles avec la mention « Proposition à valider ».
+   false : seules les nouvelles capsules passées à « validé » sont visibles.
+   Après validation locale, renseigner aussi vsrc (nom complet, date).
+   Les anciennes capsules restent inchangées, sauf février, suspendu ci-dessous.
+   DM_SOURCES est un registre : ajouter également les références à la page À propos,
+   car index.html ne lit pas automatiquement ce registre.
+*/
+const DM_MODE_REVISION = true;
+
+Object.assign(DM_SOURCES, {
+  "BAT_LEC12": {
+    "label": "Leçon 12 : terminaison -tshuap pour les bâtiments, innu-aimun.ca",
+    "url": "https://lessons.innu-aimun.ca/lessons/view/12?locale=fra"
+  },
+  "BAT_ECOLE": {
+    "label": "Alexandre Caputo, « L’innu-aimun sous la loupe », Le Nord-Côtier, 30 mars 2023; propos de professionnels de l’Institut Tshakapesh",
+    "url": "https://lenord-cotier.com/2023/03/30/linnu-aimun-sous-la-loupe/"
+  },
+  "FAM_G9": {
+    "label": "Yvette Mollen, « Les noms animés dépendants », fiche G9-f, 2017",
+    "url": "https://www.innu-aimun.ca/wp-content/uploads/2017/07/G9-f.pdf"
+  },
+  "FAM_VOC": {
+    "label": "« Le vocatif », grammaire en ligne, innu-aimun.ca",
+    "url": "https://innu-aimun.ca/francais/grammaire/noms/vocatif/"
+  },
+  "DIM_GRAM": {
+    "label": "« Noms » : le diminutif, grammaire en ligne, innu-aimun.ca",
+    "url": "https://www.innu-aimun.ca/francais/grammaire/noms/"
+  },
+  "DIM_GUIDE": {
+    "label": "Practical Guide to Montagnais Spelling : exemples de diminutifs",
+    "url": "https://www.innu-aimun.ca/wp-content/uploads/2020/01/Guide_Montagnais_Spelling.pdf"
+  },
+  "PLANTES_RAB": {
+    "label": "Compte rendu de La Terre qui pousse. L’ethnobotanique innue d’Ekuanitshit, Rabaska, vol. 14, 2016 : finale -akashi, « plante à fruits »",
+    "url": "https://www.erudit.org/fr/revues/rabaska/2016-v14-rabaska02663/1037470ar.pdf"
+  },
+  "TRAIN_ESS": {
+    "label": "Entreprises Essipit, « The Innu Community » : ishkuteutapan, ishkuteu + utapan",
+    "url": "https://vacancesessipit.com/en/about/the-innu-community/"
+  },
+  "CIEL_LEC10": {
+    "label": "Labrador Innu-Aimun, leçon 10, traduction française : pishimu, tshishikau, tipishkau (autre variété dialectale)",
+    "url": "https://www.innu-aimun.ca/wp-content/uploads/2021/06/LEC%CC%A7ON-10-e%CC%81dition-2010-traduction-2020.pdf"
+  }
+});
+Object.assign(DM_PICS, {
+  "batiment": "<path d=\"M8 34V10h24v24M5 34h30M16 34V24h8v10M13 16h3m8 0h3\"/>",
+  "ecole": "<path d=\"M5 17L20 6l15 11M8 16v18h24V16M16 34V24h8v10M20 6V3h8v5h-8\"/>",
+  "appel": "<path d=\"M7 8h26v17H19l-8 7v-7H7zM13 15h14M13 20h9\"/>",
+  "fratrie": "<circle cx=\"13\" cy=\"10\" r=\"4\"/><circle cx=\"28\" cy=\"16\" r=\"3\"/><path d=\"M6 33V24a7 7 0 0 1 14 0v9M23 33v-6a5 5 0 0 1 10 0v6\"/>",
+  "lien": "<circle cx=\"11\" cy=\"12\" r=\"4\"/><circle cx=\"29\" cy=\"12\" r=\"4\"/><path d=\"M5 31v-6a6 6 0 0 1 12 0v6M23 31v-6a6 6 0 0 1 12 0v6M15 14h10\"/>",
+  "petit": "<circle cx=\"13\" cy=\"20\" r=\"8\"/><circle cx=\"31\" cy=\"20\" r=\"4\"/>",
+  "train": "<path d=\"M7 28V18h18v10zM25 28V12h8v16M4 28h32M6 35h30M11 18v-6h5v6M12 7c-3-3 3-3 1-6\"/><circle cx=\"13\" cy=\"30\" r=\"3\"/><circle cx=\"29\" cy=\"30\" r=\"3\"/>",
+  "plante": "<path d=\"M20 35V16M20 24c-7 0-11-4-11-9 7 0 11 4 11 9zM20 29c7 0 11-4 11-9-7 0-11 4-11 9zM10 35h20\"/><circle cx=\"20\" cy=\"10\" r=\"4\"/>"
+});
+Object.assign(DM_MOTS, {
+  "bt_school": {
+    "t": "Ce nom peut se comprendre comme « l’endroit où l’on enseigne ». Sa fin, <i>-tshuap</i>, se retrouve dans plusieurs noms de bâtiments.",
+    "o": "Ce nom raconte ce qu’on fait dans ce bâtiment : c’est l’endroit où l’on enseigne.",
+    "src": [
+      "BAT_ECOLE",
+      "BAT_LEC12"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "ecole"
+  },
+  "bt_store": {
+    "t": "As-tu remarqué la fin <i>-tshuap</i> ? Elle se retrouve dans plusieurs noms de bâtiments, comme celui de l’école.",
+    "o": "Écoute la fin du mot : on entend aussi cette fin dans le nom de l’école. C’est une fin que partagent plusieurs noms de bâtiments.",
+    "src": [
+      "BAT_LEC12"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "batiment",
+    "noteValidation": "Observation de la finale seulement; aucune décomposition du début du mot n’est affirmée."
+  },
+  "bt_hospital": {
+    "t": "As-tu remarqué la fin <i>-tshuap</i> ? Elle se retrouve dans plusieurs noms de bâtiments, comme celui de l’école.",
+    "o": "Écoute la fin du mot : on entend aussi cette fin dans le nom de l’école. C’est une fin que partagent plusieurs noms de bâtiments.",
+    "src": [
+      "BAT_LEC12"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "batiment",
+    "noteValidation": "Observation de la finale seulement; aucune décomposition du début du mot n’est affirmée."
+  },
+  "bt_postoffice": {
+    "t": "As-tu remarqué la fin <i>-tshuap</i> ? Elle se retrouve dans plusieurs noms de bâtiments, comme celui de l’hôpital.",
+    "o": "Écoute la fin du mot : on entend aussi cette fin dans le nom de l’hôpital. C’est une fin que partagent plusieurs noms de bâtiments.",
+    "src": [
+      "BAT_LEC12"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "batiment",
+    "noteValidation": "Observation de la finale seulement; aucune décomposition du début du mot n’est affirmée."
+  },
+  "bt_recreation": {
+    "t": "As-tu remarqué la fin <i>-tshuap</i> ? Elle se retrouve dans plusieurs noms de bâtiments, comme celui de l’école.",
+    "o": "Écoute la fin du mot : on entend aussi cette fin dans le nom de l’école. C’est une fin que partagent plusieurs noms de bâtiments.",
+    "src": [
+      "BAT_LEC12"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "batiment",
+    "noteValidation": "Observation de la finale seulement; aucune décomposition du début du mot n’est affirmée."
+  },
+  "bt_church": {
+    "t": "As-tu remarqué la fin <i>-tshuap</i> ? Elle se retrouve dans plusieurs noms de bâtiments, comme celui de l’école.",
+    "o": "Écoute la fin du mot : on entend aussi cette fin dans le nom de l’école. C’est une fin que partagent plusieurs noms de bâtiments.",
+    "src": [
+      "BAT_LEC12"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "batiment",
+    "noteValidation": "Observation de la finale seulement; aucune décomposition du début du mot n’est affirmée."
+  },
+  "fa_mother": {
+    "t": "<i>Nikaui</i> veut dire « ma mère ». Pour appeler sa maman, on peut employer une autre forme : <i>Neka !</i>",
+    "o": "Dire « ma mère » et appeler « Maman ! », ce n’est pas tout à fait la même chose. En innu-aimun aussi, le mot peut changer quand on appelle sa maman.",
+    "src": [
+      "FAM_G9",
+      "FAM_VOC"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "usage",
+    "pic": "appel"
+  },
+  "fa_father": {
+    "t": "<i>Nutaui</i> veut dire « mon père ». Pour appeler son papa, on peut employer une autre forme : <i>Nuta !</i>",
+    "o": "Dire « mon père » et appeler « Papa ! », ce n’est pas tout à fait la même chose. En innu-aimun aussi, le mot peut changer quand on appelle son papa.",
+    "src": [
+      "FAM_G9",
+      "FAM_VOC"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "usage",
+    "pic": "appel"
+  },
+  "fa_ysibling": {
+    "t": "<i>Nishim</i> peut désigner mon petit frère ou ma petite sœur. Ici, le même mot sert pour les deux : il indique que cette personne est plus jeune que moi.",
+    "o": "Le même mot peut désigner mon petit frère ou ma petite sœur. Il nous dit que cette personne est plus jeune que moi.",
+    "src": [
+      "FAM_G9"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "sens",
+    "pic": "fratrie"
+  },
+  "fa_obrother": {
+    "t": "<i>Nishtesh</i> désigne mon frère plus âgé que moi. « Grand » parle ici de son âge, pas de sa taille !",
+    "o": "Ce mot désigne mon frère plus âgé que moi. « Grand » parle ici de son âge, pas de sa taille !",
+    "src": [
+      "FAM_G9"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "sens",
+    "pic": "fratrie"
+  },
+  "fa_osister": {
+    "t": "<i>Nimish</i> désigne ma sœur plus âgée que moi. « Grande » parle ici de son âge, pas de sa taille !",
+    "o": "Ce mot désigne ma sœur plus âgée que moi. « Grande » parle ici de son âge, pas de sa taille !",
+    "src": [
+      "FAM_G9"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "sens",
+    "pic": "fratrie"
+  },
+  "fa_grandmother": {
+    "t": "<i>Nukum</i> indique déjà le lien avec moi. Pour parler de ta grand-mère, on dit <i>tshukum</i> : le début du mot change avec la personne.",
+    "o": "Ce mot indique déjà le lien avec moi. Quand on parle de ta grand-mère plutôt que de la mienne, le début du mot change.",
+    "src": [
+      "FAM_G9"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "grammaire",
+    "pic": "lien"
+  },
+  "fa_grandfather": {
+    "t": "<i>Nimushum</i> indique déjà le lien avec moi. Pour parler de ta grand-père, on dit <i>tshimushum</i> : le début du mot change avec la personne.",
+    "o": "Ce mot indique déjà le lien avec moi. Quand on parle de ta grand-père plutôt que de la mienne, le début du mot change.",
+    "src": [
+      "FAM_G9"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "grammaire",
+    "pic": "lien"
+  },
+  "fa_child": {
+    "t": "<i>Nitauassim</i> veut dire « mon enfant ». Pour « ton enfant », on dit <i>tshitauassim</i>. Le début du mot indique de qui on parle.",
+    "o": "Ce mot veut dire « mon enfant ». Pour dire « ton enfant », le début du mot change : il indique le lien entre les personnes.",
+    "src": [
+      "FAM_G9"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "grammaire",
+    "pic": "lien"
+  },
+  "cu_teaspoon": {
+    "t": "Compare <i>Emikuan</i> et <i>Emikuaniss</i>. La fin <i>-iss</i> donne ici une idée de petitesse : c’est une forme diminutive.",
+    "o": "Écoute les mots de la cuillère à soupe et de la petite cuillère. Le nom de la petite cuillère a une fin qui donne une idée de petitesse.",
+    "src": [
+      "DIM_GRAM",
+      "DIM_GUIDE"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "petit",
+    "noteValidation": "Application de la règle du diminutif à la paire du lexique Meshkanau; faire confirmer la relation lexicale locale et la formulation."
+  },
+  "cu_saucer": {
+    "t": "Compare <i>Nashiet</i> et <i>Nashietiss</i>. La fin <i>-iss</i> donne ici une idée de petitesse : c’est une forme diminutive.",
+    "o": "Le nom de la soucoupe ressemble à celui de l’assiette, avec une fin qui donne une idée de petitesse.",
+    "src": [
+      "DIM_GRAM"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "petit",
+    "noteValidation": "Application de la règle du diminutif à la paire du lexique Meshkanau; faire confirmer la relation lexicale locale et la formulation."
+  },
+  "ma_crib": {
+    "t": "Compare <i>Nipeun</i> et <i>Nipeuniss</i>. La fin <i>-iss</i> donne ici une idée de petitesse : c’est une forme diminutive.",
+    "o": "Le nom du petit lit ressemble à celui du lit, avec une fin qui donne une idée de petitesse.",
+    "src": [
+      "DIM_GRAM"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "petit",
+    "noteValidation": "Application de la règle du diminutif à la paire du lexique Meshkanau; faire confirmer la relation lexicale locale et la formulation."
+  },
+  "ma_washcloth": {
+    "t": "Compare <i>Kashikueun</i> et <i>Kashikueuniss</i>. La fin <i>-iss</i> donne ici une idée de petitesse : c’est une forme diminutive.",
+    "o": "Le nom de la débarbouillette ressemble à celui de la serviette, avec une fin qui donne une idée de petitesse.",
+    "src": [
+      "DIM_GRAM"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "petit",
+    "noteValidation": "Application de la règle du diminutif à la paire du lexique Meshkanau; faire confirmer la relation lexicale locale et la formulation."
+  },
+  "te_creek": {
+    "t": "Compare <i>Shipu</i> et <i>Shipiss</i>. La fin <i>-iss</i> donne ici une idée de petitesse : c’est une forme diminutive.",
+    "o": "Le nom du ruisseau est une petite forme du nom de la rivière.",
+    "src": [
+      "DIM_GRAM",
+      "DIM_GUIDE"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "petit",
+    "noteValidation": "Application de la règle du diminutif à la paire du lexique Meshkanau; faire confirmer la relation lexicale locale et la formulation."
+  },
+  "t_train": {
+    "t": "Dans <i>ishkuteutapan</i>, on retrouve <i>ishkuteu</i>, « du feu », et <i>utapan</i>, un mot employé pour un véhicule. Le nom réunit donc les idées de feu et de véhicule.",
+    "o": "Ce nom réunit deux idées : le feu et un véhicule. Un seul mot peut en réunir plusieurs !",
+    "src": [
+      "TRAIN_ESS"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "train"
+  },
+  "me_sun": {
+    "t": "<i>Pishimᵘ</i> peut désigner le soleil ou la lune. Ici, <i>tshishikau</i>, « il fait jour », permet de préciser de quel astre on parle.",
+    "o": "Un même mot peut désigner le soleil ou la lune. Ici, on ajoute l’idée « il fait jour » pour préciser de quel astre on parle.",
+    "src": [
+      "CIEL_LEC10"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "ciel",
+    "noteValidation": "Source du Labrador : faire valider l’explication pour le parler de Uashat."
+  },
+  "me_moon": {
+    "t": "<i>Pishimᵘ</i> peut désigner le soleil ou la lune. Ici, <i>tipishkau</i>, « il fait nuit », permet de préciser de quel astre on parle.",
+    "o": "Un même mot peut désigner le soleil ou la lune. Ici, on ajoute l’idée « il fait nuit » pour préciser de quel astre on parle.",
+    "src": [
+      "CIEL_LEC10"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "croissant",
+    "noteValidation": "Source du Labrador : faire valider l’explication pour le parler de Uashat."
+  },
+  "pp_inniminan": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_shikuteu": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_uishatshimin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_anushkan": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_uteiminan": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_massekuminan": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_assimin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_nissimin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_shapumin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_kakumin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_upueiminan": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_mushumin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_kakatshimin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_pineminanish": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_shashakuminan": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  },
+  "pp_uapushimin": {
+    "t": "Dans ce nom, la fin <i>-akashi</i> désigne une plante à fruits. Elle nous aide à distinguer la plante du petit fruit qu’elle donne.",
+    "o": "Écoute la fin du nom de cette plante. Plusieurs plantes à petits fruits partagent cette fin : elle désigne la plante qui donne les fruits.",
+    "src": [
+      "PLANTES_RAB"
+    ],
+    "statut": "à valider",
+    "nouveau": true,
+    "nature": "formation",
+    "pic": "plante",
+    "noteValidation": "Sens général documenté à Ekuanitshit; valider la segmentation et la graphie locale pour cette entrée. Ne pas étendre automatiquement aux formes en -ikashi."
+  }
+});
+
+/* Ne pas proposer une nouvelle étymologie pour février sans validation. */
+DM_MOTS.m02.statut = 'suspendu';
+DM_MOTS.m02.noteValidation = 'Explication contestée par Virginie Michel et Noëlla Mckenzie. Vérifier le nom concerné et le lien avec la neige; ne pas publier l’ancien rapprochement en attendant.';
+
 /* Rendu d'un volet. ctx = 'fiche' (exploration) ou 'apres' (après la correction d'un défi). */
 function derriereHTML(w, oral, ctx) {
   const d = w && DM_MOTS[w.id];
-  if (!d) return '';
+  if (!d || d.statut === 'suspendu') return '';
+  const proposition = d.nouveau && d.statut !== 'validé';
+  if (proposition && !DM_MODE_REVISION) return '';
   const vb = d.sem !== undefined ? '0 4 60 32' : '0 0 40 40';
   const dessin = d.sem !== undefined ? dmSemaine(d.sem) : (d.pic ? DM_PICS[d.pic] : '');
   const pic = dessin ? '<svg class="dmpic" viewBox="' + vb + '" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + dessin + '</svg>' : '';
   const g = d.groupe && DM_GROUPES[d.groupe];
   const typo = x => x.replace(/ ([:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   return '<details class="dm dm-' + ctx + '"><summary>' + pic + '<span class="dmlabel">Derrière le mot</span></summary>'
-    + '<div class="dmbody"><p>' + typo(oral ? d.o : d.t) + '</p>'
+    + '<div class="dmbody">'
+    + (proposition ? '<p class="dmvalidation"><small>Proposition à valider</small></p>' : '')
+    + '<p>' + typo(oral ? d.o : d.t) + '</p>'
     + (g ? '<p class="dmgroupe">' + typo(oral ? g.o : g.t) + '</p>' : '')
     + '</div></details>';
 }
