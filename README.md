@@ -44,6 +44,15 @@ Tuile de la section « Comprendre la langue » (branche `phase-alphabet`, à val
 
 Les débuts entendus des défis d'écoute sont notés à la main (`DEBUTS` dans `js/sons.js`), jamais déduits de l'écrit. Le rapport `node outils/couverture-sons.js` (→ `docs/alphabet-couverture.md`) compte, pour chaque son, les mots de Meshkanau qui le contiennent et ceux qui ont un son et une image.
 
+### 🔍 Rechercher un mot
+
+Branche `recherche-mots` (déc. 2026, `js/recherche.js`). Un champ « Rechercher un mot… » dans l'en-tête cherche à la fois en innu-aimun et en français, dans toutes les thématiques de mots. Sur téléphone, le bouton « 🔍 Rechercher » ouvre la recherche en plein écran.
+
+- Résultats pendant la saisie : vignette, mot innu, traduction française, thématique, et 🔊 pour écouter sans quitter la liste (🔇 si le son est à venir). Un clic ouvre la fiche dans Explorer; la recherche reste en mémoire.
+- Classement : mot exact, puis début du mot, puis début d'un mot de l'expression, puis ailleurs. Les majuscules, les accents (é, ń), le petit ᵘ, les apostrophes et les traits d'union sont facultatifs; on peut omettre l'article français (« tete » trouve « Sa tête »). Le pluriel connu d'un mot est aussi cherché. Aucune autre équivalence de graphie innu n'est faite : à valider avec la référence linguistique.
+- Clavier : « / » place le curseur dans la recherche, ↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer.
+- Masquée en mode Classe et pendant un défi ou un jeu, pour ne pas donner la réponse.
+
 ### Jouer avec la langue
 
 Section de l'accueil sous « Comprendre la langue » (1er déc. 2026, `js/jeux.js`). Deux jeux réinvestissent les mots illustrés de toutes les thématiques; l'élève choisit une thématique de mots ou toutes.
