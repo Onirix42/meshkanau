@@ -110,7 +110,7 @@ const DEBUTS = {
   n:   { g: 'n',   ref: 'a_otter',     valide: false, mots: ['a_otter', 't_bicycle', 'cu_plate', 'fl_potato', 'fl_cabbage', 'fl_tomato', 'cu_flour'] },
   p:   { g: 'p',   ref: 'cu_bread',    valide: false, mots: ['cu_bread', 'a_lynx', 't_snowmobile', 've_shirt', 've_belt', 'ar_paperbirch', 've_pishakan'] },
   k:   { g: 'k',   ref: 'a_porcupine', valide: false, mots: ['a_porcupine', 've_scarf', 'cu_sugar', 'fl_pumpkin', 't_tractor', 'b_bigmosq'] },
-  t:   { g: 't',   ref: 'cu_pancake',  valide: false, mots: ['cu_pancake', 'cu_milk', 'cu_pepper', 'g_g2_2'] },
+  t:   { g: 't',   ref: 'cu_pancake',  valide: false, mots: ['cu_pancake', 'cu_milk', 'cu_pepper'] },
   sh:  { g: 'sh',  ref: 'a_skunk',     valide: false, mots: ['a_skunk', 'fl_grapes', 'b_mosquito', 'b_dragonfly', 'pf_shikuteu', 'ar_blackspruce', 'pf_shapumin'] },
   tsh: { g: 'tsh', ref: 'f_pike',      valide: false, mots: ['f_pike', 've_raincoat', 'cu_fork', 've_slippers', 've_sandals', 'b_wasp'] },
   w:   { g: 'u',   ref: 'a_hare',      valide: false, mots: ['a_hare', 'a_marten', 'cu_egg', 'fl_apple', 'ar_larch', 'a_marmot', 'b_firefly'] }

@@ -54,7 +54,6 @@ const PLURIEL_FORMES = {
   a_fox: { pl: 'Matsheshuat', src: 'G5' },
   g_g1_0: { pl: 'Minushat', src: 'grammaire' },
   g_g1_1: { pl: 'Atimuat', src: 'grammaire' },
-  g_g1_8: { pl: 'Mitshuapa', src: 'G6' },
   bt_house: { pl: 'Mitshuapa', src: 'G6' },
   /* Petits fruits (30 nov. 2026) : pluriels enregistrés dans les Leçons d'innu */
   pf_uteiminan: { pl: 'Uteiminana', src: 'Leçons d’innu : enregistrement du pluriel, dialecte central', audio: 'uteiminana' },
@@ -68,10 +67,8 @@ const PLURIEL_FORMES = {
      reprennent les formes revues dans « Animé ou inanimé ? » */
   bt_church: { pl: 'Aiamieutshuapa', src: 'noella' },
   bt_store: { pl: 'Atautshuapa', src: 'noella' },
-  g_g1_11: { pl: 'Utapana', src: 'grammaire' },
   t_car: { pl: 'Utapana', src: 'grammaire' },
   t_plane: { pl: 'Upashtamakanat', src: 'G5' },
-  g_g2_3: { pl: 'Upashtamakanat', src: 'G5' },
   fl_apple: { pl: 'Uapiminat', src: 'G5' },
   fl_orange: { pl: 'Mishta-mina', src: 'G6' },
   cu_tablespoon: { pl: 'Emikuanat', src: 'G5' },
@@ -112,7 +109,6 @@ const PLURIEL_FORMES = {
      au singulier du 25 nov. 2026 */
   hair: { pl: 'Pishkueuna', src: 'fiche' },
   t_train: { pl: 'Ishkuteutapana', src: 'G6' },
-  g_g1_12: { pl: 'Ishkuteutapana', src: 'G6' },
   fa_child: { pl: 'Nitauassimat', src: 'fiche', audio: 'https://www.atlas-ling.ca/sounds/Uashat-DVollant/family/These%20are%20my%20children-Uashat-DVollant.mp3', audioNote: 'Phrase enregistrée à Uashat : « Nitauassimat utshenat. » (Ce sont mes enfants.)', phrase: true },
   ve_gloves: { pl: 'Ninikashtishat', src: 'fiche' },
   ve_mittens: { pl: 'Ashtishat', src: 'fiche' },
@@ -156,8 +152,7 @@ const PLURIEL_NC = ['me_groundsnow', 'te_earth', 'cu_soup', 'cu_meat', 'cu_sugar
 
 /* Une seule chose ou une seule personne : le pluriel n'est pas proposé dans le jeu */
 const PLURIEL_SENS = ['me_sun', 'me_moon', 'me_sky', 'head', 'face', 'chest', 'body_all', 'neck', 'back', 'lower_back', 'forehead', 'nose', 'mouth', 'tongue', 'chin', 'left_hand', 'right_hand',
-  'fa_mother', 'fa_father', 'fa_husband', 'fa_wife', 'fa_sweetheart', 'fa_eldest', 'fa_youngest',
-  'g_g2_6', 'g_g2_7', 'g_g2_8', 'g_g2_9', 'g_g2_10'];
+  'fa_mother', 'fa_father', 'fa_husband', 'fa_wife', 'fa_sweetheart', 'fa_eldest', 'fa_youngest'];
 
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
@@ -191,9 +186,9 @@ const participe = w => PLURIEL_PARTICIPE_TAGS.includes(w.tag) || !!PLURIEL_PARTI
 /* Traductions françaises au pluriel, quand la règle simple ne suffit pas */
 const PLURIEL_FR = {
   oi_ahaueu: 'Hareldes kakawi (canards kakawi)', oi_uishkatshan: 'Geais du Canada (mésangeais)', oi_tshiashku: 'Goélands, mouettes',
-  eye: 'Ses yeux', g_g2_11: 'Ses yeux', eye_white: 'Blancs des yeux', eye_skin: 'Peau qui entoure les yeux',
+  eye: 'Ses yeux', eye_white: 'Blancs des yeux', eye_skin: 'Peau qui entoure les yeux',
   hair: 'Des cheveux', lashes: 'Des cils', tears: 'Des larmes', glasses: 'Des lunettes',
-  brows: 'Ses sourcils', g_g2_5: 'Ses sourcils', nostril: 'Ses narines', nail: 'Ses ongles',
+  brows: 'Ses sourcils', nostril: 'Ses narines', nail: 'Ses ongles',
   femur: 'Têtes de fémur', hock: 'Ses jarrets (arrière du genou)', ankle: 'Chevilles (ses poignets)',
   palm: 'Paumes des mains', big_toe: 'Gros orteils',
   a_lynx: 'Loups-cervier, lynx', a_muskrat: 'Rats musqués', a_porcupine: 'Porcs-épics',
@@ -228,9 +223,7 @@ const PLURIEL_FR = {
   fa_grandchild: 'Mes petits-enfants', fa_godfather: 'Mes parrains', fa_godmother: 'Mes marraines',
   fa_brotherinlaw: 'Mes beaux-frères', fa_sisterinlaw: 'Mes belles-sœurs', fa_cousin_m: 'Mes cousins aînés',
   fa_cousin_f: 'Mes cousines aînées', fa_cousin_y: 'Mes cousins cadets ou mes cousines cadettes',
-  g_g1_5: 'Des grenouilles, des crapauds', g_g1_6: 'Des truites mouchetées', g_g1_13: 'Des chapeaux, des tuques',
-  g_g1_14: 'Des robes; des manteaux', g_g2_1: 'Des mitaines, des gants', g_g2_2: 'Des foulards, des écharpes',
-  g_g2_12: 'Des manteaux, des blousons', g_g2_13: 'Des robes de nuit',
+  g_g1_13: 'Des chapeaux, des tuques',
   bt_postoffice: 'Des bureaux de poste, des bureaux', bt_recreation: 'Des centres récréatifs, des salles des loisirs', bt_hospital: 'Des hôpitaux',
   ar_cedar: 'Des cèdres (thuyas)', ar_mountainash: 'Des cormiers (sorbiers d’Amérique)', ar_top: 'Des cimes d’arbres',
   ar_conebranch: 'Des branches de conifère (sapinage)', ar_branch: 'Des branches, des branches mortes', ar_outerwood: 'Des couches du bois sous l’écorce',
