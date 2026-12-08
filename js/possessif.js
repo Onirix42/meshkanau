@@ -156,18 +156,17 @@ const Possessif = (() => {
     return `<div class="nbchips">${c.join('')}</div>`;
   }
 
-  /* Note « Pourquoi -a ? » (obviatif). Source : innu-aimun.ca, « L'obviation ». Cachée si l'enseignant
+  /* Note « Pourquoi -a ? » (obviatif). Source : innu-aimun.ca, « L'obviation » (citée dans « À propos » et
+     docs/possessif-validation.md, pas dans la fiche des élèves). Cachée si l'enseignant
      retire les indices grammaticaux dans le mode Classe. */
   function noteObv(m, p, ouvert) {
     if (p !== 'uin' || sans('gram')) return '';
     const f = forme(m, p), mot = esc(f.innu);
     if (m.g === 'A') return `<details class="psobv"${ouvert ? ' open' : ''}><summary>Pourquoi <b>-a</b> à la fin de <span lang="moe">${mot}</span> ?</summary>
       <p>Avec Uiń, on parle de deux personnes qui ne sont ni moi ni toi : la personne dont on parle, et ${esc(m.base)} de cette personne. Pour bien les distinguer, l’innu-aimun ajoute <b>-a</b> au nom de la deuxième. Cette marque s’appelle l’<b>obviatif</b>.</p>
-      <p>Avec Uiń, un nom animé, comme tous les mots de la famille, prend toujours <b>-a</b>. Ce <b>-a</b> n’est pas un pluriel : <span lang="moe">${mot}</span> veut dire « ${esc(f.fr.toLowerCase())} ».</p>
-      <p class="small">Source : <a href="${POSS_SRC.ob_url}" target="_blank" rel="noopener">innu-aimun.ca, « L’obviation »</a>.</p></details>`;
+      <p>Avec Uiń, un nom animé, comme tous les mots de la famille, prend toujours <b>-a</b>. Ce <b>-a</b> n’est pas un pluriel : <span lang="moe">${mot}</span> veut dire « ${esc(f.fr.toLowerCase())} ».</p></details>`;
     return `<details class="psobv"${ouvert ? ' open' : ''}><summary>Pourquoi pas de <b>-a</b> à la fin de <span lang="moe">${mot}</span> ?</summary>
-      <p>Les mots du corps sont des noms inanimés. Avec Uiń, ils sont aussi à l’obviatif, mais cette marque ne se voit pas sur le nom : seul le début change (u-). Pour les mots de la famille, qui sont animés, on ajoute <b>-a</b> (par exemple <span lang="moe">Ukauia</span>, sa mère).</p>
-      <p class="small">Source : <a href="${POSS_SRC.ob_url}" target="_blank" rel="noopener">innu-aimun.ca, « L’obviation »</a>.</p></details>`;
+      <p>Les mots du corps sont des noms inanimés. Avec Uiń, ils sont aussi à l’obviatif, mais cette marque ne se voit pas sur le nom : seul le début change (u-). Pour les mots de la famille, qui sont animés, on ajoute <b>-a</b> (par exemple <span lang="moe">Ukauia</span>, sa mère).</p></details>`;
   }
   function rPanneau() {
     const m = MOTS[SEL], f = forme(m, PERS), fr = frOn(), th = THEMES.find(t => t.id === m.th);
@@ -178,7 +177,6 @@ const Possessif = (() => {
     $('panel').innerHTML = `<span class="pill">🔎 Explorer · ${m.g === 'A' ? 'nom animé dépendant (NAD)' : 'nom inanimé dépendant (NID)'}</span>
       <div class="psduo">${persCard(PERS, { qui: true })}<img class="psimg" src="${imgDe(m)}" alt="${esc(fr ? f.fr : '')}"></div>
       ${mot}${trois}
-      <p class="small nbsrc">${f.statut === 'validé' ? 'Forme validée par l’équipe.' : 'Forme à valider par l’équipe.'} Source : ${m.src.map(s => esc(POSS_SRC[s])).join('; ')}.</p>
       <p class="small">${th ? `Ce mot vient de la thématique <button class="mini" onclick="Possessif.versTheme('${m.id}')">${esc(th.innu ? th.innu + ' · ' + th.name : th.name)}</button>.` : ''} Quand tu es prêt, lance un défi.</p>`;
   }
 
