@@ -32,7 +32,7 @@
 
 const POSS_MODES = ['pqui', 'pdis', 'ppre', 'prange', 'pdire'];
 const POSS_ECRIT = ['pdis', 'ppre', 'prange'];
-const POSS_SCENES = { ps1: { title: '3A · Uiau · Le corps' }, ps2: { title: '3B · Kautishkuemit · La famille' }, ps3: { title: 'Le corps et la famille ensemble' } };
+const POSS_SCENES = { ps1: { title: 'Uiau · Le corps' }, ps2: { title: 'Kautishkuemit · La famille' }, ps3: { title: 'Le corps et la famille ensemble' } };
 
 /* Les trois personnes */
 const POSS_PERS = {

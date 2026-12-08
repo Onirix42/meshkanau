@@ -76,4 +76,4 @@ Les séries équilibrent les trois personnes. « Le bon préfixe » n'utilise qu
 2. Le -a de Uiń (Ukauia, Umushuma…) : à présenter comme « obviatif » aux élèves, ou seulement comme « la fin qui s'ajoute avec Uiń » ?
 3. Nishim (petit frère ou petite sœur) et Nukumish (oncle) : la traduction française convient-elle ?
 4. Enregistrements à faire à Uashat : Niń et Tshiń pour le corps (20), Tshiń et Uiń pour la famille (20). Les sons actuels sont ceux de la thématique (Uiń pour le corps, Niń pour la famille).
-5. Les images des trois personnes (recadrées des images des pronoms) sont-elles claires pour les élèves ?
+5. Les images des trois personnes (recadrées des images des pronoms) et l’illustration de la tuile (la fillette se montre du doigt, entre le garçon et la femme) sont-elles claires pour les élèves ?
