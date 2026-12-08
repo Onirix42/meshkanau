@@ -54,7 +54,9 @@ const POSS_SRC = {
   g8: 'Préfixe choisi selon la fiche G8-f : ni-, tshi-, u- devant une consonne; n-, tsh-, u- devant u; nit-, tshit-, ut- devant une autre voyelle',
   g9: 'Fiche G9-f « Les noms animés dépendants »',
   l6: 'Leçons d’innu, leçon 6 : ûtâuia (son père)',
-  py: 'P.-Y. Comtois, « Tshekuan etutamin » : nimushum, tshimushum, umushuma'
+  py: 'P.-Y. Comtois, « Tshekuan etutamin » : nimushum, tshimushum, umushuma',
+  ob: 'innu-aimun.ca, « L’obviation » : les noms animés possédés par une troisième personne prennent toujours l’obviatif (u tapishkakana)',
+  ob_url: 'https://innu-aimun.ca/francais/grammaire/noms/obviation/'
 };
 
 /* 3A · Le corps : noms inanimés dépendants (NID). Le mot de la thématique Le corps est la forme de Uiń. */
@@ -153,11 +155,25 @@ const Possessif = (() => {
     else if (p === 'uin' && m.g === 'I') c.push('<span class="nbchip psc gi"><b>rien à la fin</b> : un nom inanimé ne prend pas -a avec Uiń</span>');
     return `<div class="nbchips">${c.join('')}</div>`;
   }
+
+  /* Note « Pourquoi -a ? » (obviatif). Source : innu-aimun.ca, « L'obviation ». Cachée si l'enseignant
+     retire les indices grammaticaux dans le mode Classe. */
+  function noteObv(m, p, ouvert) {
+    if (p !== 'uin' || sans('gram')) return '';
+    const f = forme(m, p), mot = esc(f.innu);
+    if (m.g === 'A') return `<details class="psobv"${ouvert ? ' open' : ''}><summary>Pourquoi <b>-a</b> à la fin de <span lang="moe">${mot}</span> ?</summary>
+      <p>Avec Uiń, on parle de deux personnes qui ne sont ni moi ni toi : la personne dont on parle, et ${esc(m.base)} de cette personne. Pour bien les distinguer, l’innu-aimun ajoute <b>-a</b> au nom de la deuxième. Cette marque s’appelle l’<b>obviatif</b>.</p>
+      <p>Avec Uiń, un nom animé, comme tous les mots de la famille, prend toujours <b>-a</b>. Ce <b>-a</b> n’est pas un pluriel : <span lang="moe">${mot}</span> veut dire « ${esc(f.fr.toLowerCase())} ».</p>
+      <p class="small">Source : <a href="${POSS_SRC.ob_url}" target="_blank" rel="noopener">innu-aimun.ca, « L’obviation »</a>.</p></details>`;
+    return `<details class="psobv"${ouvert ? ' open' : ''}><summary>Pourquoi pas de <b>-a</b> à la fin de <span lang="moe">${mot}</span> ?</summary>
+      <p>Les mots du corps sont des noms inanimés. Avec Uiń, ils sont aussi à l’obviatif, mais cette marque ne se voit pas sur le nom : seul le début change (u-). Pour les mots de la famille, qui sont animés, on ajoute <b>-a</b> (par exemple <span lang="moe">Ukauia</span>, sa mère).</p>
+      <p class="small">Source : <a href="${POSS_SRC.ob_url}" target="_blank" rel="noopener">innu-aimun.ca, « L’obviation »</a>.</p></details>`;
+  }
   function rPanneau() {
     const m = MOTS[SEL], f = forme(m, PERS), fr = frOn(), th = THEMES.find(t => t.id === m.th);
     const oral = ORAL();
     const mot = oral ? `${f.audio ? `<p class="audio"><button onclick="Possessif.jouer('${m.id}','${PERS}')">🔊 Écouter (Uashat)</button></p><p class="oralhint">Écoute, puis répète le mot à voix haute en montrant la bonne personne.</p>` : '<p class="soonmsg">🔇 Son à venir : cette forme n’a pas encore d’enregistrement de Uashat. Demande à ton enseignant de la dire.</p>'}<button class="showword" onclick="$('psShow').hidden=false;this.remove()">Afficher ce mot</button><h2 class="word" id="psShow" hidden lang="moe">${esc(f.innu)}</h2>`
-      : `<h2 class="word mword" id="psWord" lang="moe" aria-label="${esc(f.innu.replace(/ᵘ/g, 'u'))}">${html(m, PERS)}</h2>${f.audio ? `<p class="audio"><button onclick="Possessif.jouer('${m.id}','${PERS}')">🔊 Écouter (Uashat)</button></p>${f.note ? `<p class="small">${esc(f.note)}</p>` : ''}` : '<p class="small">🔇 Son à venir : forme à enregistrer à Uashat.</p>'}${fr ? `<p class="translation">${esc(f.fr)}</p>` : '<button class="revealbtn" onclick="this.nextElementSibling.hidden=false;this.remove()">Afficher la traduction</button><p class="translation" hidden>' + esc(f.fr) + '</p>'}${chips(m, PERS)}`;
+      : `<h2 class="word mword" id="psWord" lang="moe" aria-label="${esc(f.innu.replace(/ᵘ/g, 'u'))}">${html(m, PERS)}</h2>${f.audio ? `<p class="audio"><button onclick="Possessif.jouer('${m.id}','${PERS}')">🔊 Écouter (Uashat)</button></p>${f.note ? `<p class="small">${esc(f.note)}</p>` : ''}` : '<p class="small">🔇 Son à venir : forme à enregistrer à Uashat.</p>'}${fr ? `<p class="translation">${esc(f.fr)}</p>` : '<button class="revealbtn" onclick="this.nextElementSibling.hidden=false;this.remove()">Afficher la traduction</button><p class="translation" hidden>' + esc(f.fr) + '</p>'}${chips(m, PERS)}${noteObv(m, PERS, true)}`;
     const trois = oral ? '' : `<div class="pstrois" role="group" aria-label="Les trois formes">${POSS_ORDRE.map(p => `<button type="button" class="${p === PERS ? 'active' : ''}" onclick="Possessif.setPers('${p}')">${persCard(p, { petit: true })}<span class="mword" lang="moe">${html(m, p)}</span>${fr ? `<small>${esc(m.fr[iP(p)])}</small>` : ''}</button>`).join('')}</div>`;
     $('panel').innerHTML = `<span class="pill">🔎 Explorer · ${m.g === 'A' ? 'nom animé dépendant (NAD)' : 'nom inanimé dépendant (NID)'}</span>
       <div class="psduo">${persCard(PERS, { qui: true })}<img class="psimg" src="${imgDe(m)}" alt="${esc(fr ? f.fr : '')}"></div>
@@ -288,7 +304,7 @@ const Possessif = (() => {
       const bon = f.fin ? 'a' : '∅'; ok = t === bon; if (!ok) Q.err++;
       if (!Q.err) Q.ok++; mark(m.id, !Q.err);
       const s = $('psslot'); if (s) s.outerHTML = f.fin ? `<span class="mword"><span class="mp mp-obv mp-ob">a</span></span>` : '';
-      msg = (ok ? '<strong>Oui !</strong> ' : '<strong>Pas tout à fait.</strong> ') + (f.fin ? 'Avec Uiń, un nom animé (la famille) prend <b>-a</b> : c’est l’obviatif.' : 'Un nom inanimé (le corps) ne prend rien à la fin avec Uiń.') + ` ${motLong(m, p)}.`;
+      msg = (ok ? '<strong>Oui !</strong> ' : '<strong>Pas tout à fait.</strong> ') + (f.fin ? 'Avec Uiń, un nom animé (la famille) prend <b>-a</b> : c’est l’obviatif.' : 'Un nom inanimé (le corps) ne prend rien à la fin avec Uiń.') + ` ${motLong(m, p)}.`; msg += noteObv(m, p, !ok);
       if (f.audio) jouer(m.id, p);
     }
     document.querySelectorAll('.ptile').forEach(b => { b.disabled = true; const bon = Q.st === 1 ? ['ni', 'tshi', 'u'][iP(p)] : (f.fin ? 'a' : '∅'); if (b.dataset.t === bon) b.classList.add('good'); else if (b.dataset.t === t) b.classList.add('wrong'); });

@@ -73,7 +73,7 @@ Les séries équilibrent les trois personnes. « Le bon préfixe » n'utilise qu
 ## Questions pour l'équipe
 
 1. Les formes marquées **g8** (déduites de la règle) sont-elles celles qu'on dit à Uashat ? En particulier Nissishikᵘ, Nitenni, Nishpishkun, Ukumisha, Utussa.
-2. Le -a de Uiń (Ukauia, Umushuma…) : à présenter comme « obviatif » aux élèves, ou seulement comme « la fin qui s'ajoute avec Uiń » ?
+2. Le -a de Uiń (Ukauia, Umushuma…) : une note « Pourquoi -a ? » l’explique dans l’Explorer et dans « Le bon préfixe » (source : [innu-aimun.ca, L’obviation](https://innu-aimun.ca/francais/grammaire/noms/obviation/)). Le mot « obviatif » et le texte de la note conviennent-ils aux élèves ? La note se cache avec le réglage « Indices grammaticaux » du mode Classe.
 3. Nishim (petit frère ou petite sœur) et Nukumish (oncle) : la traduction française convient-elle ?
 4. Enregistrements à faire à Uashat : Niń et Tshiń pour le corps (20), Tshiń et Uiń pour la famille (20). Les sons actuels sont ceux de la thématique (Uiń pour le corps, Niń pour la famille).
 5. Les images des trois personnes (recadrées des images des pronoms) et l’illustration de la tuile (la fillette se montre du doigt, entre le garçon et la femme) sont-elles claires pour les élèves ?
