@@ -252,7 +252,7 @@ Toutes les formes ont le statut « validé », sauf celles des noms participes (
 | Anakapeshakan | Pantalon | NA | **Anakapeshakanat** | Pantalons | règle -at / -a |  | [x] |
 | Utashpishuna | Bretelles | NI | **(toujours au pluriel)** |  | Comme en français, on dit des bretelles : le mot est au pluriel (-a, nom inanimé). |  | [x] |
 | Pakuateun | Ceinture | NI | **Pakuateuna** | Ceintures | règle -at / -a |  | [x] |
-| Mitashiapiu-mitash | Bas de laine | NI | **Mitashiapiu-mitasha** | Bas de laine | fiche de la thématique |  | [x] |
+| Mitash | Bas | NID | **Mitasha** | Bas | règle -at / -a (Mitash remplace Mitashiapiu-mitash, 8 déc. 2026) |  | [ ] |
 | Pitau-anakapeshakan | Caleçon long, caleçon | NA | **Pitau-anakapeshakanat** | Caleçons longs, caleçons | règle -at / -a |  | [x] |
 | Matinet | Blouse, chemisier | NI | **Matineta** | Blouses, chemisiers | règle -at / -a |  | [x] |
 | Pitaushkan | Camisole | NI | **Pitaushkana** | Camisoles | règle -at / -a |  | [x] |

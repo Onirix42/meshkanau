@@ -114,7 +114,6 @@ const PLURIEL_FORMES = {
   fa_child: { pl: 'Nitauassimat', src: 'fiche', audio: 'https://www.atlas-ling.ca/sounds/Uashat-DVollant/family/These%20are%20my%20children-Uashat-DVollant.mp3', audioNote: 'Phrase enregistrée à Uashat : « Nitauassimat utshenat. » (Ce sont mes enfants.)', phrase: true },
   ve_gloves: { pl: 'Ninikashtishat', src: 'fiche' },
   ve_mittens: { pl: 'Ashtishat', src: 'fiche' },
-  ve_socks: { pl: 'Mitashiapiu-mitasha', src: 'fiche' },
   ve_pishakan: { pl: 'Pishakanassina', src: 'fiche' },
   ve_mushuian: { pl: 'Mushuianassina', src: 'fiche' },
   ve_atikuian: { pl: 'Atikuianassina', src: 'fiche' },
@@ -160,7 +159,7 @@ const PLURIEL_SENS = ['me_sun', 'me_moon', 'me_sky', 'head', 'face', 'chest', 'b
 
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
-const PLURIEL_A_VALIDER = [/* Pineshishat (1er déc. 2026) : pluriels des oiseaux calculés par la règle, à valider */ 'oi_innineu', 'oi_kashkanat', 'oi_uapineu', 'oi_pashpassu', 'oi_nishk', 'oi_apishtiss', 'oi_uapishk', 'oi_kakatshiship', 'oi_muak', 'oi_ashimuak', 'oi_inniship', 'oi_mishikushk', 'oi_ushik', 'oi_mishtashik', 'oi_ahaueu', 'oi_nutshi', 'oi_kuaikan', 'oi_kuishku', 'oi_umamuk', 'oi_missip', 'oi_ueuinni', 'oi_pashpashteu', 'oi_uishkatshan', 'oi_uapitshiminikush', 'oi_shakuekanish', 'oi_pipitsheu', 'oi_kakatshu', 'oi_ahashu', 'oi_mukamishu', 'oi_tshiashku', 'oi_uhumishu', 'oi_papanatshishish', 'oi_uapakanu', 'oi_mitshishu', 'oi_nutshineueshu',
+const PLURIEL_A_VALIDER = ['ve_socks', /* Pineshishat (1er déc. 2026) : pluriels des oiseaux calculés par la règle, à valider */ 'oi_innineu', 'oi_kashkanat', 'oi_uapineu', 'oi_pashpassu', 'oi_nishk', 'oi_apishtiss', 'oi_uapishk', 'oi_kakatshiship', 'oi_muak', 'oi_ashimuak', 'oi_inniship', 'oi_mishikushk', 'oi_ushik', 'oi_mishtashik', 'oi_ahaueu', 'oi_nutshi', 'oi_kuaikan', 'oi_kuishku', 'oi_umamuk', 'oi_missip', 'oi_ueuinni', 'oi_pashpashteu', 'oi_uishkatshan', 'oi_uapitshiminikush', 'oi_shakuekanish', 'oi_pipitsheu', 'oi_kakatshu', 'oi_ahashu', 'oi_mukamishu', 'oi_tshiashku', 'oi_uhumishu', 'oi_papanatshishish', 'oi_uapakanu', 'oi_mitshishu', 'oi_nutshineueshu',
   'bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
   'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree',
   'pf_inniminan', 'pf_massekuminan', 'pf_assimin', 'pf_nissimin', 'pf_shapumin', 'pf_innitshimin', 'pf_kakumin', 'pf_upueiminan', 'pf_mushumin', 'pf_kakatshimin', 'pf_pineminanish', 'pf_shashakuminan', 'pf_anikutshashimin', 'pf_uapushimin', 'pp_inniminan', 'pp_shikuteu', 'pp_uishatshimin', 'pp_anushkan', 'pp_uteiminan', 'pp_massekuminan', 'pp_assimin', 'pp_nissimin', 'pp_shapumin', 'pp_innitshimin', 'pp_kakumin', 'pp_upueiminan', 'pp_mushumin', 'pp_kakatshimin', 'pp_pineminanish', 'pp_shashakuminan', 'pp_anikutshashimin', 'pp_uapushimin'];
@@ -206,7 +205,7 @@ const PLURIEL_FR = {
   t_birchcanoe: 'Canots en écorce', t_sailship: 'Navires à voiles', t_ship: 'Bateaux à moteur, à vapeur',
   ve_wintercap: 'Tuques, chapeaux d’hiver', ve_beanie: 'Tuques de laine', ve_parka: 'Vestes d’hiver',
   ve_sweater: 'Chandails, vestes de laine', ve_vest: 'Vestes sans manches', ve_shirt: 'Chemises, t-shirts',
-  ve_socks: 'Bas de laine', ve_longjohns: 'Caleçons longs, caleçons', ve_blouse: 'Blouses, chemisiers',
+  ve_socks: 'Bas', ve_longjohns: 'Caleçons longs, caleçons', ve_blouse: 'Blouses, chemisiers',
   ve_mittens: 'Mitaines ou gants', ve_gloves: 'Gants',
   ve_pishakan: 'Mocassins en peau', ve_mushuian: 'Mocassins en peau d’orignal', ve_atikuian: 'Mocassins en peau de caribou',
   ve_atshikuian: 'Bottes ou mocassins en peau de phoque', ve_minauatshikuian: 'Mocassins en fourrure de phoque',
