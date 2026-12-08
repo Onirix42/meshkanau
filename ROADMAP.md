@@ -274,9 +274,17 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 
 ## Phase 3 — Possessifs
 
-- [ ] Ajouter les formes possessives (mon, ton, son), validées avec Hubert.
-- [ ] Commencer par les noms dépendants du corps, puis les objets familiers.
-- [ ] Défis associés, préparés selon le plan de cours d'Hubert.
+- [x] Tuile « À qui ? » dans « Comprendre la langue », après « Un ou plusieurs ? »
+      (branche `phase3-possessif`, 8 déc. 2026) : Niń, Tshiń, Uiń seulement.
+  - [x] 3A : dix noms du corps (NID); 3B : dix noms de la famille (NAD, -a avec Uiń).
+  - [x] Mêmes personnages que la famille et les pronoms (img/ps_*.webp, recadrés de img/pr_*.webp).
+  - [x] Explorer avec sélecteur Niń | Tshiń | Uiń (animation du préfixe, js/morpho.js).
+  - [x] Cinq défis : À qui ? et À toi de dire (oral et écrit); Le bon mot,
+        Le bon préfixe, Range les mots (écrit). Offerts dans le mode Classe.
+  - [x] Lien « Niń · Tshiń · Uiń » dans l'Explorer des thématiques corps et famille.
+- [ ] Faire valider les 60 formes : docs/possessif-validation.md (toutes « à valider »).
+- [ ] Enregistrer à Uashat les 40 formes sans son.
+- [ ] Ensuite : objets familiers (-im), puis nous, vous, leur.
 
 ## Phase 4 — Matériel de Virginie et nouvelles thématiques
 
