@@ -33,6 +33,7 @@ const PLURIEL_SRC = {
   G6: 'Exemple de la fiche G6-f « Le singulier et le pluriel : noms inanimés » (Yvette Mollen, 2017)',
   grammaire: 'Exemple de la page « Le nombre des noms » d’innu-aimun.ca',
   lecon3: 'Leçons d’innu, leçon 3 : ush → uta (forme irrégulière)',
+  eric8: 'Confirmé par Eric Boily (équipe Meshkanau), 8 déc. 2026',
   eric: 'Règle confirmée par Eric Boily (équipe Meshkanau), 25 nov. 2026 : les termes de parenté en -a sont animés; le -a final devient -at (Nussima → Nussimat)',
   lexique: 'Lexique de la thématique, complété par Eric Boily (équipe Meshkanau), 25 nov. 2026',
   noella: 'Grille de validation du pluriel revue avec Noëlla Mckenzie (25 nov. 2026)',
@@ -91,6 +92,7 @@ const PLURIEL_FORMES = {
   fl_lemon: { pl: 'Ka uishakak mina', src: 'noella' },
   calf: { pl: 'Utashtana(t)', src: 'noella', note: 'Utashtana si le mot est inanimé, Utashtanat s’il est animé : cela dépend de la phrase.' },
   /* Termes de parenté en -a : le -a final devient -at (Eric Boily, 25 nov. 2026) */
+  ve_socks: { pl: 'Mitasha', src: 'eric8' },
   fa_ggmother: { pl: 'Nitanishkutapanukumat', src: 'eric' },
   fa_ggfather: { pl: 'Nitanishkutapanimushumat', src: 'eric' },
   fa_grandchild: { pl: 'Nussimat', src: 'eric' },
@@ -159,7 +161,7 @@ const PLURIEL_SENS = ['me_sun', 'me_moon', 'me_sky', 'head', 'face', 'chest', 'b
 
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
-const PLURIEL_A_VALIDER = ['ve_socks', /* Pineshishat (1er déc. 2026) : pluriels des oiseaux calculés par la règle, à valider */ 'oi_innineu', 'oi_kashkanat', 'oi_uapineu', 'oi_pashpassu', 'oi_nishk', 'oi_apishtiss', 'oi_uapishk', 'oi_kakatshiship', 'oi_muak', 'oi_ashimuak', 'oi_inniship', 'oi_mishikushk', 'oi_ushik', 'oi_mishtashik', 'oi_ahaueu', 'oi_nutshi', 'oi_kuaikan', 'oi_kuishku', 'oi_umamuk', 'oi_missip', 'oi_ueuinni', 'oi_pashpashteu', 'oi_uishkatshan', 'oi_uapitshiminikush', 'oi_shakuekanish', 'oi_pipitsheu', 'oi_kakatshu', 'oi_ahashu', 'oi_mukamishu', 'oi_tshiashku', 'oi_uhumishu', 'oi_papanatshishish', 'oi_uapakanu', 'oi_mitshishu', 'oi_nutshineueshu',
+const PLURIEL_A_VALIDER = [/* Pineshishat (1er déc. 2026) : pluriels des oiseaux calculés par la règle, à valider */ 'oi_innineu', 'oi_kashkanat', 'oi_uapineu', 'oi_pashpassu', 'oi_nishk', 'oi_apishtiss', 'oi_uapishk', 'oi_kakatshiship', 'oi_muak', 'oi_ashimuak', 'oi_inniship', 'oi_mishikushk', 'oi_ushik', 'oi_mishtashik', 'oi_ahaueu', 'oi_nutshi', 'oi_kuaikan', 'oi_kuishku', 'oi_umamuk', 'oi_missip', 'oi_ueuinni', 'oi_pashpashteu', 'oi_uishkatshan', 'oi_uapitshiminikush', 'oi_shakuekanish', 'oi_pipitsheu', 'oi_kakatshu', 'oi_ahashu', 'oi_mukamishu', 'oi_tshiashku', 'oi_uhumishu', 'oi_papanatshishish', 'oi_uapakanu', 'oi_mitshishu', 'oi_nutshineueshu',
   'bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
   'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree',
   'pf_inniminan', 'pf_massekuminan', 'pf_assimin', 'pf_nissimin', 'pf_shapumin', 'pf_innitshimin', 'pf_kakumin', 'pf_upueiminan', 'pf_mushumin', 'pf_kakatshimin', 'pf_pineminanish', 'pf_shashakuminan', 'pf_anikutshashimin', 'pf_uapushimin', 'pp_inniminan', 'pp_shikuteu', 'pp_uishatshimin', 'pp_anushkan', 'pp_uteiminan', 'pp_massekuminan', 'pp_assimin', 'pp_nissimin', 'pp_shapumin', 'pp_innitshimin', 'pp_kakumin', 'pp_upueiminan', 'pp_mushumin', 'pp_kakatshimin', 'pp_pineminanish', 'pp_shashakuminan', 'pp_anikutshashimin', 'pp_uapushimin'];
