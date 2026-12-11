@@ -407,6 +407,8 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
       La boîte : shenakanu, tshipaikanu, verbes hors défis) et quatre défis à l'oral comme à
       l'écrit (🧍 Place la fillette, 👀 Où est-elle ?, 🔊 Quel mot ?, 📦 Bouge !). À valider :
       `docs/tanite-validation.md`.
+  - [x] 🎯 Trouver le repère et 🧩 Choisir le son / le mot sur la planche des douze images,
+        comme les autres thématiques de mots (11 déc. 2026, dans `main`).
 
 ### Images et photos
 - [x] Thématique du corps : photos de Maïté et Ezechiel Michel-Fontaine et des

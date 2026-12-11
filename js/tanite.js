@@ -13,7 +13,8 @@
    Droite et gauche : vues par l'élève qui regarde l'image, comme sur les cartes (à valider).
    Sons : enregistrements de Uashat des Leçons d'innu (AUDIO_BASE). Pas encore de son pour
    shipa, tashtuit, upime, shenakanu et tshipaikanu : l'enseignant dit le mot.
-   Quatre défis, à l'oral comme à l'écrit :
+   Comme les autres thématiques de mots : 🎯 Trouver le repère et 🧩 Choisir le son / le mot
+   (11 déc. 2026), sur la planche des douze images. Quatre défis, à l'oral comme à l'écrit :
      🧍 Place la fillette (glisser-déposer ou toucher la scène), 👀 Où est-elle ?,
      🔊 Quel mot ?, 📦 Bouge ! (en classe, avec une vraie boîte).
    Validation : docs/tanite-validation.md.
@@ -129,7 +130,7 @@ const Tanite = (() => {
       ${fr ? `<p class="tasens">${esc(w.aide)}</p>` : ''}
       ${w.note && !sans('gram') ? `<p class="small">💡 ${esc(w.note)}</p>` : ''}
       ${w.verbe && !sans('gram') ? '<p class="small">💡 Shenakanu et tshipaikanu sont des verbes : on les reverra plus tard, avec les verbes. Ils ne sont pas dans les défis.</p>' : ''}
-      <p class="small">${w.verbe ? 'Les mots pour dire où est la fillette sont dans l’image « Où est la fillette ? ».' : 'Quand tu es prêt, lance un défi : 🧍 Place la fillette, 👀 Où est-elle ?, 🔊 Quel mot ? ou 📦 Bouge !'}</p>`;
+      <p class="small">${w.verbe ? 'Les mots pour dire où est la fillette sont dans l’image « Où est la fillette ? ».' : 'Quand tu es prêt, essaie 🎯 Trouver le repère ou 🧩 Choisir le ' + (oral ? 'son' : 'mot') + ', puis lance un défi : 🧍 Place la fillette, 👀 Où est-elle ?, 🔊 Quel mot ? ou 📦 Bouge !'}</p>`;
   }
 
   /* ======================= Défis ======================= */
@@ -148,6 +149,9 @@ const Tanite = (() => {
     if (md === 'tmot' && ORAL()) ids = shuffle(AVEC_SON.slice());
     if (md === 'tplace') ids = ids.slice(0, 10);
     if (md === 'tou') ids = ids.slice(0, 10);
+    /* Trouver le repère et Choisir le mot, comme dans les autres thématiques : huit questions;
+       à l'oral, seulement les mots enregistrés à Uashat. */
+    if (md === 'find' || md === 'choose') ids = shuffle((ORAL() ? AVEC_SON : POS).slice()).slice(0, 8);
     Q = { queue: ids, i: 0, ok: 0, rep: false, ess: 0, ord: null, choix: null, pos: null, msg: '' };
   }
   const tete = lab => { const N = Q.queue.length; return `<span class="pill">${lab} · ${Math.min(Q.i + 1, N)} / ${N}</span><div class="progress"><div style="width:${Q.i / N * 100}%"></div></div>`; };
@@ -346,6 +350,61 @@ const Tanite = (() => {
     const n = $('tanext'); if (n) { n.hidden = false; n.focus(); }
   }
 
+  /* --- 🎯 Trouver le repère et 🧩 Choisir le mot / le son ------------------------------
+     Les activités communes à toutes les thématiques. La planche montre les douze images de
+     « Où est la fillette ? », sans les mots. Trouver : on entend ou on lit le mot, on touche
+     la bonne image. Choisir : une image est en orange, on choisit le mot (écrit) ou le son
+     (oral) parmi quatre. */
+  function planche(id, md) {
+    const oral = ORAL();
+    return `<div class="taseg tarep${md === 'find' ? ' tafind' : ''}" role="group" aria-label="Où est la fillette ?">${POS.map((x, i) => {
+      const cls = [md === 'choose' && x === id ? 'tacible' : '', Q.rep && md === 'find' && x === id ? 'good' : '', Q.rep && md === 'find' && x === Q.choix && x !== id ? 'wrong' : ''].join(' ').trim();
+      const lab = md === 'find' ? 'Image ' + (i + 1) : x === id ? 'L’image en orange' : 'Image ' + (i + 1);
+      return `<button type="button" data-id="${x}"${cls ? ` class="${cls}"` : ''} ${md === 'find' && !Q.rep ? `onclick="Tanite.repTouche('${x}')"` : 'tabindex="-1"'} aria-label="${lab}">${sceneDe(x, { mini: true, label: '' })}${Q.rep && !oral && (md === 'choose' ? x === id : x === id || x === Q.choix) ? `<b lang="moe">${esc(M[x].innu)}</b>` : ''}</button>`;
+    }).join('')}</div>`;
+  }
+  function rRepere() {
+    const md = mode, find = md === 'find', N = Q.queue.length, oral = ORAL();
+    $('sceneTitle').textContent = TANITE_SCENES.ta1.title;
+    $('sceneWrap').hidden = true;
+    if (Q.i >= N) { bilan(find ? 'Repères trouvés !' : 'Bravo !'); document.querySelector('main .grid').classList.add('solo'); return; }
+    const id = Q.queue[Q.i];
+    if (!Q.ord) {
+      Q.ord = find ? [id] : shuffle([id, ...leurres(id, oral ? AVEC_SON : POS, 3)]);
+      if (find) auto(id);
+    }
+    $('drawingHelp').textContent = sans('consignes') ? '' : find
+      ? (oral ? 'Écoute le mot, puis touche l’image qui montre où est la fillette.' : 'Lis le mot, puis touche l’image qui montre où est la fillette.')
+      : (oral ? 'Observe l’image en orange, écoute les choix, puis choisis le bon.' : 'Observe l’image en orange, puis choisis le mot innu.');
+    $('drawing').innerHTML = planche(id, md) + (find ? '' : `<div class="tagrand">${sceneDe(id)}</div>`);
+    const fr = frOn();
+    const choix = find ? '' : oral
+      ? `<div class="choices">${Q.ord.map((x, i) => `<button data-id="${x}" aria-pressed="${Q.choix === x}" onclick="Tanite.choixSon('${x}')">🔊 Choix ${'ABCD'[i]}</button>`).join('')}</div>${Q.rep ? '' : `<p><button id="taverif" class="primary" ${Q.choix ? '' : 'disabled'} onclick="Tanite.choixRep(null)">Valider mon choix</button></p>`}`
+      : `<div class="choices">${Q.ord.map(x => `<button data-id="${x}" lang="moe" onclick="Tanite.choixRep('${x}')">${esc(cap(M[x].innu))}</button>`).join('')}</div>`;
+    $('panel').innerHTML = `<span class="pill">Question ${Q.i + 1} / ${N}</span><div class="progress"><div style="width:${Q.i / N * 100}%"></div></div>
+      <h2>${find ? (oral ? 'Écoute : où est la fillette ?' : 'Où est la fillette ?') : oral ? 'Écoute les choix : lequel correspond à l’image orange ?' : 'Quel mot correspond à l’image orange ?'}</h2>
+      ${find ? `<div class="taq">${consigne(id)}</div>` : ''}${fr && find ? `<p class="translation">${esc(M[id].fr)}</p>` : ''}
+      ${choix}
+      <div id="tafb" class="feedback" role="status" aria-live="polite">${find ? 'Touche la bonne image sur la planche.' : oral ? 'Touche chaque choix pour l’écouter, puis valide.' : 'Choisis une réponse.'}</div>
+      <p>${btnSuivant('Question suivante')}</p><p class="small">Sans limite de temps. Après chaque réponse, le jeu montre la bonne image et le bon mot.</p>`;
+    if (Q.rep) { fb(Q.bon, Q.msg); montrerMot(); const n = $('tanext'); if (n) n.hidden = false; }
+    if (!find && Q.rep) document.querySelectorAll('#panel .choices button').forEach(b => { const x = b.dataset.id; if (x === id) b.classList.add('good'); else if (x === Q.choix) b.classList.add('wrong'); b.onclick = () => jouer(x); if (oral) b.textContent += ' · ' + M[x].innu; });
+  }
+  function repondre(x) {
+    const id = Q.queue[Q.i], ok = x === id;
+    Q.rep = true; Q.choix = x; Q.bon = ok; if (ok) Q.ok++; mark('ta_' + id, ok);
+    Q.msg = `${ok ? '<strong>Oui !</strong>' : '<strong>Pas tout à fait.</strong>'} ${explique(id)}`;
+    rRepere(); jouer(id);
+    const n = $('tanext'); if (n) n.focus();
+  }
+  function repTouche(x) { if (!Q.rep) repondre(x); }
+  function choixSon(x) {
+    if (Q.rep) return; jouer(x); Q.choix = x;
+    document.querySelectorAll('#panel .choices button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === x));
+    const v = $('taverif'); if (v) v.disabled = false;
+  }
+  function choixRep(x) { if (Q.rep) return; x = x || Q.choix; if (x) repondre(x); }
+
   /* --- 4. 📦 Bouge ! : en classe, avec une vraie boîte. Pas de points. --- */
   function rBouge() {
     $('sceneTitle').textContent = 'Bouge !';
@@ -375,6 +434,7 @@ const Tanite = (() => {
     D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths', 'jdraw', 'psdraw', 'lidraw');
     const grid = document.querySelector('main .grid');
     if (mode === 'explore') { grid.classList.remove('solo'); rExplorer(); return; }
+    if (mode === 'find' || mode === 'choose') { grid.classList.remove('solo'); D.classList.add('tadraw'); rRepere(); return; }
     D.classList.add('jdraw'); D.classList.remove('tadraw'); grid.classList.add('solo');
     if (mode === 'tplace') rPlace(); else if (mode === 'tou') rOu(); else if (mode === 'tmot') rMot(); else if (mode === 'tbouge') rBouge();
   }
@@ -395,7 +455,7 @@ const Tanite = (() => {
   function choisir(id) { SEL[ici()] = id; rExplorer(); jouer(id); }
 
   return {
-    render, init, lexique, compte, carte, ids, fiches, ouvrir, choisir, jouer, verifier, ouRep, motSon, motRep, montrer, suivant,
+    render, init, lexique, compte, carte, ids, fiches, ouvrir, choisir, jouer, verifier, ouRep, motSon, motRep, montrer, suivant, repTouche, choixSon, choixRep,
     MOTS: TANITE_MOTS, SC,
     vignette: id => scn(SC[id], { label: '' })
   };
