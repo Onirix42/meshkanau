@@ -440,7 +440,15 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 
 - [ ] Banque de verbes tirée du cahier (nipau, mitshishu, nikamu,
       mashinaitsheu…), formes et sens à valider.
-- [ ] Mots de liaison simples, à choisir avec Hubert et Virginie.
+- [x] Tuile « Les mots qui relient » dans « Comprendre la langue », après « À qui ? »
+      (branche `liens-particules`, 11 déc. 2026), choisie avec Hubert : mak, ashit, kie,
+      kie ma, mukᵘ, entre des noms connus (fruits et légumes), sans verbe.
+  - [x] Explorer avec sélecteur des cinq particules : les deux, l'un ou l'autre, seulement.
+  - [x] Deux défis, à l'oral comme à l'écrit : 🧺 Prépare le panier (glisser-déposer)
+        et 👀 Lequel ?. Offerts dans le mode Classe.
+- [ ] Faire valider les particules et les phrases : docs/liens-validation.md.
+- [ ] Enregistrer à Uashat les cinq particules et des phrases modèles.
+- [ ] Ensuite, avec les verbes : uesh, tshetshi, ekue, ishpish, tshishpin, mukᵘ (« mais »).
 - [ ] Premières phrases courtes.
 - [ ] Modèle « mot + phrase courte » : on entend le mot, puis une phrase d'exemple.
 - [ ] Bouton « écouter la phrase » à côté de 🔊 et 🐢.
