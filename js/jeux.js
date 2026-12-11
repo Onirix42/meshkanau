@@ -38,7 +38,7 @@ const Jeux = (() => {
       if (!t || !ids.includes(t.id) || !w.innu || w.lexOnly || w.phrase) return false;
       if (!imgDe(w) && !w.swatch) return false;
       if (son && !w.audio) return false;
-      const ki = imgDe(w) || w.swatch, km = w.innu.toLowerCase().trim();
+      const ki = w.groupeImg || imgDe(w) || w.swatch, km = w.innu.toLowerCase().trim();
       if (vusI.has(ki) || vusM.has(km)) return false;
       vusI.add(ki); vusM.add(km); return true;
     }));

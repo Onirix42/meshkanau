@@ -1,4 +1,4 @@
-# Tanite ? · À quel endroit ? : mots à valider
+# Tanite · À quel endroit ? : mots à valider
 
 Thématique du groupe « Compter et se repérer », tirée du cahier de Virginie Michel (cartes « fillette et boîte »).
 Données : `js/tanite.js`. Le personnage principal du jeu, la fillette au chandail orange, se place par rapport
@@ -22,6 +22,8 @@ Tous les mots sont **à valider** (Virginie Michel, Hubert Lessart, Noëlla Mcke
 | 👀 Où est-elle ? | entend ou lit le mot, touche la bonne image parmi trois |
 | 🔊 Quel mot ? | voit l'image, choisit le mot (écrit) ou le son (oral, mots enregistrés seulement) |
 | 📦 Bouge ! | en classe, avec une vraie boîte : l'élève se place comme le dit le mot, puis on montre l'image. Sans points. |
+
+Jouer avec la langue : les douze mots de position servent aussi dans Trouve les paires (une seule scène « à côté de la boîte » par partie : pessish, upime, minun, nashpat, unuitimit) et Devine le mot. Les verbes et pitukamit en sont exclus. Images des jeux et de la recherche : `img/ta/`.
 
 Les trois choix évitent de mettre ensemble des images trop semblables : près, à côté, à droite, à gauche, dehors, loin.
 
@@ -53,7 +55,7 @@ Sons : `https://lessons.innu.atlas-ling.ca/files/sounds/central/<nom>.mp3` (vér
 2. Upime : « à côté » (tout contre la boîte) ou plutôt « à l'écart » ?
 3. Minun et nashpat : la droite et la gauche de celui qui regarde l'image (choix actuel, comme sur les cartes) ou de la fillette ?
 4. Shenakanu et tshipaikanu : graphie (Drapeau écrit sheikanu ?) et sens.
-5. Le titre Tanite ? (Où ?) convient-il ? Il est attesté dans la Leçon 4 : « Tânite tekuâk ûsh ? » (Où est le canot ?).
+5. Le titre Tanite (Où ?), avec le nom français « À quel endroit ? », convient-il ? Il est attesté dans la Leçon 4 : « Tânite tekuâk ûsh ? » (Où est le canot ?).
 6. Sons à enregistrer : shipa, tashtuit, upime, shenakanu, tshipaikanu.
 7. Plus tard : la phrase complète avec le locatif du nom (par exemple « boîte-it + particule »).
 

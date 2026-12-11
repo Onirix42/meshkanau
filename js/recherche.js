@@ -146,7 +146,7 @@ const Recherche = (() => {
     $r('rchIn').blur();
     startTheme(t.id, 'explore');
     if (scene !== w.scene) setScene(w.scene);
-    tap(w.id);
+    if (t.id === 'tanite') Tanite.ouvrir(w.id); else tap(w.id);
     const p = document.getElementById('panel');
     if (p && window.matchMedia('(max-width:700px)').matches) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

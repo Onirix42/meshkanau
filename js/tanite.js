@@ -1,4 +1,4 @@
-/* Meshkanau : Tanite ? · À quel endroit ? (mots de position, déc. 2026)
+/* Meshkanau : Tanite · À quel endroit ? (mots de position, déc. 2026)
    ----------------------------------------------------------------------------
    Thématique tirée du cahier de Virginie Michel (cartes « fillette et boîte »).
    Le personnage principal du jeu (la fillette au chandail orange) se place par rapport
@@ -381,10 +381,22 @@ const Tanite = (() => {
   const compte = sc => (sc === 'ta2' ? BOITE.length : POS.length);
   const carte = () => POS.length + ' mots · takut, shipa, nikan, utat…';
   const ids = () => POS.map(id => 'ta_' + id);
+  /* Fiches ajoutées à WORDS (index.html) : compte de l'À propos, recherche et « Jouer avec la langue ».
+     Image : la scène de l'Explorer (img/ta/). Les verbes et pitukamit sont lexOnly (hors des jeux).
+     Les scènes où la fillette est à côté de la boîte se ressemblent : groupeImg n'en garde qu'une par
+     partie de « Trouve les paires ». */
+  const COTE = ['pessish', 'upime', 'minun', 'nashpat', 'unuitimit'];
+  const fiches = () => [
+    ...TANITE_MOTS.map(w => ({ id: 'ta_' + w.id, innu: cap(w.innu), fr: w.fr, audio: w.audio, scene: w.verbe ? 'ta2' : 'ta1', img: 'img/ta/' + w.id + '.webp', variant: '', lexOnly: !!w.verbe, groupeImg: COTE.includes(w.id) ? 'ta_cote' : '' })),
+    ...TANITE_LEX.map(w => ({ id: 'ta_' + w.id, innu: cap(w.innu), fr: w.fr, audio: w.audio, scene: 'ta1', variant: '', lexOnly: true }))
+  ];
+  /* Ouvrir un mot depuis la recherche (pitukamit : la fiche de pitashue, qui en parle) */
+  const ouvrir = wid => { const id = wid.replace(/^ta_/, ''); choisir(id === 'pitukamit' ? 'pitashue' : id); };
+  function choisir(id) { SEL[ici()] = id; rExplorer(); jouer(id); }
 
   return {
-    render, init, lexique, compte, carte, ids, jouer, verifier, ouRep, motSon, motRep, montrer, suivant,
-    choisir(id) { SEL[ici()] = id; rExplorer(); jouer(id); },
-    MOTS: TANITE_MOTS, SC
+    render, init, lexique, compte, carte, ids, fiches, ouvrir, choisir, jouer, verifier, ouRep, motSon, motRep, montrer, suivant,
+    MOTS: TANITE_MOTS, SC,
+    vignette: id => scn(SC[id], { label: '' })
   };
 })();
