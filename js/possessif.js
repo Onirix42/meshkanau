@@ -386,7 +386,7 @@ const Possessif = (() => {
   /* ======================= Branchement dans le jeu ======================= */
   function render() {
     const D = $('drawing');
-    D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths', 'jdraw');
+    D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths', 'jdraw', 'lidraw', 'tadraw');
     const grid = document.querySelector('main .grid');
     if (mode === 'explore') { grid.classList.remove('solo'); $('sceneTitle').textContent = POSS_SCENES[scCour()].title; rExplorer(); return; }
     D.classList.add('jdraw'); D.classList.remove('psdraw'); grid.classList.add('solo');

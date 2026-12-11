@@ -332,7 +332,7 @@ const Jeux = (() => {
   }
   function render() {
     const D = $('drawing');
-    D.classList.add('jdraw'); D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths');
+    D.classList.add('jdraw'); D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths', 'lidraw', 'tadraw');
     document.querySelector('main .grid').classList.add('solo');
     $('sceneWrap').hidden = true;
     if (theme === 'devine') { rDevine(); return; }

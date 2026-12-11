@@ -297,7 +297,7 @@ const Liens = (() => {
   /* ======================= Branchement dans le jeu ======================= */
   function render() {
     const D = $('drawing');
-    D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths', 'jdraw', 'psdraw');
+    D.classList.remove('gdraw', 'pdraw', 'sdraw', 'adraw', 'wide', 'caldays', 'calmonths', 'jdraw', 'psdraw', 'tadraw');
     const grid = document.querySelector('main .grid');
     if (mode === 'explore') { grid.classList.remove('solo'); rExplorer(); return; }
     D.classList.add('jdraw'); D.classList.remove('lidraw'); grid.classList.add('solo');
