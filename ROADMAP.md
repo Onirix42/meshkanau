@@ -401,6 +401,12 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
       version d'hiver du huard (Uapi-muakᵘ) garde l'étape 2 en saison.
 - [ ] Affichage d'une planche de 9 mots sur le tableau interactif.
 - [ ] Nouvelles thématiques tirées du plan de cours annuel d'Hubert.
+- [ ] Tanite ? · Où est-elle ? (branche `theme-tanite`, 11 déc. 2026) : douze mots de
+      position du cahier de Virginie (nikan = devant, utat = derrière la boîte, correction de
+      Virginie), la fillette au chandail orange et une boîte, deux illustrations (les positions;
+      La boîte : shenakanu, tshipaikanu, verbes hors défis) et quatre défis à l'oral comme à
+      l'écrit (🧍 Place la fillette, 👀 Où est-elle ?, 🔊 Quel mot ?, 📦 Bouge !). À valider :
+      `docs/tanite-validation.md`.
 
 ### Images et photos
 - [x] Thématique du corps : photos de Maïté et Ezechiel Michel-Fontaine et des
