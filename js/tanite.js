@@ -1,4 +1,4 @@
-/* Meshkanau : Tanite ? · Où est-elle ? (mots de position, déc. 2026)
+/* Meshkanau : Tanite ? · À quel endroit ? (mots de position, déc. 2026)
    ----------------------------------------------------------------------------
    Thématique tirée du cahier de Virginie Michel (cartes « fillette et boîte »).
    Le personnage principal du jeu (la fillette au chandail orange) se place par rapport

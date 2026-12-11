@@ -1,4 +1,4 @@
-# Tanite ? · Où est-elle ? : mots à valider
+# Tanite ? · À quel endroit ? : mots à valider
 
 Thématique du groupe « Compter et se repérer », tirée du cahier de Virginie Michel (cartes « fillette et boîte »).
 Données : `js/tanite.js`. Le personnage principal du jeu, la fillette au chandail orange, se place par rapport
