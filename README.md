@@ -55,6 +55,15 @@ Branche `recherche-mots` (déc. 2026, `js/recherche.js`). Un champ « Rechercher
 - Clavier : « / » place le curseur dans la recherche, ↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer.
 - Masquée en mode Classe et pendant un défi ou un jeu, pour ne pas donner la réponse.
 
+### 🧭 Interface compacte d'une thématique
+
+Branche `interface-compacte` (déc. 2026, `js/interface.js`, à tester avant fusion). Aucun bouton n'est retiré : l'essentiel est affiché, le reste est à un toucher.
+
+- **🏅 Défis ▾** ouvre la liste des défis de la thématique; pendant un défi, le bouton prend son nom. Dans « Jouer avec la langue », les jeux restent affichés.
+- **⚙️ Réglages ▾** regroupe 👂 Oral | 📖 Écrit, ● Singulier | ●●● Pluriel et 🇫🇷 Aide en français; le bouton résume l'état actuel. Dans la tuile « Un ou plusieurs ? », Singulier | Pluriel reste dans la barre.
+- Le menu de l'illustration devient le titre de la planche, avec ‹ › pour passer d'une planche à l'autre.
+- Sur téléphone : barre d'activités fixe en bas de l'écran (Explorer, Trouver le repère, Choisir le mot, Défis), recherche réduite à la loupe, sous-titre raccourci.
+
 ### Jouer avec la langue
 
 Section de l'accueil sous « Comprendre la langue » (1er déc. 2026, `js/jeux.js`). Deux jeux réinvestissent les mots illustrés de toutes les thématiques; l'élève choisit une thématique de mots ou toutes.

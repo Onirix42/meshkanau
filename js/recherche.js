@@ -165,7 +165,7 @@ const Recherche = (() => {
     const hb = document.querySelector('header .hbar'); if (!hb || $r('rch')) return;
     hb.insertAdjacentHTML('beforeend',
       `<div class="rch" id="rch">`
-      + `<button type="button" class="rchbtn" id="rchBtn" aria-expanded="false" aria-controls="rchBox"><span aria-hidden="true">🔍</span> Rechercher</button>`
+      + `<button type="button" class="rchbtn" id="rchBtn" aria-expanded="false" aria-controls="rchBox" aria-label="Rechercher un mot"><span aria-hidden="true">🔍</span><span class="rchlab"> Rechercher</span></button>`
       + `<div class="rchbox" id="rchBox" role="search">`
       + `<div class="rchfield"><span class="rchloupe" aria-hidden="true">🔍</span>`
       + `<input id="rchIn" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher un mot…" aria-label="Rechercher un mot en innu-aimun ou en français" role="combobox" aria-autocomplete="list" aria-controls="rchRes" aria-expanded="false">`
