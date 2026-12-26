@@ -93,6 +93,13 @@ const CLASSE_REGLAGES = [
       { id: 'long', label: 'Long · 8 ou 9 sons', resume: 'mots longs' }, { id: 'libre', label: 'Au choix de l’élève', resume: 'longueur au choix' }
     ] }
 
+  ,{ id: 'taille', param: 'taille', type: 'choix', groupe: 'jeux', jeu: ['croises', 'caches', 'loto', 'vite'], titre: '🧩 Mots croisés, 🔎 Mots cachés, 🎲 Loto des sons, ⚡ Vite, l’image ! : taille du jeu', defaut: 'libre',
+    aide: 'Petit pour les plus jeunes ou pour une partie courte, grand pour les élèves à l’aise. Mots croisés : 4, 6 ou 9 mots. Mots cachés : grille de 6, 8 ou 10 cases de côté. Loto : une ligne, carte de 9 ou carte de 16. Vite, l’image ! : 4, 6 ou 9 images.',
+    options: [
+      { id: 'petit', label: 'Petit', resume: 'petits jeux' }, { id: 'moyen', label: 'Moyen', resume: 'jeux moyens' },
+      { id: 'grand', label: 'Grand', resume: 'grands jeux' }, { id: 'libre', label: 'Au choix de l’élève', resume: 'taille au choix' }
+    ] }
+
   /* Réglages à venir : décommenter et adapter quand le jeu les prendra en charge.
   ,{ id: 'poss', param: 'poss', type: 'choix', titre: 'Possessifs', defaut: 'non', pret: false,
      options: [ { id: 'non', label: 'Sans possessifs' }, { id: 'oui', label: 'Avec possessifs' } ] }
@@ -100,7 +107,7 @@ const CLASSE_REGLAGES = [
 ];
 
 /* Blocs qui réunissent plusieurs réglages dans classe.html */
-const CLASSE_GROUPES = { jeux: { titre: 'Jeux · Jouer avec la langue', aide: 'Pour 🃏 Trouve les paires et 🟩 Devine le mot. Ce bloc n’apparaît que si un jeu est offert.', jeux: ['memoire', 'devine'] } };
+const CLASSE_GROUPES = { jeux: { titre: 'Jeux · Jouer avec la langue', aide: 'Pour 🃏 Trouve les paires, 🟩 Devine le mot, 🧩 Mots croisés, 🔎 Mots cachés, 🎲 Loto des sons et ⚡ Vite, l’image ! Ce bloc n’apparaît que si un jeu est offert.', jeux: ['memoire', 'devine', 'croises', 'caches', 'loto', 'vite'] } };
 
 const Classe = {
   reglages: () => CLASSE_REGLAGES.filter(r => r.pret !== false),
@@ -179,7 +186,7 @@ const Classe = {
   sert(r, cfg) {
     const ts = cfg.themes && cfg.themes.length ? cfg.themes : THEMES.map(t => t.id);
     if (r.pour && cfg.mode && cfg.mode !== 'libre' && cfg.mode !== r.pour) return false;
-    if (r.jeu) return ts.includes(r.jeu);
+    if (r.jeu) return [].concat(r.jeu).some(j => ts.includes(j));
     if (r.groupe && CLASSE_GROUPES[r.groupe]) return CLASSE_GROUPES[r.groupe].jeux.some(j => ts.includes(j));
     return true;
   },

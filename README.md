@@ -81,12 +81,16 @@ Tuile de la section « Comprendre la langue » (déc. 2026, `js/liens.js`, à va
 
 ### Jouer avec la langue
 
-Section de l'accueil sous « Comprendre la langue » (1er déc. 2026, `js/jeux.js`). Deux jeux réinvestissent les mots illustrés de toutes les thématiques; l'élève choisit une thématique de mots ou toutes.
+Section de l'accueil sous « Comprendre la langue » (1er déc. 2026, `js/jeux.js`). Six jeux réinvestissent les mots illustrés de toutes les thématiques; l'élève choisit une thématique de mots ou toutes. Les quatre derniers (série 2, 26 déc. 2026, branche `jeux-serie-2`) ont trois tailles : petit, moyen, grand.
 
 - **🃏 Trouve les paires** (`#memoire`) : jeu de mémoire. 🔤 Image ↔ mot (mode écrit) ou 🔊 Image ↔ son (oral et écrit, avec les sons de Uashat). De 3 à 12 paires : 3 ou 4 pour les plus jeunes, 6 ou 8 au primaire, 10 ou 12 au secondaire. Bilan avec les mots trouvés.
 - **🟩 Devine le mot** (`#devine`) : le mot mystère en six essais, à la manière de Wordle (mode écrit). Une case par son, comme dans Mot en morceaux : tsh, sh et ss comptent pour un seul son, le petit ᵘ a sa case. Vert : bien placé; orange : ailleurs dans le mot; gris : absent. Mots courts (4–5 sons), moyens (6–7) ou longs (8–9); clavier innu à l'écran ou clavier physique (w → ᵘ); indices facultatifs (image, son). Un essai qui forme un autre mot de Meshkanau est signalé.
+- **🧩 Mots croisés** (`#croises`, mode écrit) : les définitions sont des images. L'élève se rappelle le mot de chaque image et l'écrit son par son (une case par son, clavier innu ou clavier physique). ✓ Vérifier montre les cases justes, 💡 donne un son, 🔊 fait entendre le mot. 4, 6 ou 9 mots.
+- **🔎 Mots cachés** (`#caches`, mode écrit) : la liste des mots à trouver est faite d'images; il faut se rappeler le mot et son écriture avant de le chercher dans la grille de sons (toucher la première et la dernière case, ou glisser). Aides : 🔊 Écouter, 👁 Voir le mot, 💡 Première case. Grille de 6, 8 ou 10 cases de côté (diagonales dans la grande).
+- **🎲 Loto des sons** (`#loto`, oral et écrit) : jeu d'écoute, sans lecture. Un mot est dit, l'élève pose un jeton sur son image; certains mots appelés ne sont pas sur la carte (🚫 Pas sur ma carte). Une ligne de 3, carte de 9 ou carte de 16.
+- **⚡ Vite, l'image !** (`#vite`) : jeu de rapidité pour automatiser la reconnaissance des mots. 🔊 Mot entendu (oral et écrit) ou 🔤 Mot écrit (mode écrit) : toucher vite la bonne image parmi 4, 6 ou 9. Le chrono part quand le son commence. Bilan : temps moyen par mot, mot le plus rapide, mots trouvés du premier coup, mots à revoir (ratés ou lents). Le record (meilleur temps moyen) est gardé sur l'appareil (`localStorage`, clé `meshkanau.vite`), par type de jeu et par taille, et ne compte que si au moins quatre mots sur cinq sont trouvés du premier coup.
 
-Les jeux utilisent tous les mots des fiches, y compris ceux dont la graphie et le son sont encore à valider. Les titres en innu-aimun des deux jeux restent à trouver avec Virginie Michel.
+Les jeux utilisent tous les mots des fiches, y compris ceux dont la graphie et le son sont encore à valider. Les titres en innu-aimun des six jeux restent à trouver avec Virginie Michel.
 
 ### ● Un · ●●● Plusieurs (le pluriel)
 
@@ -154,7 +158,7 @@ La page enseignant compte quatre blocs : 1. Mode de jeu, 2. Thématiques et acti
 
 Un bandeau « 🏫 Mode Classe » rappelle le réglage. Le réglage tient 3 heures dans l'onglet, même si l'élève recharge la page; pour le quitter avant, garder le doigt appuyé 3 secondes sur « 🔒 Quitter ». Le mode Classe ne modifie pas les réglages enregistrés sur l'iPad. Un paramètre inconnu est ignoré.
 
-Pour les jeux, un bloc « Jeux · Jouer avec la langue » (affiché seulement si un jeu est offert) règle le nombre de paires (`paires=3…12`), la longueur du mot mystère (`long=court|moyen|long`, mode écrit) et les thématiques de mots des jeux (`jmots=animaux,oiseaux`; sinon les thématiques de mots choisies, sinon toutes). Exemple : `?classe&themes=memoire,devine&paires=4&long=court`.
+Pour les jeux, un bloc « Jeux · Jouer avec la langue » (affiché seulement si un jeu est offert) règle le nombre de paires (`paires=3…12`), la longueur du mot mystère (`long=court|moyen|long`, mode écrit), la taille des mots croisés, des mots cachés, du loto et de Vite, l'image ! (`taille=petit|moyen|grand`) et les thématiques de mots des jeux (`jmots=animaux,oiseaux`; sinon les thématiques de mots choisies, sinon toutes). Exemple : `?classe&themes=memoire,devine&paires=4&long=court`.
 
 **Ajouter un réglage** (possessifs…) : ajouter une entrée dans `CLASSE_REGLAGES` (`js/classe.js`). Elle apparaît alors automatiquement dans `classe.html`, dans l'adresse, dans le code QR et dans le résumé; il reste à en tenir compte dans le jeu (`CL.<id>` dans `index.html`).
 
