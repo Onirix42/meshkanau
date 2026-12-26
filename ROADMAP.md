@@ -270,7 +270,7 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 - [x] Bouton Retour du navigateur : accueil, thématiques, jeux et À propos sont des pages de l'historique; un lien direct vers une thématique place l'accueil dessous.
 - [ ] Premier essai en classe (primaire et secondaire) et retours des élèves.
 - [ ] Titres en innu-aimun des jeux avec Virginie Michel; ne garder que les mots validés quand la liste sera assez longue.
-- [x] Série 2 (branche `jeux-serie-2`, 26 déc. 2026, à valider avant fusion) : quatre jeux avec trois tailles (`taille=` en mode Classe).
+- [x] Série 2 (branche `jeux-serie-2`, fusionnée dans `main` le 26 déc. 2026) : quatre jeux avec trois tailles (`taille=` en mode Classe).
   - [x] 🧩 Mots croisés : les définitions sont des images, une case par son.
   - [x] 🔎 Mots cachés : les mots à trouver sont des images, grille de sons.
   - [x] 🎲 Loto des sons : jeu d'écoute avec mots intrus.
