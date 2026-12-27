@@ -6,7 +6,8 @@
      2  image / dos Meshkanau (jeu de mémoire)
      3  image avec le mot / dos Meshkanau
      4  carte à collectionner de 63,5 × 88,5 mm, 9 par feuille : image, mot, genre, traduction, pluriel,
-        rang dans la thématique et code QR vers la fiche du mot dans le jeu (index.html#mot=numéro) / dos Meshkanau
+        numéro de carton et code QR vers la fiche du mot dans le jeu (index.html#mot=numéro) / dos Meshkanau.
+        La carte ne porte aucun rang ni total (« 6 de 22 ») : ces chiffres perdraient leur sens à l'ajout de mots.
    Un seul générateur : la même mise en page sert à l'aperçu (SVG) et au PDF (pdf-lib), pour que
    ce que l'on voit soit ce que l'on imprime. Les mots, les images, les genres et les pluriels sont
    lus du jeu au moment d'ouvrir la page (index.html, js/catalogue.js, js/pluriel.js, js/tanite.js) :
@@ -23,7 +24,7 @@ const Cartes = (() => {
     1: { titre: 'Image et fiche', court: 'Image · fiche du mot', recto: 'image', verso: 'fiche', aide: 'L’image d’un côté; de l’autre, le mot, son genre, la traduction et le pluriel. Pour apprendre et se corriger soi-même.' },
     2: { titre: 'Image et dos Meshkanau', court: 'Image · dos Meshkanau', recto: 'image', verso: 'dos', aide: 'L’image seule, et un dos identique pour tous les cartons. Pour le jeu de mémoire et les jeux à l’oral.' },
     3: { titre: 'Image, mot et dos Meshkanau', court: 'Image et mot · dos Meshkanau', recto: 'mot', verso: 'dos', aide: 'L’image avec le mot écrit dessous, et un dos identique. Pour lire, classer et associer.' },
-    4: { titre: 'Carte à collectionner', court: 'Carte à collectionner · dos Meshkanau', recto: 'collection', verso: 'dosCarte', carte: true, aide: 'Une carte plus haute : l’image, le mot, son genre, la traduction, le pluriel, son rang dans la thématique et un code QR qui ouvre le mot dans le jeu. Pour collectionner, échanger et jouer.' }
+    4: { titre: 'Carte à collectionner', court: 'Carte à collectionner · dos Meshkanau', recto: 'collection', verso: 'dosCarte', carte: true, aide: 'Une carte plus haute : l’image, le mot, son genre, la traduction, le pluriel, son numéro et un code QR qui ouvre le mot dans le jeu. Pour collectionner, échanger et jouer.' }
   };
   /* Format d'un type : hauteur du carton, nombre de rangées par feuille, marge du bas. Le carton carré : 4 rangées; la carte : 3. */
   const geo = type => TYPES[type].carte ? { h: HC, R: 3, y0: (PH - 3 * HC) / 2 } : { h: S, R: 4, y0: Y0 };
@@ -79,7 +80,6 @@ const Cartes = (() => {
         return { id: w.id, num: num[w.id], prov, innu: w.innu, fr: w.fr, genre: g, tag: g ? (w.tag || '') : '', cat: g ? '' : (CAT[w.cat] || ''), lat: w.lat || '', label: w.label || '', pl,
           src: cal ? '' : corps ? 'img/corps_carte/' + w.id + '.webp' : (w.img || w.simg || ''), brut: corps, cal };
       }).sort((a, b) => a.num - b.num);
-      mots.forEach((w, i) => { w.rang = i + 1; w.de = mots.length; });   // rang dans la thématique : « N° 6 de 50 »
       return { id, name: t.name, innu: t.innu || '', groupe, mots };
     }).filter(t => t.mots.length);
     return LISTE;
@@ -247,7 +247,7 @@ const Cartes = (() => {
     const R = (vx, vy, vw, vh, r, f, st, s) => o.push(Object.assign({ t: 'r', x: X(vx), y: Y(vy + vh), w: vw * mm, h: vh * mm, f }, r ? { rx: r * mm } : {}, st ? { st, sw: s } : {}));
     const T = (vx, vy, s, p, z, f, a) => o.push(Object.assign({ t: 't', s, x: X(vx), y: Y(vy), z, p, f }, a ? { a } : {}));
     R(2.3, 2.3, 63.5 - 4.6, 88.5 - 4.6, 2, CREAM);   // le cadre à la couleur du genre est le fond de la carte (page, svgCarton)
-    /* bandeau : la thématique et le rang à gauche, le repère de genre à droite */
+    /* bandeau : la thématique à gauche, le repère de genre à droite */
     const lib = g ? [w.tag, STY[g][3]].filter(Boolean).join(' · ') : w.cat; let px = 58.6;
     if (lib) {
       const pw = 6.6 + sw(lib, 'IntB', 6) / mm; px = 58.6 - pw;
@@ -258,12 +258,12 @@ const Cartes = (() => {
       else o.push({ t: 'p', pts: [[cx, cy + r * 1.22], [cx + r * 1.22, cy], [cx, cy - r * 1.22], [cx - r * 1.22, cy]], f: '#fff' });
       T(px + 4.7, 6.9, lib, 'IntB', 6, '#fff');
     }
-    const nom = t.innu || t.name, rang = 'N° ' + w.rang + ' de ' + w.de, dispo = (px - 6.8) * mm;
+    const nom = t.innu || t.name, dispo = (px - 6.8) * mm;
     let ts = tenir(nom, 'IntB', 7, dispo, 5.6), nl = sw(nom, 'IntB', ts) > dispo && deux(nom, 'IntB', 5.6, ' ');
-    if (!nl) { ts = tenir(nom, 'IntB', 7, dispo, 4.2); T(5, 5.75, nom, 'IntB', ts, INK); T(5, 8.5, rang, 'Int', 5.5, GR); }
-    else {   // nom très long : deux lignes, le rang à la suite
-      const suite = '  ·  ' + rang; ts = Math.min(tenir(nl[0], 'IntB', 5.6, dispo, 4.2), tenir(nl[1] + suite, 'IntB', 5.6, dispo, 4.2));
-      T(5, 5.55, nl[0], 'IntB', ts, INK); T(5, 8.15, nl[1], 'IntB', ts, INK); T(5 + sw(nl[1], 'IntB', ts) / mm, 8.15, suite, 'Int', ts, GR);
+    if (!nl) { ts = tenir(nom, 'IntB', 7, dispo, 4.2); T(5, 6.15 + ts / mm * .36, nom, 'IntB', ts, INK); }   // centré sur la hauteur du repère
+    else {   // nom très long : deux lignes
+      ts = Math.min(tenir(nl[0], 'IntB', 5.6, dispo, 4.2), tenir(nl[1], 'IntB', 5.6, dispo, 4.2));
+      T(5, 5.55, nl[0], 'IntB', ts, INK); T(5, 8.15, nl[1], 'IntB', ts, INK);
     }
     /* le mot : une ligne, ou deux quand il est très long; la traduction : une ligne, ou deux */
     let ml = [w.innu], ms = tenir(w.innu, 'And', 15.5, L, 10.5);

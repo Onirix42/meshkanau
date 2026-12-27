@@ -175,8 +175,9 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [x] Lien direct vers la fiche d'un mot par son numéro de carton (`index.html#mot=426`,
       `Recherche.lien` dans `js/recherche.js`), pour les codes QR des cartes à collectionner.
 - [x] Quatrième type, « Carte à collectionner » (branche `cartes-a-collectionner`) : carte de
-      63,5 × 88,5 mm, 9 par feuille, avec le rang dans la thématique (« N° 6 de 22 »), le code QR
-      vers la fiche du mot et le dos Meshkanau; règles de trois jeux en PDF dans `docs/`.
+      63,5 × 88,5 mm, 9 par feuille, avec le numéro de carton, le code QR vers la fiche du mot
+      et le dos Meshkanau; règles de trois jeux en PDF dans `docs/`. Décision : pas de rang ni de
+      total par thématique sur la carte (« N° 6 de 22 »), qui perdraient leur sens à l'ajout de mots.
 - [ ] Essai d'impression des cartes à collectionner : coupe aux repères, lecture des codes QR
       sur papier, alignement recto verso.
 - [ ] Retirer la mention « Test, mots à valider » du pied de page après la validation
