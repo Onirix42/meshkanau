@@ -178,6 +178,9 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
       63,5 × 88,5 mm, 9 par feuille, avec le numéro de carton, le code QR vers la fiche du mot
       et le dos Meshkanau; règles de trois jeux en PDF dans `docs/`. Décision : pas de rang ni de
       total par thématique sur la carte (« N° 6 de 22 »), qui perdraient leur sens à l'ajout de mots.
+- [x] Chronique « Derrière le mot » sur la carte à collectionner, quand le jeu en a une (branche
+      `cartes-derriere-le-mot`) : encadré sous la traduction, 69 cartes au 27 décembre 2026,
+      dont 38 propositions à valider.
 - [ ] Essai d'impression des cartes à collectionner : coupe aux repères, lecture des codes QR
       sur papier, alignement recto verso.
 - [ ] Retirer la mention « Test, mots à valider » du pied de page après la validation

@@ -6,7 +6,8 @@
      2  image / dos Meshkanau (jeu de mémoire)
      3  image avec le mot / dos Meshkanau
      4  carte à collectionner de 63,5 × 88,5 mm, 9 par feuille : image, mot, genre, traduction, pluriel,
-        numéro de carton et code QR vers la fiche du mot dans le jeu (index.html#mot=numéro) / dos Meshkanau.
+        numéro de carton, code QR vers la fiche du mot dans le jeu (index.html#mot=numéro) et, quand le jeu en a une,
+        la chronique « Derrière le mot » (js/derriere.js), dans un encadré sous la traduction / dos Meshkanau.
         La carte ne porte aucun rang ni total (« 6 de 22 ») : ces chiffres perdraient leur sens à l'ajout de mots.
    Un seul générateur : la même mise en page sert à l'aperçu (SVG) et au PDF (pdf-lib), pour que
    ce que l'on voit soit ce que l'on imprime. Les mots, les images, les genres et les pluriels sont
@@ -61,8 +62,14 @@ const Cartes = (() => {
     window.WORDS = JSON.parse(m[1]);
     window.themeOf = sc => THEMES.find(t => t.scenes.includes(sc));
     const ver = s => (html.match(new RegExp(s.replace(/\./g, '\\.') + '\\?v=[\\w.-]+')) || [s])[0];   // même version que le jeu : même cache
-    for (const s of ['js/morpho.js', 'js/pluriel.js', 'js/tanite.js']) { try { await script(ver(s)); } catch (e) { console.warn('Non chargé :', s); } }
+    for (const s of ['js/morpho.js', 'js/pluriel.js', 'js/tanite.js', 'js/derriere.js']) { try { await script(ver(s)); } catch (e) { console.warn('Non chargé :', s); } }
     try { window.WORDS.push(...Tanite.fiches()); } catch (e) { }
+    /* « Derrière le mot » : même règle d'affichage que le jeu (derriereHTML dans js/derriere.js) */
+    const derriere = id => {
+      const d = typeof DM_MOTS === 'undefined' ? null : DM_MOTS[id]; if (!d || d.statut === 'suspendu') return null;
+      const prop = !!(d.nouveau && d.statut !== 'validé'); if (prop && !DM_MODE_REVISION) return null;
+      const g = d.groupe && DM_GROUPES[d.groupe]; return { t: d.t + (g ? ' ' + g.t : ''), prop };
+    };
     const num = Object.assign({}, typeof CARTES_NUM === 'undefined' ? {} : CARTES_NUM);
     let max = Math.max(0, ...Object.values(num));
     const ordre = [];
@@ -78,7 +85,7 @@ const Cartes = (() => {
         const prov = !num[w.id];
         if (prov) num[w.id] = ++max;   // mot nouveau, pas encore au registre : numéro provisoire à la suite
         return { id: w.id, num: num[w.id], prov, innu: w.innu, fr: w.fr, genre: g, tag: g ? (w.tag || '') : '', cat: g ? '' : (CAT[w.cat] || ''), lat: w.lat || '', label: w.label || '', pl,
-          src: cal ? '' : corps ? 'img/corps_carte/' + w.id + '.webp' : (w.img || w.simg || ''), brut: corps, cal };
+          src: cal ? '' : corps ? 'img/corps_carte/' + w.id + '.webp' : (w.img || w.simg || ''), brut: corps, cal, dm: derriere(w.id) };
       }).sort((a, b) => a.num - b.num);
       return { id, name: t.name, innu: t.innu || '', groupe, mots };
     }).filter(t => t.mots.length);
@@ -232,6 +239,29 @@ const Cartes = (() => {
     }
     return m && m.ls;
   }
+  /* Texte avec des mots en italique (<i>…</i>) : rend des lignes de segments [texte, police] */
+  function riche(html, z, w) {
+    const mots = [[]]; let it = false;
+    html.replace(/ ([:;»!?])/g, '\u00a0$1').replace(/« /g, '«\u00a0').split(/(<\/?i>)/).forEach(b => {
+      if (b === '<i>') it = true; else if (b === '</i>') it = false;
+      else b.split(/( )/).forEach(p => { if (p === ' ') mots.push([]); else if (p) mots[mots.length - 1].push([p, it ? 'IntI' : 'Int']); });
+    });
+    const esp = sw(' ', 'Int', z), lignes = []; let cur = [], lc = 0;
+    for (const m of mots.filter(m => m.length)) {
+      const l = m.reduce((a, [t, f]) => a + sw(t, f, z), 0);
+      if (cur.length && lc + esp + l > w) { lignes.push(cur); cur = []; lc = 0; }
+      lc += (cur.length ? esp : 0) + l; cur.push(m);
+    }
+    if (cur.length) lignes.push(cur);
+    return lignes.map(L => {   // les segments voisins de même police sont réunis
+      const seg = [];
+      L.forEach((m, i) => m.forEach(([t, f], j) => {
+        if (i && !j) seg[seg.length - 1][0] += ' ';
+        if (seg.length && seg[seg.length - 1][1] === f) seg[seg.length - 1][0] += t; else seg.push([t, f]);
+      }));
+      return seg;
+    });
+  }
   function codeQR(o, url, x, y, c) {   // x, y : coin inférieur gauche, c : côté; les modules voisins d'une rangée forment une seule barre
     if (typeof qrcode === 'undefined') return;
     const q = qrcode(0, 'L'); q.addData(url); q.make();
@@ -273,7 +303,18 @@ const Cartes = (() => {
     }
     let fl = [w.fr], fs = tenir(w.fr, 'Int', 7.6, L, 6.6);
     if (sw(w.fr, 'Int', fs) > L) { fs = 6.8; fl = couper(w.fr, 'Int', fs, L); while (fl.length > 2 && fs > 5) { fs -= .1; fl = couper(w.fr, 'Int', fs, L); } }
-    const yfr = 65.6 - (fl.length - 1) * 2.9, ymot = yfr - 4.2 - (ml.length - 1) * 4.5, ih = ymot - (ml.length === 1 ? 6.1 : 5.6) - 9.8;
+    /* « Derrière le mot » : un encadré sous la traduction; l'image cède la place qu'il faut */
+    let bas = 65.6;
+    if (w.dm) {
+      let dz = 5.6, dl = riche(w.dm.t, dz, 50.9 * mm);
+      while (dl.length > 5 && dz > 5) { dz -= .1; dl = riche(w.dm.t, dz, 50.9 * mm); }
+      const pas = dz * .3528 * 1.2, hp = 5.5 + (dl.length - 1) * pas + 1.6, top = 66.1 - hp; bas = top - 2.1;
+      R(4.6, top, 54.3, hp, 1.4, { A: '#e9efe6', I: '#f3e6da', '': '#e3ebf0' }[g]);
+      T(6.3, top + 2.95, 'Derrière le mot', 'IntB', 5.2, STY[g][0]);
+      if (w.dm.prop) T(6.3 + sw('Derrière le mot', 'IntB', 5.2) / mm, top + 2.95, '  ·  proposition à valider', 'Int', 4.8, GR);
+      dl.forEach((seg, i) => { let vx = 6.3; seg.forEach(([s, f]) => { T(vx, top + 5.5 + i * pas, s, f, dz, INK); vx += sw(s, f, dz) / mm; }); });
+    }
+    const yfr = bas - (fl.length - 1) * 2.9, ymot = yfr - 4.2 - (ml.length - 1) * 4.5, ih = ymot - (ml.length === 1 ? 6.1 : 5.6) - 9.8;
     R(4.6, 9.8, 54.3, ih, 1.6, '#fff', TRAIT, .2 * mm);
     dessin(o, w, x, y, (88.5 - 9.8 - ih / 2) * mm / k, 51.1 * mm / k, (ih - 3.2) * mm / k);
     ml.forEach((l, i) => T(5, ymot + i * 4.5, l, 'And', ms, INK));
