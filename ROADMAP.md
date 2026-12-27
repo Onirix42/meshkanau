@@ -171,7 +171,7 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [x] Jours et mois dessinés pour les cartons (les images du jeu ne sont pas modifiées).
 - [ ] Essai d'impression sur papier cartonné : alignement recto verso, netteté des images.
 - [x] Lien vers `cartes.html` depuis l'accueil (pied de page et « Comment jouer ? »).
-- [ ] À décider : lien vers `cartes.html` depuis la page du mode Classe.
+- [x] Lien vers `cartes.html` au bas de la page du mode Classe (`classe.html`).
 - [x] Lien direct vers la fiche d'un mot par son numéro de carton (`index.html#mot=426`,
       `Recherche.lien` dans `js/recherche.js`), pour les codes QR des cartes à collectionner.
 - [x] Quatrième type, « Carte à collectionner » (branche `cartes-a-collectionner`) : carte de
@@ -179,7 +179,7 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
       et le dos Meshkanau; règles de trois jeux en PDF dans `docs/`. Décision : pas de rang ni de
       total par thématique sur la carte (« N° 6 de 22 »), qui perdraient leur sens à l'ajout de mots.
 - [x] Chronique « Derrière le mot » sur la carte à collectionner, quand le jeu en a une (branche
-      `cartes-derriere-le-mot`) : encadré sous la traduction, 69 cartes au 27 décembre 2026,
+      `cartes-derriere-le-mot`, fusionnée dans `main` le 27 décembre 2026) : encadré sous la traduction, 69 cartes au 27 décembre 2026,
       dont 38 propositions à valider.
 - [ ] Essai d'impression des cartes à collectionner : coupe aux repères, lecture des codes QR
       sur papier, alignement recto verso.
