@@ -73,6 +73,11 @@ des images de chaque vidéo ont été regardées; aucune n'a été écoutée en 
 
 ## Questions
 
+Décision d'Eric Boily (27 déc. 2026) : toutes les vidéos sont gardées, y compris les scènes de
+chasse et de préparation du gibier. Ce sont des vidéos culturelles, à conserver pour la mémoire
+innue. Les questions de convenance ci-dessous servent donc à choisir l'avis affiché et le groupe
+d'âge, pas à retirer une vidéo.
+
 1. **Le parler.** Plusieurs des personnes qu'on entend semblent venir d'autres
    communautés que Uashat mak Mani-utenam (dans la capsule des raquettes, des visiteurs
    disent venir de Unaman-shipu). Leur parler convient-il à des élèves qui apprennent
@@ -149,3 +154,8 @@ contenu. À obtenir par écrit :
 - Le bouton vert dans le coin supérieur droit de la fiche est-il assez visible, sans
   prendre trop de place ?
 - Les élèves ouvrent-ils la bulle ? La vidéo les éloigne-t-elle du jeu ?
+- La section « Innu-aitun · La culture innue », au bas de l'accueil (27 déc. 2026) : les élèves
+  la trouvent-ils ? Les quatre groupes sont-ils les bons (le temps et les saisons; le campement
+  et les déplacements; les animaux, la chasse et la trappe; la famille et la communauté) ?
+  À l'oral, les tuiles n'ont que l'image : les quatre mois se ressemblent. Faut-il un titre en
+  innu-aimun pour la section et pour chaque groupe ?

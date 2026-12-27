@@ -364,6 +364,23 @@ const AI_MOTS = {
   fa_ggmother: ['NI-208']              /* Nitanishkutapanukuma · mon arrière-grand-mère */
 };
 
+/* Section « Innu-aitun » de l'accueil : les mots qui ont une capsule, rangés en quatre groupes.
+   L'ordre des listes est l'ordre des tuiles. Un mot de AI_MOTS absent de ces listes est ajouté
+   à la fin, dans « Autres mots » : aucun mot relié à une capsule n'est oublié. */
+const AI_GROUPES = [
+  { nom: 'Le temps et les saisons',
+    ids: ['me_groundsnow', 'me_ice', 'me_cold', 'me_wind', 'me_rain', 'me_cloud', 'me_sun', 'me_star', 'ar_branch',
+          'me_spring', 'tf_newyear', 'm01', 'm02', 'm04', 'm05'] },
+  { nom: 'Le campement et les déplacements',
+    ids: ['ca_tent', 'te_campfire', 'ca_firewood', 'ar_bark', 'ca_snowshoe', 'ca_canoe', 't_toboggan',
+          'te_road', 'te_river', 'te_lake'] },
+  { nom: 'Les animaux, la chasse et la trappe',
+    ids: ['a_caribou', 'a_hare', 'a_marmot', 'a_beaver', 'oi_nishk', 'oi_innineu', 'oi_inniship', 'g_g1_7',
+          'ca_snare', 'ca_trap'] },
+  { nom: 'La famille et la communauté',
+    ids: ['fa_grandmother', 'fa_grandchild', 'fa_ggmother', 'bt_school', 'mt_singer'] }
+];
+
 /* Dessin au trait du bouton (viewBox 0 0 40 40), comme les dessins de « Derrière le mot » : une raquette (asham),
    avec son cadre, ses deux traverses et son tressage. */
 const AI_PIC = '<g transform="rotate(45 20 20)"><path d="M20 1c7 0 10 5.5 10 11.5 0 7.5-6 12-10 20.5-4-8.5-10-13-10-20.5C10 6.5 13 1 20 1z"/><path d="M10.8 9h18.4M12.3 19.5h15.4"/><path stroke-width="3.2" d="M20 33.5v4.5"/><path stroke-width="1.1" d="M12 9l10.5 10.5M17 9l10 10M22 9l7 7M28 9L17.5 19.5M23 9L13 19M18 9l-7 7M15.5 9L20 4l4.5 5M15 19.5l5 8 5-8"/></g>';
@@ -490,4 +507,64 @@ function aitunChoisir(btn, id) {
   aitunOuvrir(boite, true);
 }
 
-if (typeof module !== 'undefined') module.exports = { AI_SOURCES, AI_CAPSULES, AI_MOTS, AI_MODE_REVISION, aitunCapsules, aitunHTML, aitunPastille };
+/* ---------- Section « Innu-aitun » de l'accueil ---------- */
+
+const aitunPic = cls => '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + AI_PIC + '</svg>';
+
+/* Petite tuile d'un mot : son image, la raquette et le nombre de vidéos. À l'oral, aucun mot n'est écrit. */
+function aitunTuile(w, oral, fr) {
+  const n = aitunCapsules(w.id).length, img = w.img || w.simg || '';
+  const nb = n > 1 ? n + ' vidéos' : 'une vidéo';
+  return '<button type="button" class="aituile" data-ai="' + w.id + '" onclick="aitunAller(\'' + w.id + '\')" aria-label="'
+    + aitunEsc(oral ? w.fr : w.innu + ' · ' + w.fr) + ' : ' + nb + '" title="' + aitunEsc(w.fr) + ' : ' + nb + '">'
+    + '<span class="aitimg">' + (img ? '<img src="' + img + '" alt="" loading="lazy" decoding="async">' : '')
+    + '<span class="aitnb" aria-hidden="true">' + aitunPic() + n + '</span></span>'
+    + (oral ? '' : '<span class="aittxt"><b lang="moe">' + aitunEsc(w.innu) + '</b>' + (fr ? '<i>' + aitunEsc(w.fr) + '</i>' : '') + '</span>')
+    + '</button>';
+}
+
+/* Rendu de la section, placée au bas de l'accueil (buildHome, index.html).
+   trouver(id) renvoie la fiche du mot, ou rien si le mot ne doit pas être offert (mode Classe).
+   oral : aucun mot écrit sur les tuiles; fr : la traduction française est affichée sous le mot. */
+function aitunAccueilHTML(trouver, oral, fr) {
+  const ranges = new Set(AI_GROUPES.flatMap(g => g.ids));
+  const autres = Object.keys(AI_MOTS).filter(id => !ranges.has(id));
+  const groupes = autres.length ? AI_GROUPES.concat([{ nom: 'Autres mots', ids: autres }]) : AI_GROUPES;
+  const vus = new Set(); let mots = 0;
+  const html = groupes.map(g => {
+    const ws = g.ids.filter(id => aitunCapsules(id).length).map(trouver).filter(Boolean);
+    if (!ws.length) return '';
+    ws.forEach(w => { mots++; aitunCapsules(w.id).forEach(c => vus.add(c)); });
+    return '<section class="aigroupe"><h3>' + aitunEsc(g.nom) + ' <small>' + ws.length + (ws.length > 1 ? ' mots' : ' mot') + '</small></h3>'
+      + '<div class="aituiles">' + ws.map(w => aitunTuile(w, oral, fr)).join('') + '</div></section>';
+  }).join('');
+  if (!mots) return '';
+  return '<section class="zone zaitun" id="zaitun" aria-labelledby="zai-titre"><div class="zhead">'
+    + '<h2 id="zai-titre">' + aitunPic('zaipic') + '<span>Innu-aitun · La culture innue</span></h2>'
+    + '<p>' + aitunTypo('Des vidéos d’archives qui montrent et racontent la culture innue, reliées aux mots du jeu. Touche une image pour ouvrir le mot et regarder ses vidéos.') + '</p>'
+    + '<p class="zaitotal">' + vus.size + (vus.size > 1 ? ' vidéos' : ' vidéo') + ' · ' + mots + (mots > 1 ? ' mots' : ' mot') + ' · Le chiffre sur la raquette dit combien de vidéos a le mot.</p>'
+    + '</div>' + html + '</section>';
+}
+
+/* Tuile de la section : ouvre la fiche du mot (Explorer), avec la bulle déjà ouverte. Rien ne joue tout seul. */
+let AI_DEPUIS = '';
+function aitunAller(id) {
+  if (typeof Recherche === 'undefined') return;
+  Recherche.fiche(id);
+  AI_DEPUIS = id;
+  const btn = document.querySelector('#panel .aibtn') || document.querySelector('.aibtn');
+  if (btn && btn.getAttribute('aria-expanded') !== 'true') aitunBascule(btn);
+}
+
+/* Retour à l'accueil (goHome, index.html) : si la fiche encore choisie a été ouverte depuis la section,
+   on revient à sa tuile plutôt qu'au haut de la page. */
+function aitunRetour() {
+  const id = AI_DEPUIS; AI_DEPUIS = '';
+  if (!id || typeof selected === 'undefined' || !selected || selected.id !== id) return;
+  const t = document.querySelector('#zaitun .aituile[data-ai="' + id + '"]');
+  if (!t) return;
+  t.scrollIntoView({ block: 'center' });
+  try { t.focus({ preventScroll: true }); } catch (e) {}
+}
+
+if (typeof module !== 'undefined') module.exports = { AI_SOURCES, AI_CAPSULES, AI_MOTS, AI_GROUPES, AI_MODE_REVISION, aitunCapsules, aitunHTML, aitunPastille, aitunAccueilHTML };

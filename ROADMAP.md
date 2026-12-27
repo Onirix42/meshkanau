@@ -272,7 +272,10 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       régional de la Côte-Nord ou de l'ONF est aussi nécessaire.
 - [ ] Faire valider les 34 capsules (Virginie, Noëlla, Hubert) : parler entendu,
       convenance pour les élèves, amorces (`docs/innu-aitun-validation.md`).
-- [ ] À décider avec l'équipe : chasse au caribou et tente à suer (Atikᵘ), chasse
+- [x] Décision d'Eric Boily (27 déc. 2026) : toutes les vidéos sont gardées, y
+      compris les scènes de chasse et de préparation du gibier; ce sont des
+      vidéos culturelles, à conserver pour la mémoire innue.
+- [ ] À faire confirmer par l'équipe (parler, amorces, droits) : chasse au caribou et tente à suer (Atikᵘ), chasse
       aux outardes (Nishk), capture de la perdrix (Innineu), blague d'adulte à
       la fin du collet à marmotte (Uinashkᵘ), mention du pensionnat (école),
       droits sur la musique du concert de Kashtin (Kanikamusht), images de la
@@ -289,8 +292,16 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       d'ITUM, d'Eric Boily et de membres de la communauté (une entrée par
       archive dans `AI_SOURCES`, avec l'autorisation et le consentement des
       personnes filmées ou de leur famille).
-- [ ] Plus tard : tuile « Innu-aitun » pour parcourir les capsules par saison
-      ou par thème, chacune renvoyant aux mots qu'elle illustre.
+- [x] Section « Innu-aitun · La culture innue » au bas de l'accueil (27 déc. 2026,
+      directement dans `main` à la demande d'Eric Boily) : les mots qui ont une
+      capsule, en petites tuiles (image, raquette et nombre de vidéos), rangés en
+      quatre groupes : le temps et les saisons; le campement et les déplacements;
+      les animaux, la chasse et la trappe; la famille et la communauté. Un toucher
+      ouvre la fiche avec la bulle ouverte; le retour ramène à la tuile. En mode
+      Classe : seulement les mots des thématiques de la séance, rien si la bulle
+      est retirée.
+- [ ] Plus tard : parcourir les capsules par vidéo (une vidéo, les mots qu'elle
+      illustre), et un raccourci vers la section dans le haut de l'accueil.
 
 ## Phase 1 — Modèle de données : genre et noms dépendants
 
