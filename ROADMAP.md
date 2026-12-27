@@ -466,6 +466,8 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 - [x] Vignettes des parties du corps (`img/corps_tri/`) : illustrations IA avec la
       fillette et le garçon de la famille, en alternance; les grandes images
       restent les photos, logos de marque retirés (27 déc. 2026).
+- [x] Mollet (Utashtan) : vignette illustrée ajoutée (`img/corps_tri/calf.webp`);
+      le mot reste hors du tri NA ou NI, puisqu'il est NAD ou NID selon la phrase.
 - [ ] Trouver ou enregistrer les sons de Maunapui et Ussishikukauna.
 - [ ] Créer STYLE-IMAGES.md : instructions de base, palette, cadrage, 3 ou 4 images
       de référence tirées de l'appli, et ce qu'il faut éviter (texte dans l'image,
