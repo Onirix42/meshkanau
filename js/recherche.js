@@ -2,6 +2,7 @@
    Un seul champ dans l'en-tête cherche en même temps en innu-aimun et en français, dans toutes
    les thématiques de mots. Les résultats montrent la vignette, le mot, la traduction et la
    thématique; un clic ouvre la fiche (Explorer), le bouton 🔊 fait seulement entendre le mot.
+   Une raquette signale les mots qui ont une capsule « Innu-aitun » (js/aitun.js).
    La recherche est masquée en mode Classe et pendant un défi ou un jeu, pour ne pas donner
    la réponse. Dépend de index.html : WORDS, THEMES, FORMES, findWord, themeOf, startTheme,
    setScene, tap, play, esc, CL, mode, theme, Jeux, Pluriel. */
@@ -94,7 +95,8 @@ const Recherche = (() => {
       + `<span class="rchimg${v.img ? '' : ' vide'}" aria-hidden="true">${vg}</span>`
       + `<span class="rchtxt"><b lang="moe">${esc(w.innu)}</b>`
       + (plTrouve ? `<span class="rchpl" lang="moe">Pluriel : ${esc(e.pl)}</span>` : '')
-      + `<span class="rchfr">${esc(w.fr)}</span><span class="rchth">${th}</span></span></button>`
+      + `<span class="rchfr">${esc(w.fr)}</span><span class="rchth">${th}</span></span>`
+      + (typeof aitunPastille === 'function' ? aitunPastille(w.id) : '') + `</button>`
       + (w.audio ? `<button type="button" class="rchsnd" data-rson="${w.id}" tabindex="-1" aria-label="Écouter ${esc(w.innu)}">🔊</button>`
         : `<span class="rchsnd muet" title="Son à venir" aria-label="Son à venir">🔇</span>`)
       + `</li>`;

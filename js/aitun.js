@@ -284,6 +284,15 @@ function aitunCapsules(id) {
   });
 }
 
+/* Pastille de la raquette pour un résultat de recherche (js/recherche.js) : signale qu'un mot a
+   au moins une capsule visible. Simple repère, sans action : le résultat ouvre la fiche, où se trouve la bulle. */
+function aitunPastille(id) {
+  const n = aitunCapsules(id).length;
+  if (!n) return '';
+  const txt = 'Innu-aitun : ' + (n > 1 ? n + ' vidéos' : 'une vidéo');
+  return '<span class="rchai" role="img" aria-label="' + txt + '" title="' + txt + '"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + AI_PIC + '</svg></span>';
+}
+
 const aitunTypo = x => x.replace(/ ([:;»?!])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 const aitunEsc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const aitunTemps = s => s < 60 ? Math.round(s) + ' secondes' : Math.floor(s / 60) + ' min ' + String(Math.round(s % 60)).padStart(2, '0') + ' s';
@@ -389,4 +398,4 @@ function aitunChoisir(btn, id) {
   aitunOuvrir(boite, true);
 }
 
-if (typeof module !== 'undefined') module.exports = { AI_SOURCES, AI_CAPSULES, AI_MOTS, AI_MODE_REVISION, aitunCapsules, aitunHTML };
+if (typeof module !== 'undefined') module.exports = { AI_SOURCES, AI_CAPSULES, AI_MOTS, AI_MODE_REVISION, aitunCapsules, aitunHTML, aitunPastille };

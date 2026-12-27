@@ -237,6 +237,8 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       lié au mot arrive tard, l'amorce dit où il est; un avis précède les
       vidéos de chasse et de préparation du gibier.
 - [x] Symbole des capsules culturelles : une raquette (asham), sur le bouton.
+- [x] La raquette signale aussi, dans les résultats de la recherche, les mots
+      qui ont une capsule.
 - [x] Sous-titres français de l'archive (`node outils/aitun-sous-titres.js`).
 - [x] Crédit sous chaque vidéo; source citée dans #apropos.
 - [x] Réglage du mode Classe pour retirer la bulle (`sans=aitun`); lien vers le

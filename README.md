@@ -50,7 +50,7 @@ Les débuts entendus des défis d'écoute sont notés à la main (`DEBUTS` dans 
 
 Branche `recherche-mots` (déc. 2026, `js/recherche.js`). Un champ « Rechercher un mot… » dans l'en-tête cherche à la fois en innu-aimun et en français, dans toutes les thématiques de mots. Sur téléphone, le bouton « 🔍 Rechercher » ouvre la recherche en plein écran.
 
-- Résultats pendant la saisie : vignette, mot innu, traduction française, thématique, et 🔊 pour écouter sans quitter la liste (🔇 si le son est à venir). Un clic ouvre la fiche dans Explorer; la recherche reste en mémoire.
+- Résultats pendant la saisie : vignette, mot innu, traduction française, thématique, et 🔊 pour écouter sans quitter la liste (🔇 si le son est à venir). Une raquette signale les mots qui ont une capsule « Innu-aitun ». Un clic ouvre la fiche dans Explorer; la recherche reste en mémoire.
 - Classement : mot exact, puis début du mot, puis début d'un mot de l'expression, puis ailleurs. Les majuscules, les accents (é, ń), le petit ᵘ, les apostrophes et les traits d'union sont facultatifs; on peut omettre l'article français (« tete » trouve « Sa tête »). Le pluriel connu d'un mot est aussi cherché. Aucune autre équivalence de graphie innu n'est faite : à valider avec la référence linguistique.
 - Clavier : « / » place le curseur dans la recherche, ↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer.
 - Masquée en mode Classe et pendant un défi ou un jeu, pour ne pas donner la réponse.
@@ -130,7 +130,7 @@ Sur certaines fiches, le bouton « Innu-aitun » ouvre une bulle culturelle : un
 - La bulle n'apparaît jamais pendant une question de défi, seulement en exploration et après la correction.
 - Un mot peut avoir plusieurs vidéos (pour le lièvre : le piège, la neige du lièvre, la préparation et la recette). La bulle offre alors un bouton par sujet. Une même vidéo peut servir à plusieurs mots.
 - Chaque vidéo joue en entier, normalement, dans la bulle (de 27 secondes à 10 minutes), avec les sous-titres français de l'archive quand ils existent, le nom des personnes qu'on voit ou qu'on entend, le crédit et un lien vers la page d'origine (masqué en mode Classe). Quand le passage lié au mot arrive tard, l'amorce dit où il est. Un avis précède les vidéos de chasse et de préparation du gibier.
-- Le symbole des capsules culturelles est une raquette (asham), sur le bouton.
+- Le symbole des capsules culturelles est une raquette (asham), sur le bouton. La même raquette signale, dans les résultats de la recherche, les mots qui ont une capsule.
 - Les vidéos ne sont pas copiées dans le dépôt : elles sont lues à partir de l'archive, comme les sons. Elles demandent une connexion Internet.
 - À l'essai : 24 capsules tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la Côte-Nord, 2010), pour 20 mots : Asham, Ush, Patshuianitshuap, Kun, Mishkumi, Tshishikau-pishimᵘ, Nutin, Utshekatakᵘ, Kashkuan, Epishiminishkueu, Nissi-pishimᵘ, Uapush, Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Uapineu, Nukum, Katshishkutamatsheutshuap et Kanikamusht. Toutes sont « à valider » (`docs/innu-aitun-validation.md`).
 - Le mode Classe permet de retirer la bulle (`sans=aitun`).
