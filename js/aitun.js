@@ -183,7 +183,7 @@ const AI_CAPSULES = {
     t: 'En forêt, une longue racine souple et une perche suffisent pour attraper la perdrix. Regarde.',
     avis: 'Cette vidéo montre la capture d’une perdrix.',
     statut: 'à valider',
-    noteValidation: 'Sans sous-titres ni paroles créditées (musique : Rodrigue Fontaine, Bill St-Onge, Luc Bacon). Le mot de Meshkanau désigne le lagopède des saules; l’oiseau de la vidéo est à identifier.' },
+    noteValidation: 'Sans sous-titres ni paroles créditées (musique : Rodrigue Fontaine, Bill St-Onge, Luc Bacon). Capsule placée sur Innineu (tétras du Canada, perdrix de savane) plutôt que sur Uapineu (la perdrix blanche), à la demande d’Eric Boily, 27 déc. 2026.' },
   'NI-052': { source: 'NI', sujet: 'Le collet',
     media: AI_NI_CLIPS + '052.mp4', affiche: AI_NI_AFFICHES + '55_splash.jpg',
     page: AI_NI_PAGES + 'culture/outil/detail/36/55.html', soustitres: AI_NI_ST + '052.vtt', duree: 211,
@@ -266,7 +266,7 @@ const AI_MOTS = {
   a_beaver: ['NI-183'],                /* Amishkᵘ · castor */
   a_caribou: ['NI-212'],               /* Atikᵘ · caribou */
   oi_nishk: ['NI-038'],                /* Nishk · outarde */
-  oi_uapineu: ['NI-054'],              /* Uapineu · lagopède des saules */
+  oi_innineu: ['NI-054'],              /* Innineu · tétras du Canada (perdrix de savane) */
   fa_grandmother: ['NI-208'],          /* Nukum · ma grand-mère */
   bt_school: ['NI-207'],               /* Katshishkutamatsheutshuap · une école */
   mt_singer: ['NI-074']                /* Kanikamusht · un chanteur */

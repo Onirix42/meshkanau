@@ -248,8 +248,10 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       Ush, Kun, Mishkumi, Tshishikau-pishimᵘ, Uapush, Nissi-pishimᵘ).
 - [x] Suite : les quinze autres paires de l'analyse, soit 23 capsules pour
       20 mots (Patshuianitshuap, Nutin, Utshekatakᵘ, Kashkuan, Epishiminishkueu,
-      Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Uapineu, Nukum,
+      Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Innineu, Nukum,
       Katshishkutamatsheutshuap, Kanikamusht; deuxième vidéo pour Asham et Ush).
+- [x] Le collet à perdrix passe de Uapineu (la perdrix blanche) à Innineu
+      (la perdrix de savane), 27 déc. 2026.
 - [x] Uapush : troisième vidéo, « La préparation et la recette » (10 min 45 s),
       avec un avis; 24 capsules en tout. Fusion dans `main` à la demande
       d'Eric Boily, les capsules restant « à valider ».
@@ -260,7 +262,7 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
 - [ ] Faire valider les 24 capsules (Virginie, Noëlla, Hubert) : parler entendu,
       convenance pour les élèves, amorces (`docs/innu-aitun-validation.md`).
 - [ ] À décider avec l'équipe : chasse au caribou et tente à suer (Atikᵘ), chasse
-      aux outardes (Nishk), capture de la perdrix (Uapineu), blague d'adulte à
+      aux outardes (Nishk), capture de la perdrix (Innineu), blague d'adulte à
       la fin du collet à marmotte (Uinashkᵘ), mention du pensionnat (école),
       droits sur la musique du concert de Kashtin (Kanikamusht), images de la
       préparation du lièvre (Uapush).
