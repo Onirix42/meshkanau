@@ -155,6 +155,10 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [x] Page réordonnée pour les enseignants : le mode de jeu, puis les thématiques, puis
       les activités offertes sous les thématiques choisies. Les options avancées sont
       repliées. Même format d'adresse et de code QR : les anciens liens restent valables.
+- [x] Défis de lecture en mode Oral (27 décembre 2026) : ils restent visibles sous la
+      thématique, grisés et marqués « mode Écrit », avec un bouton pour passer au mode
+      Écrit ou Au choix. La liste des activités suit exactement celle du jeu (`TRAY_ORAL`
+      dans `js/catalogue.js` pour « Prépare… » en mode oral).
 - [ ] Essai par Hubert Lessart et les enseignants au retour de janvier 2027.
 
 ### Défis et activités : interface revue (branche `defis-ui`, 26 décembre 2026)

@@ -15,6 +15,10 @@ const PLURIEL_THEMES=['corps','famille','animaux','domestiques','oiseaux','poiss
    à la page de l'enseignant (classe.html), qui ne charge pas les mots. La mettre à jour quand on
    ajoute des genres. */
 const TRI_THEMES=['corps','couleurs','arbres','minisha','calendrier','transport','vetements','cuisine','fruits','maison','meteo','territoire','sante','campement','ecole','sports','fetes'];
+/* Thématiques où le défi « Prépare… » (tray) est aussi offert en mode oral : il faut au moins quatre mots
+   avec un son dans l'illustration du défi. Le jeu le calcule lui-même (trayOK dans index.html); cette liste
+   sert à la page de l'enseignant (classe.html). La mettre à jour quand des sons s'ajoutent. */
+const TRAY_ORAL=['ecole','cuisine','fruits'];
 /* Activités communes, dans l'ordre de la barre d'activités */
 const ACTIVITES=[{id:'explore',label:'🔎 Explorer'},{id:'find',label:'🎯 Trouver le repère'},{id:'choose',label:'🧩 Choisir le son / le mot'},{id:'sort',label:'🗂️ Trie les noms',note:'Animé ou inanimé ?'},{id:'plur',label:'➕ Le bon pluriel',note:'Genre, puis -at ou -a',themes:PLURIEL_THEMES}];
 /* Défis de lecture : offerts seulement en mode écrit */

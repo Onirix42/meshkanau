@@ -115,6 +115,13 @@ a{color:#3b6563}
 .aucun{margin:10px 0 0;font-size:15px}
 .rac{border-bottom:0;border-top:1px solid #17541b22;padding:12px 0 0;margin:14px 0 0}
 .jlien{margin-top:6px;font-size:14px}
+/* Défis de lecture en mode oral : visibles mais grisés, avec le moyen de les offrir */
+.chip.mini.ecrit{flex-direction:row;align-items:center;gap:6px;border-style:dashed;background:#f3f1ea;color:#5c6660;opacity:1;cursor:default}
+.chip.mini.ecrit small{font-size:11.5px;font-weight:650;color:#7a5b12;background:#fbefcf;border-radius:8px;padding:1px 6px;white-space:nowrap}
+.lecture{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:#fbf4dd;border:1px solid #e6d59a;font-size:14.5px}
+.lecture>span:first-child{flex:1;min-width:230px}
+.lecture .lbtn{display:flex;flex-wrap:wrap;gap:8px}
+.lecture button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:12px}
 /* Options repliées : une ligne par réglage, avec sa valeur */
 .opts{display:grid;gap:8px}
 .opt{border:2px solid #dfe6e0;border-radius:14px;background:white}
@@ -203,7 +210,7 @@ footer{margin:24px 0;text-align:center}
   <p class="tconsigne">📷 Ouvre l’appareil photo de l’iPad et vise le code.</p>
 </dialog>
 
-<script src="js/catalogue.js?v=20261227zoom"></script>
+<script src="js/catalogue.js?v=20261227classe"></script>
 <script src="js/classe.js?v=20261227zoom"></script>
 <script src="js/qrcode.js?v=20261125l"></script>
 <script>
@@ -211,16 +218,21 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let cfg = new URLSearchParams(location.search).has('classe') ? Classe.lire(new URLSearchParams(location.search)) : Classe.initial();
 
-/* Activités qu'une thématique peut offrir (même logique que le jeu; « Trie les noms »
-   n'apparaît que si le genre des mots de la thématique est indiqué : TRI_THEMES). */
-function dispo(t) {
-  let m = JEUX_THEMES.includes(t) ? [] : t === 'genre' ? ['explore', 'sort'] : t === 'pluriel' || t === 'alphabet' ? ['explore'] : ['explore', 'find', 'choose'];
+/* Activités qu'une thématique offre dans un mode de jeu (même logique que modesDispo dans le jeu).
+   La page ne charge pas les mots : TRI_THEMES, PLURIEL_THEMES et TRAY_ORAL (js/catalogue.js) remplacent
+   les calculs du jeu. Les défis de lecture (WRITTEN_ONLY) ne sont pas offerts en mode oral. */
+function dispo(t, mode = cfg.mode) {
+  let m = JEUX_THEMES.includes(t) ? [] : t === 'genre' ? ['explore', 'sort'] : ['pluriel', 'alphabet', 'possessif', 'liens'].includes(t) ? ['explore'] : ['explore', 'find', 'choose'];
   if (TRI_THEMES.includes(t)) m.push('sort');
-  (DEFIS[t] || []).forEach(d => m.push(d[0]));
-  if (PLURIEL_THEMES.includes(t)) m.push('plur');
-  if (cfg.mode === 'oral') m = m.filter(x => !WRITTEN_ONLY.includes(x));
+  (DEFIS[t] || []).forEach(d => { if (d[0] !== 'tray' || mode !== 'oral' || TRAY_ORAL.includes(t)) m.push(d[0]); });
+  if (PLURIEL_THEMES.includes(t) && t !== 'genre') m.push('plur');
+  if (mode === 'oral') m = m.filter(x => !WRITTEN_ONLY.includes(x));
   return [...new Set(m)];
 }
+/* Toutes les activités d'une thématique, y compris celles qui demandent le mode écrit */
+const dispoTout = t => dispo(t, 'ecrit');
+/* Thématiques choisies dont certaines activités ne sont pas offertes dans le mode de jeu réglé */
+const themesReduits = () => cfg.themes.filter(t => dispoTout(t).length > dispo(t).length);
 const themesChoisis = () => cfg.themes.length ? cfg.themes : THEMES.map(t => t.id);
 function optionUtile(r, o) {
   if (!Classe.utile(o, cfg)) return false;
@@ -230,7 +242,8 @@ function optionUtile(r, o) {
 
 /* ---------- Activités par thématique (jetons « thématique.activité » dans act) ---------- */
 const ACT = () => Classe.reglages().find(r => r.id === 'act');
-const actLabel = id => ((Classe.options(ACT()).find(o => o.id === id) || {}).label || id);
+/* Libellé d'une activité; dans la ligne d'une thématique, « Prépare… » porte le nom de son défi (Plateau, Panier, Sac, Départ) */
+const actLabel = (id, t) => { let d = id === 'tray' && t ? (DEFIS[t] || []).find(x => x[0] === id) : null; return d ? d[1] : ((Classe.options(ACT()).find(o => o.id === id) || {}).label || id); };
 const themeNom = id => ((THEMES.find(t => t.id === id) || {}).name || id);
 /* Activités cochées pour une thématique (toutes si rien n'est réglé) */
 function actsFor(t) {
@@ -297,8 +310,9 @@ const R = id => Classe.reglages().find(r => r.id === id);
 /* Ligne d'une thématique choisie : ses activités, toutes cochées au départ */
 function ligneTheme(t) {
   let d = dispo(t), cur = actsFor(t), jeu = JEUX_THEMES.includes(t);
-  return `<li class="trow"><img src="img/themes/${t}.webp" alt="" onerror="this.remove()"><div class="tcol"><div class="ttl"><b>${esc(themeNom(t))}</b><small>${cur.length === d.length ? 'Toutes les activités' : cur.length + ' activité' + (cur.length > 1 ? 's' : '') + ' sur ' + d.length}</small></div><div class="chips">${d.map(a =>
-    `<button type="button" class="chip mini" data-ta="${t}|${a}" aria-pressed="${cur.includes(a)}" ${cur.length === 1 && cur[0] === a ? 'title="Il faut garder au moins une activité"' : ''}>${esc(actLabel(a))}</button>`).join('')}</div>${jeu ? `<button type="button" class="linkbtn jlien" data-go="jeux">Régler ce jeu (taille, mots utilisés)</button>` : ''}</div><button type="button" class="retire" data-tdel="${t}" aria-label="Retirer ${esc(themeNom(t))}">✕</button></li>`;
+  return `<li class="trow"><img src="img/themes/${t}.webp" alt="" onerror="this.remove()"><div class="tcol"><div class="ttl"><b>${esc(themeNom(t))}</b><small>${cur.length === d.length ? 'Toutes les activités' : cur.length + ' activité' + (cur.length > 1 ? 's' : '') + ' sur ' + d.length}</small></div><div class="chips">${dispoTout(t).map(a => d.includes(a) ?
+    `<button type="button" class="chip mini" data-ta="${t}|${a}" aria-pressed="${cur.includes(a)}" ${cur.length === 1 && cur[0] === a ? 'title="Il faut garder au moins une activité"' : ''}>${esc(actLabel(a, t))}</button>` :
+    `<button type="button" class="chip mini ecrit" disabled title="Offert en mode Écrit ou Au choix de l’élève">${esc(actLabel(a, t))}<small>📖 mode Écrit</small></button>`).join('')}</div>${jeu ? `<button type="button" class="linkbtn jlien" data-go="jeux">Régler ce jeu (taille, mots utilisés)</button>` : ''}</div><button type="button" class="retire" data-tdel="${t}" aria-label="Retirer ${esc(themeNom(t))}">✕</button></li>`;
 }
 
 /* Bloc 2 : les thématiques par groupe; les activités d'une thématique choisie s'affichent sous son groupe */
@@ -312,7 +326,10 @@ function grilleThemes(r) {
     return `<div class="tgroup"><h3>${esc(g.name)}${ch.length ? `<span class="nb">${ch.length}</span>` : ''}</h3><div class="tiles">${ts.map(t =>
       `<button type="button" class="tile" data-r="${r.id}" data-v="${t.id}" data-q="${esc(norm((t.innu || '') + ' ' + t.name + ' ' + g.name))}" aria-pressed="${cfg.themes.includes(t.id)}"><span class="art"><img src="img/themes/${t.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="tx">${t.innu ? `<b lang="moe">${esc(t.innu)}</b>` : ''}<i>${esc(t.name)}</i></span></button>`).join('')}</div>${ch.length ? `<ul class="tlist gsel">${ch.map(ligneTheme).join('')}</ul>` : ''}</div>`;
   }).join('');
-  return haut + groupes + `<p class="aucun" id="aucun" hidden>Aucune thématique ne correspond à cette recherche.</p>` + raccourcis();
+  /* En mode oral, les défis de lecture restent visibles (grisés) : un toucher change de mode */
+  let nr = themesReduits().length;
+  let lecture = nr ? `<div class="lecture" role="note"><span><b>📖 Défis de lecture</b> — En mode Oral, ils ne sont pas offerts aux élèves (ils sont grisés). Pour les offrir :</span><span class="lbtn"><button type="button" data-r="mode" data-v="ecrit">📖 Passer au mode Écrit</button><button type="button" data-r="mode" data-v="libre">Au choix de l’élève</button></span></div>` : '';
+  return haut + lecture + groupes + `<p class="aucun" id="aucun" hidden>Aucune thématique ne correspond à cette recherche.</p>` + raccourcis();
 }
 
 /* Raccourci : une activité pour toutes les thématiques choisies */
