@@ -50,3 +50,31 @@ Est-ce une bonne « surprise » pour les élèves ?
 | La météo et les saisons | Tipishkau-pishimᵘ | La lune | NA | non | à valider |
 | Les objets de la maison | Tshishaikan | Un balai | NA | non | à valider |
 | Le territoire et les paysages | Kashkan | Une vague | NA | non | à valider |
+
+## Ajouts du 26 décembre 2026 (cahier de Virginie Michel)
+
+Genre donné par le dictionnaire innu-aimun.ca. Ces 21 objets animés s’ajoutent au défi.
+
+| Thématique | Mot | Sens | Catégorie | Son | Statut |
+|---|---|---|---|---|---|
+| Les sports et les jeux | Tuan | Une balle, un ballon | NA | non | à valider |
+| Les sports et les jeux | Kapapamashkuaitsheu-tuan | Une rondelle de hockey | NA | non | à valider |
+| Les sports et les jeux | Utatinakanashkusham | Un ski | NA | non | à valider |
+| Les sports et les jeux | Pakashimu-anakapeshakan | Un maillot de bain | NA | oui | à valider |
+| Les sports et les jeux | Teuepitshikan | Une toupie | NA | non | à valider |
+| Au campement | Anapi | Un filet de pêche | NA | non | à valider |
+| Au campement | Atshapi | Un arc | NA | oui | à valider |
+| Au campement | Akashkᵘ | Une flèche | NA | oui | à valider |
+| Au campement | Apui | Un aviron, une rame | NA | oui | à valider |
+| Au campement | Asham | Une raquette | NA | non | à valider |
+| Au campement | Utatinakanashkᵘ | Un traîneau | NA | non | à valider |
+| Les objets de la maison | Sheshtakuiapi | Du fil à coudre | NA | non | à valider |
+| Les objets de la maison | Shushupatshikan | Une suce | NA | non | à valider |
+| Les objets de la maison | Shishikun | Un hochet | NA | non | à valider |
+| La cuisine | Tshakunau | Du chocolat | NA | non | à valider |
+| La cuisine | Tepateu | Une tarte, un pâté | NA | oui | à valider |
+| La cuisine | Nekautu | Un gâteau | NA | oui | à valider |
+| Les objets de la maison | Uapekaikan | Un savon | NA | oui | à valider |
+| La santé | Pishtishu-pitshu | Un pansement (un diachylon) | NA | non | à valider |
+| Les fêtes et les traditions | Mikun | Une plume | NA | oui | à valider |
+| Les fêtes et les traditions | Tshipaiatikᵘ | Une croix, un crucifix | NA | non | à valider |

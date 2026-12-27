@@ -46,6 +46,8 @@ const PLURIEL_SRC = {
 /* Pluriels donnés tels quels par une source (priorité sur la règle).
    audio : enregistrement de la forme plurielle, s'il existe. */
 const PLURIEL_FORMES = {
+  /* Cahier de Virginie Michel (26 déc. 2026) */
+  ca_canoe: { pl: 'Uta', src: 'lecon3' },
   /* Titres de la fiche Pineshishat de Virginie Michel (1er déc. 2026) */
   oi_x_pineshish: { pl: 'Pineshishat', src: 'Titre de la fiche Pineshishat de Virginie Michel' }, oi_x_pineu: { pl: 'Pineuat', src: 'Titre de section de la fiche Pineshishat de Virginie Michel' }, oi_x_shiship: { pl: 'Shishipat', src: 'Titre de section de la fiche Pineshishat de Virginie Michel' },
   /* Exemples des fiches de grammaire : la règle est confirmée mot pour mot */
@@ -148,25 +150,38 @@ const PLURIEL_MARQUE = { glasses: 'a', ve_suspenders: 'a', fa_ancestors: 'at', f
 
 /* Noms non comptables : pas de pluriel */
 const PLURIEL_NC = ['me_groundsnow', 'te_earth', 'cu_soup', 'cu_meat', 'cu_sugar', 'cu_bakingpowder', 'cu_bakingsoda', 'cu_yeast', 'cu_salt', 'cu_milk', 'cu_butter', 'cu_lard', 'cu_honey', 'cu_jam', 'cu_molasses', 'cu_coffee', 'cu_saltshaker', 'cu_pepper', 'cu_butterdish',
-  'ar_moss', 'ar_bark', 'ar_glowwood'];
+  'ar_moss', 'ar_bark', 'ar_glowwood',
+  /* Cahier de Virginie Michel (26 déc. 2026) */ 'ec_glue', 'mc_thread', 'mc_wool', 'mc_cloth', 'mc_money', 'cu_chocolate', 'sa_blood'];
 
 /* Une seule chose ou une seule personne : le pluriel n'est pas proposé dans le jeu */
 const PLURIEL_SENS = ['me_sun', 'me_moon', 'me_sky', 'head', 'face', 'chest', 'body_all', 'neck', 'back', 'lower_back', 'forehead', 'nose', 'mouth', 'tongue', 'chin', 'left_hand', 'right_hand',
-  'fa_mother', 'fa_father', 'fa_husband', 'fa_wife', 'fa_sweetheart', 'fa_eldest', 'fa_youngest'];
+  'fa_mother', 'fa_father', 'fa_husband', 'fa_wife', 'fa_sweetheart', 'fa_eldest', 'fa_youngest',
+  /* Cahier de Virginie Michel (26 déc. 2026) */ 'sa_brain', 'sa_stomach', 'sa_belly'];
 
 /* Grille de validation revue avec Noëlla Mckenzie le 25 nov. 2026 : toutes les
    formes sont validées. Ajouter ici l'id d'un mot dont le pluriel serait à revoir. */
 const PLURIEL_A_VALIDER = [/* Pineshishat (1er déc. 2026) : pluriels des oiseaux calculés par la règle, à valider */ 'oi_innineu', 'oi_kashkanat', 'oi_uapineu', 'oi_pashpassu', 'oi_nishk', 'oi_apishtiss', 'oi_uapishk', 'oi_kakatshiship', 'oi_muak', 'oi_ashimuak', 'oi_inniship', 'oi_mishikushk', 'oi_ushik', 'oi_mishtashik', 'oi_ahaueu', 'oi_nutshi', 'oi_kuaikan', 'oi_kuishku', 'oi_umamuk', 'oi_missip', 'oi_ueuinni', 'oi_pashpashteu', 'oi_uishkatshan', 'oi_uapitshiminikush', 'oi_shakuekanish', 'oi_pipitsheu', 'oi_kakatshu', 'oi_ahashu', 'oi_mukamishu', 'oi_tshiashku', 'oi_uhumishu', 'oi_papanatshishish', 'oi_uapakanu', 'oi_mitshishu', 'oi_nutshineueshu',
   'bt_school', 'bt_hospital', 'bt_postoffice', 'bt_recreation',
   'ar_blackspruce', 'ar_whitespruce', 'ar_fir', 'ar_jackpine', 'ar_pine', 'ar_cedar', 'ar_larch', 'ar_birch', 'ar_paperbirch', 'ar_heartbirch', 'ar_aspen', 'ar_ash', 'ar_cherry', 'ar_top', 'ar_conebranch', 'ar_branch', 'ar_cone', 'ar_root', 'ar_outerwood', 'ar_pith', 'ar_burnt', 'ar_drywhitespruce', 'ar_dryjackpine', 'ar_drylarch', 'ar_marker', 'ar_driftree', 'ar_driftwood', 'ar_greenstump', 'ar_oldstump', 'ar_axestump', 'ar_chip', 'ar_tree',
-  'pf_inniminan', 'pf_massekuminan', 'pf_assimin', 'pf_nissimin', 'pf_shapumin', 'pf_innitshimin', 'pf_kakumin', 'pf_upueiminan', 'pf_mushumin', 'pf_kakatshimin', 'pf_pineminanish', 'pf_shashakuminan', 'pf_anikutshashimin', 'pf_uapushimin', 'pp_inniminan', 'pp_shikuteu', 'pp_uishatshimin', 'pp_anushkan', 'pp_uteiminan', 'pp_massekuminan', 'pp_assimin', 'pp_nissimin', 'pp_shapumin', 'pp_innitshimin', 'pp_kakumin', 'pp_upueiminan', 'pp_mushumin', 'pp_kakatshimin', 'pp_pineminanish', 'pp_shashakuminan', 'pp_anikutshashimin', 'pp_uapushimin'];
+  'pf_inniminan', 'pf_massekuminan', 'pf_assimin', 'pf_nissimin', 'pf_shapumin', 'pf_innitshimin', 'pf_kakumin', 'pf_upueiminan', 'pf_mushumin', 'pf_kakatshimin', 'pf_pineminanish', 'pf_shashakuminan', 'pf_anikutshashimin', 'pf_uapushimin', 'pp_inniminan', 'pp_shikuteu', 'pp_uishatshimin', 'pp_anushkan', 'pp_uteiminan', 'pp_massekuminan', 'pp_assimin', 'pp_nissimin', 'pp_shapumin', 'pp_innitshimin', 'pp_kakumin', 'pp_upueiminan', 'pp_mushumin', 'pp_kakatshimin', 'pp_pineminanish', 'pp_shashakuminan', 'pp_anikutshashimin', 'pp_uapushimin',
+  /* Cahier de Virginie Michel (26 déc. 2026) : pluriels calculés par la règle, à valider */
+  'ec_book', 'ec_pencil', 'ec_eraser', 'ec_sharpener', 'ec_paper', 'ec_bag', 'ec_color', 'ec_ruler', 'ec_blackboard', 'ec_boarderaser', 'ec_bell', 'ec_homework', 'ec_bus', 'mt_doctor', 'mt_nursef', 'mt_nursem', 'mt_mail', 'mt_chief', 'mt_pilot', 'sa_medicine', 'sa_syringe', 'sa_bandage', 'sa_thermo', 'sa_crutch', 'sa_bone', 'sa_lung', 'sa_vein', 'sa_skeleton', 'sa_beard', 'sa_buttock', 'sp_ball', 'sp_puck', 'sp_stick', 'sp_skate', 'sp_helmet', 'sp_ski', 'sp_swimsuit', 'sp_toy', 'sp_doll', 'sp_swing', 'sp_bilboquet', 'sp_top', 'sp_balloon', 'sp_bat', 'ca_tent', 'ca_firewood', 'ca_rope', 'ca_lighter', 'ca_backpack', 'ca_gun', 'ca_snare', 'ca_trap', 'ca_net', 'ca_rod', 'ca_hook', 'ca_bow', 'ca_arrow', 'ca_paddle', 'ca_snowshoe', 'ca_sled', 'ca_crookedknife', 'tf_tree', 'tf_gift', 'tf_feather', 'tf_cross', 'tf_cemetery', 'mb_bottle', 'mb_babybottle', 'mb_nipple', 'mb_diaper', 'mb_pacifier', 'mb_rattle', 'mb_stroller', 'mb_hammock', 'mb_carrier', 'mc_button', 'mc_tablecloth', 'mc_fencepost', 'ma_soap', 'cu_pie', 'cu_cake', 'cu_bowl', 'a_mouse', 'a_turtle', 'a_monkey', 'f_clam', 've_skirt'];
 
 /* Pluriels à confirmer avant de les afficher (raison donnée à l'équipe) */
 /* Pluriel montré selon le genre du jeu, mais retiré du défi « Le bon pluriel » tant que l'équipe n'a pas tranché */
 const PLURIEL_DOUTE = {};
 const PLURIEL_ATTENTE = {
   me_storm: 'Nanimissuat finit déjà par -at : c’est peut-être déjà une forme du pluriel (les tonnerres). À vérifier avec Noëlla Mckenzie.',
-  ar_drystanding: 'Pashteu-mit est formé de deux parties : où se place la marque du pluriel ?'
+  ar_drystanding: 'Pashteu-mit est formé de deux parties : où se place la marque du pluriel ?',
+  mt_teacherf: 'Katshishkutamatsheshishkueu commence par ka- : son pluriel est à travailler avec les locuteurs, comme pour les autres noms en ka-.',
+  mt_secretary: 'Kamashinaitsheshishkueu commence par ka- : son pluriel est à travailler avec les locuteurs, comme pour les autres noms en ka-.',
+  ec_computer: 'Atusseu-katshitapatakanit se termine par une forme en ka- : son pluriel est à travailler avec les locuteurs.',
+  tf_christmas: 'le nom d’une fête se met-il au pluriel ?',
+  tf_newyear: 'le nom d’une fête se met-il au pluriel ?',
+  tf_halloween: 'le nom d’une fête se met-il au pluriel ?',
+  tf_easter: 'le nom d’une fête se met-il au pluriel ?',
+  tf_valentine: 'le nom d’une fête se met-il au pluriel ?',
+  tf_santa: 'il n’y a qu’un père Noël; le mot désigne aussi un personnage costumé.'
 };
 
 /* Noms participes (NAP, NIP) : retirés du pluriel le 30 nov. 2026.
@@ -185,6 +200,8 @@ const participe = w => PLURIEL_PARTICIPE_TAGS.includes(w.tag) || !!PLURIEL_PARTI
 
 /* Traductions françaises au pluriel, quand la règle simple ne suffit pas */
 const PLURIEL_FR = {
+  /* Cahier de Virginie Michel (26 déc. 2026) */
+  ec_sharpener: 'Des taille-crayons', ec_color: 'Des couleurs', ca_backpack: 'De petits sacs à dos', sp_balloon: 'Des ballons de baudruche (des ballounes)',
   oi_ahaueu: 'Hareldes kakawi (canards kakawi)', oi_uishkatshan: 'Geais du Canada (mésangeais)', oi_tshiashku: 'Goélands, mouettes',
   eye: 'Ses yeux', eye_white: 'Blancs des yeux', eye_skin: 'Peau qui entoure les yeux',
   hair: 'Des cheveux', lashes: 'Des cils', tears: 'Des larmes', glasses: 'Des lunettes',

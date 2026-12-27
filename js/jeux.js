@@ -48,7 +48,7 @@ const Jeux = (() => {
     const ids = src === 'tous' ? sources() : [src], vusI = new Set(), vusM = new Set();
     return shuffle(WORDS.filter(w => {
       const t = themeOf(w.scene);
-      if (!t || !ids.includes(t.id) || !w.innu || w.lexOnly || w.phrase) return false;
+      if (!t || !ids.includes(t.id) || !w.innu || w.lexOnly || w.phrase || w.cat === 'expr') return false;
       if (!imgDe(w) && !w.swatch) return false;
       if (son && !w.audio) return false;
       const ki = w.groupeImg || imgDe(w) || w.swatch, km = w.innu.toLowerCase().trim();

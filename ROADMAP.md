@@ -415,6 +415,26 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
   - [x] 🎯 Trouver le repère et 🧩 Choisir le son / le mot sur la planche des douze images,
         comme les autres thématiques de mots (11 déc. 2026, dans `main`).
 
+- [x] Mots du cahier de vocabulaire de Virginie Michel (branche `cahier-virginie-2`,
+      26 déc. 2026) : 226 mots vérifiés un à un dans le dictionnaire innu-aimun.ca
+      (consultations faites dans le cadre de l'entente entre ITUM et l'Institut Tshakapesh).
+  - [x] Six nouvelles thématiques de mots : L'école, Les métiers, La santé, Les sports et
+        les jeux, Au campement, Les fêtes et les traditions. Mots ajoutés aux objets de la
+        maison, à la cuisine, aux animaux, aux poissons, à la météo et aux vêtements.
+  - [x] Défis : 🎒 Prépare ton sac (école), 🛶 Prépare le départ (campement, écrit),
+        🧑‍🍳 Qui fait quoi ? (métiers). Trie les noms et Le bon pluriel là où ils s'appliquent.
+  - [x] Nouveaux noms dans Animé ou inanimé ? (21 surprises de plus), Un ou plusieurs ?
+        (pluriels à valider), la recherche, les six jeux et le mode Classe.
+  - [x] Illustrations générées par IA, un objet par image; aucune image du cahier.
+        Objets sacrés ou de tradition (teueikan, makushan…) : au lexique seulement, sans image.
+  - [x] Sons : enregistrements du dialecte central lus en ligne (56 mots); aucun fichier
+        sonore dans le dépôt; les autres mots affichent « Son à venir ».
+  - [x] Titre de l'illustration dans le menu ‹ › : plus petit et sur deux lignes au besoin,
+        pour qu'il se lise en entier. Accueil : cinq tuiles au plus par rangée.
+  - [ ] Validation par Virginie Michel, Hubert Lessart et Noëlla Mckenzie :
+        `docs/cahier-virginie-validation.md` (mots, écarts cahier-dictionnaire, sons à faire).
+  - [ ] Photos du campement et des objets de tradition à fournir par la communauté.
+
 ### Images et photos
 - [x] Thématique du corps : photos de Maïté et Ezechiel Michel-Fontaine et des
       mains de Stéphane Fontaine (avec leur accord), plus une illustration IA des
@@ -451,8 +471,17 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 
 ## Phase 5 — Verbes, mots de liaison et phrases
 
-- [ ] Banque de verbes tirée du cahier (nipau, mitshishu, nikamu,
-      mashinaitsheu…), formes et sens à valider.
+- [x] Tuile « Les premiers verbes » dans « Comprendre la langue » (branche
+      `cahier-virginie-2`, 26 déc. 2026, `js/verbes.js`) : 80 verbes du cahier et du
+      dictionnaire en neuf illustrations, à la forme du dictionnaire (« il ou elle… »).
+  - [x] Dix verbes avec leurs formes Niń, Tshiń et Uiń, copiées du conjugueur
+        verbe.innu-aimun.ca. Aucune forme n'est générée par le jeu.
+  - [x] Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (écrit) et
+        🎭 Mime l'action (oral et écrit). 🧑‍🍳 Qui fait quoi ? dans Les métiers.
+  - [ ] Faire valider les 80 verbes, les trente formes et les huit liens métier-verbe :
+        `docs/verbes-validation.md`.
+  - [ ] Enregistrer à Uashat les formes conjuguées (le conjugueur n'a que l'Ouest et l'Est).
+  - [ ] Décider du sort de cinq verbes du cahier gardés au lexique seulement.
 - [x] Tuile « Les mots qui relient » dans « Comprendre la langue », après « À qui ? »
       (branche `liens-particules`, 11 déc. 2026), choisie avec Hubert : mak, ashit, kie,
       kie ma, mukᵘ, entre des noms connus (fruits et légumes), sans verbe.

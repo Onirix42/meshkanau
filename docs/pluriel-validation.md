@@ -334,6 +334,204 @@ Toutes les formes ont le statut « validé », sauf celles des noms participes (
 | Netamat | Tomate | NI | **Netamata** | Tomates | règle -at / -a |  | [x] |
 | Kashipekuashkuak | Céleri | NIP | **— à valider (nom participe en ka-)** | | Retiré le 30 nov. 2026, règle à travailler avec les locuteurs (forme retirée : Kashipekuashkuaka) |  | [ ] |
 
+## Ajouts du 26 décembre 2026 (cahier de Virginie Michel)
+
+Branche `cahier-virginie-2`. Les nouveaux noms réguliers suivent la règle -at / -a. **Aucune de ces formes n’a été vue par Noëlla Mckenzie : elles ont le statut « à valider »** et le jeu l’indique sur la fiche. Seul **Uta** (pluriel de Ush) vient d’une source : la leçon 3 des Leçons d’innu.
+
+Sans pluriel dans le jeu : les noms en ka- (NAP, NIP et les féminins en -ishkueu formés sur ka-), les noms qui ne se comptent pas (colle, fil, laine, toile, argent, chocolat, sang), les organes uniques (cerveau, estomac, ventre), les noms de fêtes et le père Noël.
+
+### L’école · Katshishkutamatsheutshuap
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Mashinaikan | Un livre | NI | **Mashinaikana** | Des livres | règle -at / -a |  | [ ] |
+| Mashinaikanashkᵘ | Un crayon | NI | **Mashinaikanashkua** | Des crayons | règle -at / -a |  | [ ] |
+| Manaikan | Une gomme à effacer | NI | **Manaikana** | Des gommes à effacer | règle -at / -a |  | [ ] |
+| Tshinashkukutakan | Un taille-crayon | NI | **Tshinashkukutakana** | Des taille-crayons | règle -at / -a |  | [ ] |
+| Mashinaikanuian | Une feuille de papier | NI | **Mashinaikanuiana** | Des feuilles de papier | règle -at / -a |  | [ ] |
+| Massimuteush | Un sac | NI | **Massimuteusha** | Des sacs | règle -at / -a |  | [ ] |
+| Atishauian | Une couleur, de la teinture | NI | **Atishauiana** | Des couleurs | règle -at / -a |  | [ ] |
+| Akussutakan | De la colle | NI | **— (ne se compte pas)** | | |  | [ ] |
+| Tipaikanashkᵘ | Une règle | NI | **Tipaikanashkua** | Des règles | règle -at / -a |  | [ ] |
+| Mashinaikanapishkᵘ | Un tableau noir | NI | **Mashinaikanapishkua** | Des tableaux noirs | règle -at / -a |  | [ ] |
+| Manaikanashkᵘ | Une efface pour tableau | NI | **Manaikanashkua** | Des effaces pour tableau | règle -at / -a |  | [ ] |
+| Atusseu-katshitapatakanit | Un ordinateur | NI | **— à valider (nom en ka-)** | | |  | [ ] |
+| Teueshekaikan | Une cloche | NI | **Teueshekaikana** | Des cloches | règle -at / -a |  | [ ] |
+| Katshishkutamuakanisht | Un élève, un étudiant | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Tshishkutamatishun | Un devoir, un exercice | NI | **Tshishkutamatishuna** | Des devoirs, des exercices | règle -at / -a |  | [ ] |
+| Netupiss | Un autobus | NI | **Netupissa** | Des autobus | règle -at / -a |  | [ ] |
+
+### Les métiers
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Katshishkutamatsheshishkueu | Une enseignante | NA | **— à valider (nom en ka-)** | | |  | [ ] |
+| Katshishkutamatshesht | Un enseignant | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Natukunish | Un médecin | NA | **Natukunishat** | Des médecins | règle -at / -a |  | [ ] |
+| Natukunishishkuess | Une infirmière | NA | **Natukunishishkuessat** | Des infirmières | règle -at / -a |  | [ ] |
+| Natukunishiss | Un infirmier | NA | **Natukunishissat** | Des infirmiers | règle -at / -a |  | [ ] |
+| Kamanapiteitshesht | Un dentiste | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Katshishaitshesht | Un concierge | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kamashinaitsheshishkueu | Une secrétaire | NA | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kaiashtueitshesht | Un pompier | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kamakunuesht | Un policier | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kauepinashusht | Un éboueur | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Mashinaikan-napeu | Un facteur | NA | **Mashinaikan-napeuat** | Des facteurs | règle -at / -a |  | [ ] |
+| Kapimipanitasht | Un chauffeur, un conducteur | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kapiminuesht | Un cuisinier | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Katitipueimatshesht | Un coiffeur, une coiffeuse | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Utshimau | Le chef, le patron | NA | **Utshimauat** | Les chefs, les patrons | règle -at / -a |  | [ ] |
+| Kauapikuesht | Un prêtre | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kamanutshesht | Un charpentier | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kapeshaitshesht | Un peintre | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kautapanitshesht | Un garagiste, un mécanicien | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kanataut | Un chasseur | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kakussesht | Un pêcheur | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kanikamusht | Un chanteur | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Katauapekaitshesht | Un musicien | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Upashtamakaniuashtikushu | Un pilote d’avion | NA | **Upashtamakaniuashtikushuat** | Des pilotes d’avion | règle -at / -a |  | [ ] |
+
+### La santé
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Natukun | Un médicament, un remède | NI | **Natukuna** | Des médicaments, des remèdes | règle -at / -a |  | [ ] |
+| Kakutakanit | Une pilule | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Tshishtaikan | Une seringue | NI | **Tshishtaikana** | Des seringues | règle -at / -a |  | [ ] |
+| Pishtishu-pitshu | Un pansement (un diachylon) | NA | **Pishtishu-pitshuat** | Des pansements (des diachylons) | règle -at / -a |  | [ ] |
+| Shashkatamuneikan | Un thermomètre (médical) | NI | **Shashkatamuneikana** | Des thermomètres (médicaux) | règle -at / -a |  | [ ] |
+| Shashkautan | Une béquille, une canne | NI | **Shashkautana** | Des béquilles, des cannes | règle -at / -a |  | [ ] |
+| Katshishishunanut | La fièvre | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kautatshikuminanut | Le rhume, la grippe | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Umikᵘ | Son sang | NID | **— (ne se compte pas)** | | |  | [ ] |
+| Ushkan | Son os | NID | **Ushkana** | Ses os | règle -at / -a |  | [ ] |
+| Utip | Son cerveau | NID | **— (un seul par personne)** | | |  | [ ] |
+| Upan | Son poumon | NID | **Upana** | Ses poumons | règle -at / -a |  | [ ] |
+| Utai | Son estomac | NID | **— (un seul par personne)** | | |  | [ ] |
+| Umikuiapi | Sa veine | NID | **Umikuiapia** | Ses veines | règle -at / -a |  | [ ] |
+| Tshipai | Un squelette | NA | **Tshipaiat** | Des squelettes | règle -at / -a |  | [ ] |
+| Ushkatai | Son ventre | NID | **— (un seul par personne)** | | |  | [ ] |
+| Uishtui | Son poil de barbe ou de moustache | NID | **Uishtuia** | Ses poils de barbe ou de moustache | règle -at / -a |  | [ ] |
+| Mitshishkapeu | Une fesse | NA | **Mitshishkapeuat** | Des fesses | règle -at / -a |  | [ ] |
+
+### Les sports et les jeux · Metueuna
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Tuan | Une balle, un ballon | NA | **Tuanat** | Des balles, des ballons | règle -at / -a |  | [ ] |
+| Kapapamashkuaitsheu-tuan | Une rondelle de hockey | NA | **Kapapamashkuaitsheu-tuanat** | Des rondelles de hockey | règle -at / -a |  | [ ] |
+| Kapapamashkuaitsheu-mishtikᵘ | Un bâton de hockey | NI | **Kapapamashkuaitsheu-mishtikua** | Des bâtons de hockey | règle -at / -a |  | [ ] |
+| Shunashkuateussin | Un patin | NI | **Shunashkuateussina** | Des patins | règle -at / -a |  | [ ] |
+| Kapapamashkuaitsheu-utakunishkueun | Un casque de hockey | NI | **Kapapamashkuaitsheu-utakunishkueuna** | Des casques de hockey | règle -at / -a |  | [ ] |
+| Kashushkuateisht | Un hockeyeur, un joueur de hockey | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Katshipikapausht | Le gardien de but | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Kashushkuateikanit | Une patinoire; le hockey | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Utatinakanashkusham | Un ski | NA | **Utatinakanashkushamat** | Des skis | règle -at / -a |  | [ ] |
+| Pakashimu-anakapeshakan | Un maillot de bain | NA | **Pakashimu-anakapeshakanat** | Des maillots de bain | règle -at / -a |  | [ ] |
+| Metuakan | Un jouet | NI | **Metuakana** | Des jouets | règle -at / -a |  | [ ] |
+| Innikueu | Une poupée | NA | **Innikueuat** | Des poupées | règle -at / -a |  | [ ] |
+| Ueuepishun | Une balançoire | NI | **Ueuepishuna** | Des balançoires | règle -at / -a |  | [ ] |
+| Kaupashit | Un cerf-volant | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Tapaikan | Un bilboquet | NI | **Tapaikana** | Des bilboquets | règle -at / -a |  | [ ] |
+| Teuepitshikan | Une toupie | NA | **Teuepitshikanat** | Des toupies | règle -at / -a |  | [ ] |
+| Uikuai | Un ballon de baudruche (une balloune) | NI | **Uikuaia** | Des ballons de baudruche (des ballounes) | règle -at / -a |  | [ ] |
+| Tuan-utamaikanashkᵘ | Un bâton de baseball | NI | **Tuan-utamaikanashkua** | Des bâtons de baseball | règle -at / -a |  | [ ] |
+
+### Au campement · Kauitshinanut
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Patshuianitshuap | Une tente de toile | NI | **Patshuianitshuapa** | Des tentes de toile | règle -at / -a |  | [ ] |
+| Innu-katshishapissitesht | Un poêle de tente | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Mit | Un morceau de bois de chauffage | NI | **Mita** | Des morceaux de bois de chauffage | règle -at / -a |  | [ ] |
+| Pishakaniapi | Une corde, une ficelle | NI | **Pishakaniapia** | Des cordes, des ficelles | règle -at / -a |  | [ ] |
+| Tshiman | Une allumette, un briquet | NI | **Tshimana** | Des allumettes, des briquets | règle -at / -a |  | [ ] |
+| Nimutan | Un petit sac à dos | NI | **Nimutana** | De petits sacs à dos | règle -at / -a |  | [ ] |
+| Passikan | Un fusil, une carabine | NI | **Passikana** | Des fusils, des carabines | règle -at / -a |  | [ ] |
+| Nakuakan | Un collet | NI | **Nakuakana** | Des collets | règle -at / -a |  | [ ] |
+| Tishunakan | Un piège | NI | **Tishunakana** | Des pièges | règle -at / -a |  | [ ] |
+| Anapi | Un filet de pêche | NA | **Anapiat** | Des filets de pêche | règle -at / -a |  | [ ] |
+| Kushkanashkᵘ | Une canne à pêche | NI | **Kushkanashkua** | Des cannes à pêche | règle -at / -a |  | [ ] |
+| Kushkan | Un hameçon | NI | **Kushkana** | Des hameçons | règle -at / -a |  | [ ] |
+| Atshapi | Un arc | NA | **Atshapiat** | Des arcs | règle -at / -a |  | [ ] |
+| Akashkᵘ | Une flèche | NA | **Akashkuat** | Des flèches | règle -at / -a |  | [ ] |
+| Ush | Un canot, une chaloupe | NI | **Uta** | Des canots, des chaloupes | leçon 3 des Leçons d’innu |  | [ ] |
+| Apui | Un aviron, une rame | NA | **Apuiat** | Des avirons, des rames | règle -at / -a |  | [ ] |
+| Asham | Une raquette | NA | **Ashamat** | Des raquettes | règle -at / -a |  | [ ] |
+| Utatinakanashkᵘ | Un traîneau | NA | **Utatinakanashkuat** | Des traîneaux | règle -at / -a |  | [ ] |
+| Mukutakan | Un couteau croche | NI | **Mukutakana** | Des couteaux croches | règle -at / -a |  | [ ] |
+
+### Les fêtes et les traditions
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Nipaiamianan | Noël | NI | **— à valider (nom de fête ou personnage unique)** | | |  | [ ] |
+| Nipaiamianan-mishtikᵘ | Un arbre de Noël | NA | **Nipaiamianan-mishtikuat** | Des arbres de Noël | règle -at / -a |  | [ ] |
+| Manitikanau | Le père Noël | NA | **— à valider (nom de fête ou personnage unique)** | | |  | [ ] |
+| Atamishkatun | Un cadeau | NI | **Atamishkatuna** | Des cadeaux | règle -at / -a |  | [ ] |
+| Utshemitunan | Le jour de l’An | NI | **— à valider (nom de fête ou personnage unique)** | | |  | [ ] |
+| Manitikanau-tshishikᵘ | L’Halloween | NI | **— à valider (nom de fête ou personnage unique)** | | |  | [ ] |
+| Apak | Pâques | NI | **— à valider (nom de fête ou personnage unique)** | | |  | [ ] |
+| Uitimushiu-tshishikᵘ | La Saint-Valentin | NI | **— à valider (nom de fête ou personnage unique)** | | |  | [ ] |
+| Mikun | Une plume | NA | **Mikunat** | Des plumes | règle -at / -a |  | [ ] |
+| Tshipaiatikᵘ | Une croix, un crucifix | NA | **Tshipaiatikuat** | Des croix, des crucifix | règle -at / -a |  | [ ] |
+| Nikuashkan | Un cimetière | NI | **Nikuashkana** | Des cimetières | règle -at / -a |  | [ ] |
+
+### Les objets de la maison
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Putai | Une bouteille | NI | **Putaia** | Des bouteilles | règle -at / -a |  | [ ] |
+| Tshitshish-putai | Un biberon | NI | **Tshitshish-putaia** | Des biberons | règle -at / -a |  | [ ] |
+| Tshitshish | Une tétine | NA | **Tshitshishat** | Des tétines | règle -at / -a |  | [ ] |
+| Ashpishan | Une couche de bébé | NI | **Ashpishana** | Des couches de bébé | règle -at / -a |  | [ ] |
+| Shushupatshikan | Une suce | NA | **Shushupatshikanat** | Des suces | règle -at / -a |  | [ ] |
+| Shishikun | Un hochet | NA | **Shishikunat** | Des hochets | règle -at / -a |  | [ ] |
+| Utapaniss | Une poussette | NI | **Utapanissa** | Des poussettes | règle -at / -a |  | [ ] |
+| Ueuepitaushun | Un hamac pour bébé | NI | **Ueuepitaushuna** | Des hamacs pour bébé | règle -at / -a |  | [ ] |
+| Uiutimaushun | Un porte-bébé | NI | **Uiutimaushuna** | Des porte-bébés | règle -at / -a |  | [ ] |
+| Kakussikuashupanit | Une machine à coudre | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Sheshtakuiapi | Du fil à coudre | NA | **— (ne se compte pas)** | | |  | [ ] |
+| Mitashiapi | De la laine | NI | **— (ne se compte pas)** | | |  | [ ] |
+| Shatshipashun | Un bouton | NI | **Shatshipashuna** | Des boutons | règle -at / -a |  | [ ] |
+| Patshuian | De la toile, du coton | NI | **— (ne se compte pas)** | | |  | [ ] |
+| Mitshishuakan-patshuian | Une nappe | NI | **Mitshishuakan-patshuiana** | Des nappes | règle -at / -a |  | [ ] |
+| Shuniau | De l’argent | NI | **— (ne se compte pas)** | | |  | [ ] |
+| Kaimimakak | Un téléphone | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Tshishtikanashkᵘ | Un piquet de clôture | NI | **Tshishtikanashkua** | Des piquets de clôture | règle -at / -a |  | [ ] |
+| Uapekaikan | Un savon | NA | **Uapekaikanat** | Des savons | règle -at / -a |  | [ ] |
+
+### La cuisine · Mitshim
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Tshakunau | Du chocolat | NA | **— (ne se compte pas)** | | |  | [ ] |
+| Kamashkutshit | De la crème glacée | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Tepateu | Une tarte, un pâté | NA | **Tepateuat** | Des tartes, des pâtés | règle -at / -a |  | [ ] |
+| Kaminnanusht | Une boisson gazeuse | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
+| Nekautu | Un gâteau | NA | **Nekautuat** | Des gâteaux | règle -at / -a |  | [ ] |
+| Unakan | Un bol, un plat | NI | **Unakana** | Des bols, des plats | règle -at / -a |  | [ ] |
+
+### Les animaux de la forêt · Aueshishat
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Apikushish | Une souris | NA | **Apikushishat** | Des souris | règle -at / -a |  | [ ] |
+| Missinakᵘ | Une tortue | NA | **Missinakuat** | Des tortues | règle -at / -a |  | [ ] |
+| Atimunnish | Un singe | NA | **Atimunnishat** | Des singes | règle -at / -a |  | [ ] |
+
+### Les poissons · Nameshat
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Munaishan | Une mye (une coque) | NA | **Munaishanat** | Des myes (des coques) | règle -at / -a |  | [ ] |
+
+### Les vêtements · Matshunisha
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Ushukanakup | Une jupe, un jupon | NI | **Ushukanakupa** | Des jupes, des jupons | règle -at / -a |  | [ ] |
+
 ## Animé ou inanimé ?
 
 | Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |

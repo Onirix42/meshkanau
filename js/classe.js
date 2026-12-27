@@ -53,7 +53,7 @@ const CLASSE_REGLAGES = [
     aide: 'Seules les activités cochées sont offertes. Aucune cochée : toutes. Une seule activité avec une seule thématique : l’élève arrive directement dans l’exercice.',
     options: () => [
       ...ACTIVITES.map(a => ({ id: a.id, label: a.label, note: a.note, themes: a.themes, pour: WRITTEN_ONLY.includes(a.id) ? 'ecrit' : '' })),
-      ...Object.entries(DEFIS).flatMap(([t, ds]) => ds.map(d => ({ id: d[0], label: d[0] === 'tray' ? '🍽️ Plateau / 🧺 Panier' : d[1], note: d[2], themes: d[0] === 'tray' ? ['cuisine', 'fruits'] : [t], pour: WRITTEN_ONLY.includes(d[0]) ? 'ecrit' : '' })))
+      ...Object.entries(DEFIS).flatMap(([t, ds]) => ds.map(d => ({ id: d[0], label: d[0] === 'tray' ? '🍽️ Plateau / 🧺 Panier / 🎒 Sac / 🛶 Départ' : d[1], note: d[0] === 'tray' ? 'Prépare ce que dit la commande' : d[2], themes: d[0] === 'tray' ? Object.keys(DEFIS).filter(k => DEFIS[k].some(x => x[0] === 'tray')) : [t], pour: WRITTEN_ONLY.includes(d[0]) ? 'ecrit' : '' })))
     ].filter((o, i, a) => a.findIndex(x => x.id === o.id) === i) },
 
   { id: 'nombre', param: 'nombre', type: 'choix', titre: 'Singulier ou pluriel', defaut: 'tous',

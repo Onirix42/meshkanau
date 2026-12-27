@@ -98,6 +98,13 @@ const Interface = (() => {
     el('scenePrev').disabled = i <= 0; el('sceneNext').disabled = i < 0 || i >= n - 1;
     const opt = S.options[i], t = el('sceneTitle').textContent.trim();
     card.classList.toggle('navtitre', !wrap.hidden && !!opt && !!t && opt.textContent.startsWith(t));
+    /* Le titre s’écrit par-dessus le menu, sur deux lignes au besoin : un menu natif coupe les longs titres. */
+    let T = el('sceneTxt');
+    if (!T) { T = document.createElement('span'); T.id = 'sceneTxt'; T.className = 'stitre'; T.setAttribute('aria-hidden', 'true'); S.parentNode.appendChild(T); }
+    const txt = opt ? opt.textContent : '', k = txt.lastIndexOf(' · ');
+    T.textContent = '';
+    const nom = document.createElement('b'); nom.textContent = k > 0 ? txt.slice(0, k) : txt; T.appendChild(nom);
+    if (k > 0) { const nb = document.createElement('small'); nb.textContent = txt.slice(k + 3); T.appendChild(nb); }
   }
 
   return { init, sync };

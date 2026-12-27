@@ -31,10 +31,12 @@ const GENRE_SURPRISES = [
   'cu_flour', 'cu_cookie', 'cu_bread', 'cu_bannock', 'cu_pancake', 'cu_donut', 'cu_tablespoon', 'cu_teaspoon', 'cu_kettle', 'cu_coffee',
   'fl_apple', 'fl_pear', 'fl_plum', 'fl_grapes', 'fl_cabbage', 'fl_mushroom', 'fl_onion', 'pf_anushkan',
   'me_groundsnow', 'me_snowman', 'me_ice', 'me_cloud', 'me_rainbow', 'me_sun', 'me_moon',
-  'ma_broom', 'te_wave'
+  'ma_broom', 'te_wave',
+  /* Cahier de Virginie Michel (26 déc. 2026) */
+  'sp_ball', 'sp_puck', 'sp_ski', 'sp_swimsuit', 'sp_top', 'ca_net', 'ca_bow', 'ca_arrow', 'ca_paddle', 'ca_snowshoe', 'ca_sled', 'mc_thread', 'mb_pacifier', 'mb_rattle', 'cu_chocolate', 'cu_pie', 'cu_cake', 'ma_soap', 'sa_bandage', 'tf_feather', 'tf_cross'
 ];
 /* Thématiques où l'on cherche des intrus : des objets ou des choses de la même famille */
-const INTRUS_THEMES = ['corps', 'transport', 'vetements', 'cuisine', 'fruits', 'arbres', 'minisha', 'meteo', 'maison', 'territoire'];
+const INTRUS_THEMES = ['corps', 'transport', 'vetements', 'cuisine', 'fruits', 'arbres', 'minisha', 'meteo', 'maison', 'territoire', 'sante', 'sports', 'campement'];
 
 const Langue = (() => {
   let G = null;
