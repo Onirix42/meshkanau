@@ -54,6 +54,7 @@ Branche `recherche-mots` (déc. 2026, `js/recherche.js`). Un champ « Rechercher
 - Classement : mot exact, puis début du mot, puis début d'un mot de l'expression, puis ailleurs. Les majuscules, les accents (é, ń), le petit ᵘ, les apostrophes et les traits d'union sont facultatifs; on peut omettre l'article français (« tete » trouve « Sa tête »). Le pluriel connu d'un mot est aussi cherché. Aucune autre équivalence de graphie innu n'est faite : à valider avec la référence linguistique.
 - Clavier : « / » place le curseur dans la recherche, ↑ ↓ pour choisir, Entrée pour ouvrir, Échap pour fermer.
 - Masquée en mode Classe et pendant un défi ou un jeu, pour ne pas donner la réponse.
+- Lien direct vers une fiche (27 déc. 2026) : `index.html#mot=426` ouvre le mot dans Explorer, comme un résultat de recherche. Le numéro est celui du carton (`js/cartes-numeros.js`), qui ne change jamais : c'est l'adresse des codes QR des cartes à collectionner. L'identifiant du mot est aussi accepté (`#mot=a_caribou`). Un numéro inconnu ouvre l'accueil; en mode Classe, le lien est ignoré, comme la recherche.
 
 ### 🧭 Interface compacte d'une thématique
 

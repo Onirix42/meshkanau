@@ -172,6 +172,8 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [ ] Essai d'impression sur papier cartonné : alignement recto verso, netteté des images.
 - [x] Lien vers `cartes.html` depuis l'accueil (pied de page et « Comment jouer ? »).
 - [ ] À décider : lien vers `cartes.html` depuis la page du mode Classe.
+- [x] Lien direct vers la fiche d'un mot par son numéro de carton (`index.html#mot=426`,
+      `Recherche.lien` dans `js/recherche.js`), pour les codes QR des cartes à collectionner.
 - [ ] Retirer la mention « Test, mots à valider » du pied de page après la validation
       de Noëlla Mckenzie, Hubert Lessart et Virginie Michel.
 - [ ] À décider : mots présents dans deux thématiques (Mishtikᵘ, Utshekatakᵘ, Shiutakan,

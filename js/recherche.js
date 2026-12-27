@@ -142,13 +142,26 @@ const Recherche = (() => {
       const f = Object.keys(F).find(k => F[k].includes(w.scene));
       if (f && f !== FORME) { FORME = f; try { localStorage.setItem('meshkanau.forme', f) } catch (err) {} }
     }
-    fermer(false);
-    $r('rchIn').blur();
+    if ($r('rch')) { fermer(false); $r('rchIn').blur(); }   /* un lien direct peut arriver avant que la recherche soit en place */
     startTheme(t.id, 'explore');
     if (scene !== w.scene) setScene(w.scene);
     if (t.id === 'tanite') Tanite.ouvrir(w.id); else tap(w.id);
     const p = document.getElementById('panel');
     if (p && window.matchMedia('(max-width:700px)').matches) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* Lien direct vers une fiche : index.html#mot=426 ouvre le mot comme le fait un résultat de recherche.
+     Le numéro est celui du carton ou de la carte à collectionner (js/cartes-numeros.js) : il ne change
+     jamais, donc un code QR imprimé reste bon. L'identifiant du mot est aussi accepté (#mot=a_caribou).
+     Renvoie false si le mot est inconnu : le jeu ouvre alors l'accueil. */
+  function lien(ref) {
+    try { ref = decodeURIComponent(String(ref || '')).trim(); } catch (e) { return false; }
+    let id = ref;
+    if (/^\d+$/.test(ref)) id = typeof CARTES_NUM === 'undefined' ? '' : Object.keys(CARTES_NUM).find(k => CARTES_NUM[k] === +ref);
+    const w = id && WORDS.find(x => x.id === id);
+    if (!w || !themeOf(w.scene)) return false;
+    fiche(w.id);
+    return true;
   }
 
   /* Visible à l'accueil, dans « À propos » et en Explorer; masquée en mode Classe, en défi et dans les jeux. */
@@ -205,5 +218,5 @@ const Recherche = (() => {
     sync();
   }
 
-  return { init, sync, chercher, norm, fiche };
+  return { init, sync, chercher, norm, fiche, lien };
 })();
