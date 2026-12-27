@@ -269,7 +269,7 @@ footer{padding:4px 6px}
     const u = new URLSearchParams();
     if (c.themes.length) u.set('t', c.themes.length === L.length ? 'tout' : c.themes.join(','));
     if (c.type !== 1) u.set('type', c.type); if (E.double) u.set('double', 1); if (E.recto) u.set('recto', 1); if (c.auteur) u.set('auteur', c.auteur);
-    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString().replace(/%2C/g, ',') : ''));
+    try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString().replace(/%2C/g, ',') : '')); } catch (e) { /* page intégrée ailleurs : l'adresse ne change pas */ }
     pret = null; types(); apercu();
   }
   const nomFichier = c => 'Meshkanau_Boite-' + c.type + '_' + (c.themes.length === L.length ? 'complete' : c.themes.length > 2 ? c.themes.length + '-thematiques' : c.themes.join('-')) + (c.double ? '_en-double' : '') + (c.rectoSeul ? '_recto' : '') + '.pdf';
@@ -285,14 +285,15 @@ footer{padding:4px 6px}
       return pret;
     } finally { $('jauge').style.width = '0'; $('bPdf').textContent = 'Télécharger le PDF'; $('bPdf').disabled = $('bOuvrir').disabled = false; }
   }
+  const rate = () => { $('rTitre').textContent = 'Le PDF n’a pas pu être préparé'; $('rDetail').textContent = 'Essaie avec moins de thématiques à la fois.'; };
   $('bPdf').onclick = async () => {
     try { const p = await produire(); const a = document.createElement('a'); a.href = p.url; a.download = p.nom; document.body.appendChild(a); a.click(); a.remove(); }
-    catch (e) { console.error(e); alert('Le PDF n’a pas pu être préparé. Essaie avec moins de thématiques à la fois.'); }
+    catch (e) { console.error(e); rate(); }
   };
   $('bOuvrir').onclick = async () => {
     const f = window.open('', '_blank');   // ouvert tout de suite, sinon le navigateur bloque la fenêtre
     try { const p = await produire(); if (f) f.location.href = p.url; else location.href = p.url; }
-    catch (e) { console.error(e); if (f) f.close(); alert('Le PDF n’a pas pu être préparé. Essaie avec moins de thématiques à la fois.'); }
+    catch (e) { console.error(e); if (f) f.close(); rate(); }
   };
   window.CartesPage = { produire, config };
   maj();
