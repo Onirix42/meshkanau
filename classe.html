@@ -94,6 +94,50 @@ a{color:#3b6563}
 .retire{flex:none;width:38px;height:38px;padding:0;border-radius:50%;font-size:16px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .quick button{font-size:14px;padding:6px 12px;min-height:38px}
+/* Version compacte (thématiques d'abord, activités juste dessous, options repliées) */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.tile{flex-direction:row;align-items:center;gap:10px;padding:6px;border-width:2px;border-radius:14px;min-height:58px}
+.tile .art{flex:none;width:58px;border-radius:8px}
+.tile .tx{padding:0;min-width:0}
+.tile b{font-size:13px;overflow-wrap:anywhere}
+.tile i{font-size:13.5px}
+.tile[aria-pressed=true] .tx{padding-right:28px}
+.tile[aria-pressed=true]::after{top:50%;right:8px;transform:translateY(-50%);width:24px;height:24px;line-height:24px;font-size:14px}
+.tile[hidden]+.tile{margin:0}
+.tgroup h3{display:flex;align-items:center;gap:8px}
+.tgroup h3 .nb{font-size:12px;letter-spacing:0;text-transform:none;background:var(--gold);color:white;border-radius:10px;padding:1px 8px}
+.gsel{margin-top:8px}
+.gsel .trow{background:var(--pale);box-shadow:none}
+.gsel .trow img{width:60px}
+.cherche{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 4px}
+.cherche input{flex:1;min-width:200px;font:inherit;font-size:16px;padding:9px 13px;border:2px solid #c7dadb;border-radius:12px;min-height:44px;background:white;color:var(--ink)}
+.cherche .cpt{font-size:14px;font-weight:650;color:var(--teal)}
+.aucun{margin:10px 0 0;font-size:15px}
+.rac{border-bottom:0;border-top:1px solid #17541b22;padding:12px 0 0;margin:14px 0 0}
+.jlien{margin-top:6px;font-size:14px}
+/* Options repliées : une ligne par réglage, avec sa valeur */
+.opts{display:grid;gap:8px}
+.opt{border:2px solid #dfe6e0;border-radius:14px;background:white}
+.opt[open]{border-color:var(--teal)}
+.opt summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;cursor:pointer;list-style:none;min-height:52px;border-radius:12px}
+.opt summary::-webkit-details-marker{display:none}
+.opt summary:hover{background:var(--pale)}
+.opt summary:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.opt .ot{display:flex;flex-direction:column;gap:2px;min-width:0}
+.opt .ot small{font-size:14px;color:#4b5550;line-height:1.35}
+.opt .om{flex:none;font-size:14px;color:#3b6563;text-decoration:underline}
+.opt[open] .om{visibility:hidden}
+.opt .oin{padding:4px 14px 14px}
+.opt .oin .etape:first-child{margin-top:6px}
+.direct{text-align:left;background:#eef4ee;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14px;line-height:1.45}
+/* Barre du bas sur les écrans étroits : le code QR reste à portée */
+.barre{display:none}
+@media(max-width:900px){
+  .barre{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:white;box-shadow:0 -3px 14px #17541b26}
+  .barre span{flex:1;min-width:0;font-size:14px;font-weight:650;color:var(--teal);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .barre button{flex:none}
+  main{padding-bottom:84px}
+}
 /* Code QR */
 .qrcard{position:sticky;top:16px;text-align:center}
 .qrbox{width:100%;max-width:300px;margin:6px auto 10px;aspect-ratio:1;border-radius:16px;border:3px solid var(--pale);padding:6px;background:white}
@@ -126,7 +170,7 @@ footer{margin:24px 0;text-align:center}
 <body>
 <header><div class="brand"><a class="logolink" href="./" aria-hidden="true" tabindex="-1" title="Ouvrir Meshkanau"><img class="logo" src="img/logo-meshkanau.webp" alt="" width="256" height="251"></a><div><h1><a class="titlelink" href="./" title="Ouvrir Meshkanau">Meshkanau</a></h1><p>Mode Classe · Préparer une activité et l’afficher en code QR</p></div></div></header>
 <main>
-  <div class="intro"><p><b>Kuei !</b> Choisis ce que tes élèves vont travailler. Le code QR se met à jour à chaque choix : affiche-le au tableau, les élèves le scannent avec l’appareil photo de l’iPad.</p></div>
+  <div class="intro"><p><b>Kuei !</b> Choisis le mode de jeu, puis les thématiques à travailler. Le code QR se met à jour à chaque choix : affiche-le au tableau, les élèves le scannent avec l’appareil photo de l’iPad.</p></div>
   <div class="layout">
     <div class="reglages" id="reglages"></div>
     <aside class="card qrcard" aria-label="Code QR pour les élèves">
@@ -134,6 +178,7 @@ footer{margin:24px 0;text-align:center}
       <div class="qrbox" id="qr" role="img" aria-label="Code QR de l’activité"></div>
       <p class="resume" id="resume" aria-live="polite"></p>
       <div class="warn" id="warn" hidden></div>
+      <p class="direct" id="direct" hidden></p>
       <code class="url" id="url"></code>
       <div class="acts">
         <button class="primary full" id="bTbi" type="button">⛶ Afficher au tableau</button>
@@ -147,6 +192,8 @@ footer{margin:24px 0;text-align:center}
   </div>
   <footer class="small"><a href="./">Ouvrir Meshkanau</a> · <a href="./#apropos">À propos et crédits</a></footer>
 </main>
+
+<div class="barre" id="barre"><span id="bres"></span><button class="primary" id="bQr" type="button">⛶ Code QR</button></div>
 
 <dialog id="tbi" aria-label="Code QR au tableau">
   <button class="close" type="button" onclick="document.getElementById('tbi').close()">✕ Fermer</button>
@@ -221,7 +268,7 @@ function toggleActPartout(a) {
 /* ---------- Rendu générique des réglages (un bloc par entrée de CLASSE_REGLAGES) ---------- */
 const RENDUS = {
   themes(r) {
-    return blocActivites() + grilleThemes(r);
+    return grilleThemes(r);
   },
   cases(r) {
     return `<div class="chips">${Classe.options(r).map(o => {
@@ -241,45 +288,94 @@ const RENDUS = {
   }
 };
 
-function grilleThemes(r) {
-    let used = new Set(GROUPS.flatMap(g => g.ids)), rest = THEMES.filter(t => !used.has(t.id)).map(t => t.id);
-    let gs = rest.length ? [...GROUPS, { name: 'Autres thématiques', ids: rest }] : GROUPS;
-    return `<h3 class="etape">${cfg.themes.length ? 'Ajouter ou retirer des thématiques' : 'Choisir des thématiques'}</h3>` + gs.map(g => `<div class="tgroup"><h3>${esc(g.name)}</h3><div class="tiles">${g.ids.map(id => THEMES.find(t => t.id === id)).filter(Boolean).map(t =>
-      `<button type="button" class="tile" data-r="${r.id}" data-v="${t.id}" aria-pressed="${cfg.themes.includes(t.id)}"><span class="art"><img src="img/themes/${t.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="tx">${t.innu ? `<b lang="moe">${esc(t.innu)}</b>` : ''}<i>${esc(t.name)}</i></span></button>`).join('')}</div></div>`).join('')
-      + `<div class="quick"><button type="button" data-clear="${r.id}">Retirer toutes les thématiques</button></div>`;
+/* Réglages de l'affichage de cette page (ne vont pas dans l'adresse) */
+const ouverts = new Set();
+let filtre = '';
+const norm = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ᵘ/g, 'u').toLowerCase();
+const R = id => Classe.reglages().find(r => r.id === id);
+
+/* Ligne d'une thématique choisie : ses activités, toutes cochées au départ */
+function ligneTheme(t) {
+  let d = dispo(t), cur = actsFor(t), jeu = JEUX_THEMES.includes(t);
+  return `<li class="trow"><img src="img/themes/${t}.webp" alt="" onerror="this.remove()"><div class="tcol"><div class="ttl"><b>${esc(themeNom(t))}</b><small>${cur.length === d.length ? 'Toutes les activités' : cur.length + ' activité' + (cur.length > 1 ? 's' : '') + ' sur ' + d.length}</small></div><div class="chips">${d.map(a =>
+    `<button type="button" class="chip mini" data-ta="${t}|${a}" aria-pressed="${cur.includes(a)}" ${cur.length === 1 && cur[0] === a ? 'title="Il faut garder au moins une activité"' : ''}>${esc(actLabel(a))}</button>`).join('')}</div>${jeu ? `<button type="button" class="linkbtn jlien" data-go="jeux">Régler ce jeu (taille, mots utilisés)</button>` : ''}</div><button type="button" class="retire" data-tdel="${t}" aria-label="Retirer ${esc(themeNom(t))}">✕</button></li>`;
 }
 
-/* Haut du bloc 2 : ce qui est activé, thématique par thématique */
-function blocActivites() {
-  if (!cfg.themes.length) return `<div class="sel vide"><p><b>Aucune thématique choisie :</b> l’élève les voit toutes. Les activités cochées ici sont offertes partout (aucune cochée : toutes). Pour régler les activités d’une thématique en particulier, choisis-la plus bas.</p>${RENDUS.cases(ACT())}</div>`;
+/* Bloc 2 : les thématiques par groupe; les activités d'une thématique choisie s'affichent sous son groupe */
+function grilleThemes(r) {
+  let used = new Set(GROUPS.flatMap(g => g.ids)), rest = THEMES.filter(t => !used.has(t.id)).map(t => t.id);
+  let gs = rest.length ? [...GROUPS, { name: 'Autres thématiques', ids: rest }] : GROUPS;
+  let n = cfg.themes.length;
+  let haut = `<div class="cherche"><input type="search" id="cherche" placeholder="Chercher une thématique" aria-label="Chercher une thématique" value="${esc(filtre)}" autocomplete="off"><span class="cpt">${n ? n + ' thématique' + (n > 1 ? 's' : '') + ' choisie' + (n > 1 ? 's' : '') : 'Aucune choisie : l’élève les voit toutes'}</span>${n ? `<button type="button" class="linkbtn" data-clear="${r.id}">Tout retirer</button>` : ''}</div>`;
+  let groupes = gs.map(g => {
+    let ts = g.ids.map(id => THEMES.find(t => t.id === id)).filter(Boolean), ch = cfg.themes.filter(id => g.ids.includes(id));
+    return `<div class="tgroup"><h3>${esc(g.name)}${ch.length ? `<span class="nb">${ch.length}</span>` : ''}</h3><div class="tiles">${ts.map(t =>
+      `<button type="button" class="tile" data-r="${r.id}" data-v="${t.id}" data-q="${esc(norm((t.innu || '') + ' ' + t.name + ' ' + g.name))}" aria-pressed="${cfg.themes.includes(t.id)}"><span class="art"><img src="img/themes/${t.id}.webp" alt="" loading="lazy" onerror="this.remove()"></span><span class="tx">${t.innu ? `<b lang="moe">${esc(t.innu)}</b>` : ''}<i>${esc(t.name)}</i></span></button>`).join('')}</div>${ch.length ? `<ul class="tlist gsel">${ch.map(ligneTheme).join('')}</ul>` : ''}</div>`;
+  }).join('');
+  return haut + groupes + `<p class="aucun" id="aucun" hidden>Aucune thématique ne correspond à cette recherche.</p>` + raccourcis();
+}
+
+/* Raccourci : une activité pour toutes les thématiques choisies */
+function raccourcis() {
+  if (cfg.themes.length < 2) return '';
   let communes = ACTIVITES.map(a => a[0] || a.id || a).filter(a => cfg.themes.some(t => dispo(t).includes(a)));
-  let rac = communes.map(a => {
+  if (!communes.length) return '';
+  return `<div class="rac"><span>Pour toutes les thématiques choisies :</span><div class="chips">${communes.map(a => {
     let c = cfg.themes.filter(t => dispo(t).includes(a)), n = c.filter(t => actsFor(t).includes(a)).length;
     return `<button type="button" class="chip mini" data-tall="${a}" aria-pressed="${n === c.length ? 'true' : n ? 'mixed' : 'false'}">${esc(actLabel(a))}</button>`;
-  }).join('');
-  let rows = cfg.themes.map(t => {
-    let d = dispo(t), cur = actsFor(t);
-    return `<li class="trow"><img src="img/themes/${t}.webp" alt="" onerror="this.remove()"><div class="tcol"><div class="ttl"><b>${esc(themeNom(t))}</b><small>${cur.length === d.length ? 'Toutes les activités' : cur.length + ' activité' + (cur.length > 1 ? 's' : '') + ' sur ' + d.length}</small></div><div class="chips">${d.map(a =>
-      `<button type="button" class="chip mini" data-ta="${t}|${a}" aria-pressed="${cur.includes(a)}" ${cur.length === 1 && cur[0] === a ? 'title="Il faut garder au moins une activité"' : ''}>${esc(actLabel(a))}</button>`).join('')}</div></div><button type="button" class="retire" data-tdel="${t}" aria-label="Retirer ${esc(themeNom(t))}">✕</button></li>`;
-  }).join('');
-  return `<div class="sel"><h3 class="etape">Thématiques choisies (${cfg.themes.length}) et leurs activités</h3>${cfg.themes.length > 1 && communes.length ? `<div class="rac"><span>Pour toutes les thématiques choisies :</span><div class="chips">${rac}</div></div>` : ''}<ul class="tlist">${rows}</ul></div>`;
+  }).join('')}</div></div>`;
+}
+
+/* Recherche : masque les thématiques qui ne correspondent pas, sans refaire la page */
+function appliqueFiltre() {
+  let q = norm(filtre.trim()), vus = 0;
+  document.querySelectorAll('.tgroup').forEach(g => {
+    let n = 0;
+    g.querySelectorAll('.tile').forEach(t => { let ok = !q || t.dataset.q.includes(q); t.hidden = !ok; if (ok) n++; });
+    g.hidden = !n; vus += n;
+  });
+  let a = $('aucun'); if (a) a.hidden = vus > 0;
+}
+
+/* Bloc 3 : une ligne par option, avec sa valeur; le détail s'ouvre au toucher */
+function option(id, titre, valeur, html) {
+  return `<details class="opt" data-o="${id}" ${ouverts.has(id) ? 'open' : ''}><summary><span class="ot"><b>${esc(titre)}</b><small>${esc(valeur)}</small></span><span class="om" aria-hidden="true">Modifier</span></summary><div class="oin">${html}</div></details>`;
+}
+function blocOptions() {
+  let out = [];
+  let rn = R('nombre');
+  if (rn) out.push(option('nombre', rn.titre, (Classe.options(rn).find(o => o.id === cfg.nombre) || {}).label || '', `<p class="small raide">${esc(rn.aide)}</p>${RENDUS.choix(rn)}`));
+  let rs = R('sans');
+  if (rs) {
+    let os = Classe.options(rs), ret = cfg.sans.filter(id => { let o = os.find(x => x.id === id); return o && Classe.utile(o, cfg); });
+    out.push(option('sans', rs.titre, ret.length ? 'Retirées : ' + ret.map(id => os.find(o => o.id === id).resume || id).join(', ') : 'Toutes les aides sont affichées', `<p class="small raide">${esc(rs.aide)}</p>${RENDUS.sans(rs)}`));
+  }
+  let g = CLASSE_GROUPES.jeux, membres = Classe.reglages().filter(x => x.groupe === 'jeux' && Classe.sert(x, cfg));
+  if (g && membres.length) {
+    let val = membres.map(x => x.type === 'choix' ? ((Classe.options(x).find(o => o.id === cfg[x.id]) || {}).resume || '') : (cfg[x.id].length ? 'mots de ' + cfg[x.id].length + ' thématique' + (cfg[x.id].length > 1 ? 's' : '') : 'mots de toutes les thématiques')).filter(Boolean).join(' · ');
+    out.push(option('jeux', g.titre, val.charAt(0).toUpperCase() + val.slice(1), membres.map(x => `<h3 class="etape" id="h-${x.id}">${esc(x.titre)}</h3>${x.aide ? `<p class="small raide">${esc(x.aide)}</p>` : ''}${(RENDUS[x.type] || (() => ''))(x)}`).join('')));
+  }
+  if (!cfg.themes.length) {
+    let gl = cfg.act.filter(x => !x.includes('.'));
+    out.push(option('act', 'Activités offertes partout', gl.length ? gl.map(actLabel).join(', ') : 'Toutes les activités', `<p class="small raide">Sans thématique choisie, les activités cochées ici sont offertes dans tout Meshkanau. Aucune cochée : toutes. Pour régler les activités d’une seule thématique, choisis-la au bloc 2.</p>${RENDUS.cases(ACT())}`));
+  }
+  return `<div class="opts">${out.join('')}</div>`;
 }
 
 function renderReglages() {
   let focus = document.activeElement && document.activeElement.dataset ? [document.activeElement.dataset.r, document.activeElement.dataset.v] : null;
-  /* Un bloc par réglage; les réglages d'un même groupe (ex. jeux) partagent un bloc, affiché seulement s'il sert */
-  let blocs = [], vus = new Set();
-  Classe.reglages().filter(r => !r.dans).forEach(r => {
-    if (!r.groupe) { blocs.push({ id: r.id, titre: r.titre, aide: r.aide, html: (RENDUS[r.type] || (() => ''))(r) }); return; }
-    if (vus.has(r.groupe)) return; vus.add(r.groupe);
-    let g = CLASSE_GROUPES[r.groupe], membres = Classe.reglages().filter(x => x.groupe === r.groupe && Classe.sert(x, cfg));
-    if (!membres.length) return;
-    blocs.push({ id: r.groupe, titre: g.titre, aide: g.aide, html: membres.map(x => `<h3 class="etape" id="h-${x.id}">${esc(x.titre)}</h3>${x.aide ? `<p class="small raide">${esc(x.aide)}</p>` : ''}${(RENDUS[x.type] || (() => ''))(x)}`).join('') });
-  });
+  /* Trois blocs, dans l'ordre où l'enseignant prépare son activité */
+  let rm = R('mode'), rt = R('themes');
+  let blocs = [
+    { id: 'mode', titre: rm.titre, aide: rm.aide, html: RENDUS.choix(rm) },
+    { id: 'themes', titre: rt.titre, aide: 'Touche une thématique : ses activités s’affichent juste dessous, toutes cochées. Décoche celles que tu ne veux pas offrir.', html: grilleThemes(rt) },
+    { id: 'options', titre: 'Options', aide: 'Les réglages de départ conviennent à la plupart des groupes. Touche une ligne pour la modifier.', html: blocOptions() }
+  ];
   $('reglages').innerHTML = blocs.map((b, i) =>
     `<section class="card" aria-labelledby="h-${b.id}"><div class="rhead"><h2 id="h-${b.id}">${i + 1}. ${esc(b.titre)}</h2></div>${b.aide ? `<p class="small raide">${esc(b.aide)}</p>` : ''}${b.html}</section>`).join('');
-  if (renderReglages.f) { let b = document.querySelector(renderReglages.f); renderReglages.f = null; if (b) { b.focus(); return; } }
-  if (focus && focus[0]) { let b = document.querySelector(`[data-r="${focus[0]}"][data-v="${focus[1]}"]`); if (b && !b.disabled) b.focus(); }
+  appliqueFiltre();
+  if (renderReglages.f) { let b = document.querySelector(renderReglages.f); renderReglages.f = null; if (b) { b.focus({ preventScroll: true }); return; } }
+  if (focus && focus[0]) { let b = document.querySelector(`[data-r="${focus[0]}"][data-v="${focus[1]}"]`); if (b && !b.disabled) b.focus({ preventScroll: true }); }
 }
 
 /* Retire les choix sans effet (ex. un défi de lecture en mode oral) avant de créer l'adresse */
@@ -319,6 +415,10 @@ function update() {
   $('url').textContent = url;
   let w = avertissements(c);
   $('warn').hidden = !w.length; $('warn').innerHTML = w.length ? `<ul>${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  let direct = '';
+  if (c.themes.length === 1) { let n = actsFor(c.themes[0]).length; direct = n === 1 ? 'Une seule thématique et une seule activité : l’élève arrive directement dans l’exercice.' : 'Une seule thématique : l’élève y arrive directement.'; }
+  $('direct').hidden = !direct; $('direct').textContent = direct;
+  $('bres').textContent = Classe.resume(c, true);
   update.url = url;
 }
 
@@ -331,7 +431,8 @@ document.addEventListener('click', e => {
     else { let a = cfg[r.id], i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); }
   } else if (b.dataset.ta) { let [t, a] = b.dataset.ta.split('|'); renderReglages.f = `[data-ta="${b.dataset.ta}"]`; if (!toggleAct(t, a)) return; }
   else if (b.dataset.tall) { renderReglages.f = `[data-tall="${b.dataset.tall}"]`; toggleActPartout(b.dataset.tall); }
-  else if (b.dataset.tdel) { cfg.themes = cfg.themes.filter(t => t !== b.dataset.tdel); renderReglages.f = '#h-themes'; }
+  else if (b.dataset.tdel) { cfg.themes = cfg.themes.filter(t => t !== b.dataset.tdel); renderReglages.f = `.tile[data-v="${b.dataset.tdel}"]`; }
+  else if (b.dataset.go) { ouverts.add(b.dataset.go); renderReglages(); let d = document.querySelector(`.opt[data-o="${b.dataset.go}"]`); if (d) { d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); } return; }
   else if (b.dataset.clear) { cfg[b.dataset.clear] = []; if (b.dataset.clear === 'themes') cfg.act = cfg.act.filter(x => !x.includes('.')); }
   else if (b.dataset.sans) { let r2 = Classe.reglages().find(x => x.type === 'sans'); cfg[r2.id] = b.dataset.sans === 'tout' ? Classe.options(r2).map(o => o.id) : []; }
   else return;
@@ -349,6 +450,10 @@ $('bCopy').onclick = async () => {
 };
 $('bTest').onclick = () => window.open(update.url, '_blank', 'noopener');
 $('bTbi').onclick = () => $('tbi').showModal();
+$('bQr').onclick = () => $('tbi').showModal();
+/* Recherche de thématiques et options ouvertes : état de la page, pas de l'adresse */
+document.addEventListener('input', e => { if (e.target.id === 'cherche') { filtre = e.target.value; appliqueFiltre(); } });
+document.addEventListener('toggle', e => { let d = e.target; if (d.classList && d.classList.contains('opt')) { if (d.open) ouverts.add(d.dataset.o); else ouverts.delete(d.dataset.o); } }, true);
 
 renderReglages(); update();
 </script>
