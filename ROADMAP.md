@@ -162,8 +162,9 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [x] Glisser-déposer partagé (`js/glisser.js`) pour les défis où l'on place, trie ou
       range; toucher reste toujours possible. Sur téléphone, le glisser est désactivé
       là où la page doit défiler.
-- [x] « Grand écran (TBI) » : agrandissement automatique sur les écrans larges, avec un
-      interrupteur dans Réglages.
+- [x] Pas de mode « Grand écran » : sur ordinateur et au TBI, la taille se règle avec le zoom
+      du navigateur (Ctrl ou Cmd + et −). L'affichage ne dépend jamais de la hauteur de la
+      fenêtre sur ordinateur, pour que ce zoom agisse toujours.
 - [x] Cibles tactiles d'au moins 44 px, tailles de texte minimales, mots longs ajustés
       à la ligne, consignes « Glisse ou touche… » harmonisées.
 - [ ] Essai sur de vrais appareils (iPad, téléphone, TBI) : les tests ont été faits dans

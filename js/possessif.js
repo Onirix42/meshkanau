@@ -321,7 +321,7 @@ const Possessif = (() => {
         /* Le fantôme n'apparaît qu'après un vrai déplacement : un simple toucher reste un toucher. */
         const x0 = e.clientX, y0 = e.clientY; let cl = null;
         let moved = false;
-        const mv = ev => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('pghost'); document.body.appendChild(cl); } cl.style.left = ev.clientX / ZF + 'px'; cl.style.top = ev.clientY / ZF + 'px'; const r = s.getBoundingClientRect(); s.classList.toggle('hover', ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); };
+        const mv = ev => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('pghost'); document.body.appendChild(cl); } cl.style.left = ev.clientX + 'px'; cl.style.top = ev.clientY + 'px'; const r = s.getBoundingClientRect(); s.classList.toggle('hover', ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); };
         const up = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); if (cl) cl.remove(); const r = s.getBoundingClientRect(); s.classList.remove('hover'); if (moved && ev.type === 'pointerup' && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) preRep(b.dataset.t); };
         document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
       };

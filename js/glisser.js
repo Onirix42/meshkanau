@@ -8,7 +8,7 @@
    - Sur téléphone, le doigt sert à faire défiler la page : on y garde le toucher seulement.
    Les défis qui avaient déjà leur glisser (Trie les noms, Le bon pluriel, Prépare le panier,
    Place la fillette, Le bon préfixe, Mots cachés) gardent le leur.
-   Dépend de index.html : mode, theme, tray, muf, bld, dte, render, ZF; de Alpha et de Possessif. */
+   Dépend de index.html : mode, theme, tray, muf, bld, dte, render; de Alpha et de Possessif. */
 const Glisser = (() => {
   const regles = [];
   let d = null, bloque = 0;
@@ -47,14 +47,14 @@ const Glisser = (() => {
       const b = d.t.getBoundingClientRect(), g = d.t.cloneNode(true);
       g.removeAttribute('id'); g.removeAttribute('onclick'); g.removeAttribute('style');
       g.classList.add('glfantome');
-      g.style.width = b.width / ZF + 'px'; g.style.height = b.height / ZF + 'px';
+      g.style.width = b.width + 'px'; g.style.height = b.height + 'px';
       document.body.appendChild(g); d.g = g;
       d.t.classList.add('glprise'); document.body.classList.add('glisse');
       document.querySelectorAll(d.r.cible).forEach(n => n.classList.add('glcible'));
       if (d.r.prend) d.r.prend(d.t);
     }
     e.preventDefault();
-    d.g.style.left = e.clientX / ZF + 'px'; d.g.style.top = e.clientY / ZF + 'px';
+    d.g.style.left = e.clientX + 'px'; d.g.style.top = e.clientY + 'px';
     const c = cibleSous(d.r, e.clientX, e.clientY);
     document.querySelectorAll('.glsur').forEach(n => { if (n !== c) n.classList.remove('glsur'); });
     if (c) c.classList.add('glsur');

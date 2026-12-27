@@ -246,8 +246,8 @@ const Liens = (() => {
         let cl = null, moved = false; const x0 = e.clientX, y0 = e.clientY;
         const mv = ev => {
           if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
-          if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('lifantome'); cl.style.cssText = `position:fixed;pointer-events:none;z-index:60;width:${r0.width / ZF}px;height:${r0.height / ZF}px;left:${r0.left / ZF}px;top:${r0.top / ZF}px`; document.body.appendChild(cl); b.style.opacity = '.35'; }
-          cl.style.left = (ev.clientX - dx) / ZF + 'px'; cl.style.top = (ev.clientY - dy) / ZF + 'px';
+          if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('lifantome'); cl.style.cssText = `position:fixed;pointer-events:none;z-index:60;width:${r0.width}px;height:${r0.height}px;left:${r0.left}px;top:${r0.top}px`; document.body.appendChild(cl); b.style.opacity = '.35'; }
+          cl.style.left = (ev.clientX - dx) + 'px'; cl.style.top = (ev.clientY - dy) + 'px';
           drop.classList.toggle('hover', !depuisPanier && dedans(drop, ev.clientX, ev.clientY));
           tab.classList.toggle('hover', depuisPanier && !dedans(drop, ev.clientX, ev.clientY));
         };

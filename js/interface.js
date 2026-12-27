@@ -6,7 +6,6 @@
      Singulier | Pluriel reste dans la barre, car c'est l'activité elle-même.
    - Le menu d'illustration devient le titre de la planche, avec ‹ › pour changer de planche.
    - Sur téléphone, les activités forment une barre fixe en bas de l'écran.
-   - Sur un grand écran (TBI, projecteur), tout l'affichage est agrandi pour être lu du fond de la classe.
    - Un toucher juste à côté d'un repère numéroté compte pour ce repère; un mot trop long rapetisse au lieu de déborder.
    Dépend de index.html : mode, theme, scene, setScene, DEFI_MODES, Jeux, MOTS, NB, $. */
 const Interface = (() => {
@@ -40,38 +39,11 @@ const Interface = (() => {
     if (i >= 0 && i < S.options.length) setScene(S.options[i].value);
   }
 
-  /* --- Grand écran : TBI ou projecteur branché sur l'ordinateur de l'enseignant ---
-     L'appli est dessinée pour une tablette. Sur un écran large, on agrandit tout d'un même facteur,
-     calculé pour qu'une activité tienne dans la hauteur. Le réglage « Grand écran » permet de s'en passer. */
-  const GE = 'meshkanau.grand';
-  const geVeut = () => { try { return localStorage.getItem(GE) !== 'non'; } catch (e) { return true; } };
-  const gePossible = () => innerWidth >= 1400 && innerHeight >= 700;
-  function echelle() {
-    let z = 1;
-    if (geVeut() && gePossible()) z = Math.round(Math.max(1, Math.min(innerWidth / 1240, innerHeight / 760, 2)) * 20) / 20;
-    if (z < 1.1) z = 1;
-    document.body.style.zoom = z === 1 ? '' : String(z);
-    if (z !== 1) {
-      /* Les mesures doivent suivre l'agrandissement, sinon le glisser viserait à côté : on y renonce. */
-      const h = document.querySelector('header'), k = h.offsetWidth ? h.getBoundingClientRect().width / h.offsetWidth : 1;
-      if (Math.abs(k - z) > 0.04) { document.body.style.zoom = ''; z = 1; }
-    }
-    ZF = z;
-    document.body.classList.toggle('grand', z > 1);
-    document.documentElement.style.setProperty('--vh', Math.round(innerHeight / z) + 'px');
-    const w = el('geWrap');
-    if (w) { w.hidden = !gePossible() || (typeof CL !== 'undefined' && !!CL); el('ge').checked = geVeut(); }
-  }
-  function grand(oui) {
-    try { if (oui) localStorage.removeItem(GE); else localStorage.setItem(GE, 'non'); } catch (e) { }
-    echelle(); sync();
-  }
-
   /* Un toucher tout près d'un repère numéroté compte pour ce repère (petits doigts, stylet du TBI). */
   function presDuRepere(e) {
     const D = el('drawing');
     if (!D || e.target.closest('button,a,select,input,[role=button]')) return;
-    let mieux = null, dm = 26 * ZF;
+    let mieux = null, dm = 26;
     D.querySelectorAll('button.spot:not(.card):not([disabled])').forEach(b => {
       const r = b.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
       if (d < dm) { dm = d; mieux = b; }
@@ -102,8 +74,7 @@ const Interface = (() => {
 
   function init() {
     if (pret) return; pret = true;
-    echelle();
-    let tr = 0; addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(() => { echelle(); ajusterMots(); }, 120); });
+    let tr = 0; addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(ajusterMots, 120); });
     el('drawing').addEventListener('click', presDuRepere);
     new MutationObserver(() => { clearTimeout(ajusterMots.t); ajusterMots.t = setTimeout(ajusterMots, 0); }).observe(el('panel'), { childList: true, subtree: true });
     el('defisBtn').addEventListener('click', () => basculer('defisBtn'));
@@ -173,5 +144,5 @@ const Interface = (() => {
     if (k > 0) { const nb = document.createElement('small'); nb.textContent = txt.slice(k + 3); T.appendChild(nb); }
   }
 
-  return { init, sync, grand, echelle };
+  return { init, sync };
 })();
