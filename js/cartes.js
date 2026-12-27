@@ -1,10 +1,12 @@
 /* Meshkanau : cartons à imprimer (cartes.html)
    ----------------------------------------------------------------------------
    Des cartons carrés de 63,5 mm, 12 par feuille Lettre, pour jouer en classe sans écran.
-   Trois types (les « boîtes ») :
+   Quatre types (les « boîtes ») :
      1  image / fiche du mot (genre, traduction, pluriel, nom scientifique)
      2  image / dos Meshkanau (jeu de mémoire)
      3  image avec le mot / dos Meshkanau
+     4  carte à collectionner de 63,5 × 88,5 mm, 9 par feuille : image, mot, genre, traduction, pluriel,
+        rang dans la thématique et code QR vers la fiche du mot dans le jeu (index.html#mot=numéro) / dos Meshkanau
    Un seul générateur : la même mise en page sert à l'aperçu (SVG) et au PDF (pdf-lib), pour que
    ce que l'on voit soit ce que l'on imprime. Les mots, les images, les genres et les pluriels sont
    lus du jeu au moment d'ouvrir la page (index.html, js/catalogue.js, js/pluriel.js, js/tanite.js) :
@@ -12,7 +14,7 @@
    de js/cartes-numeros.js (outils/cartes-numeros.js), et ne changent jamais.
    Unités : le point PDF (1/72 po), origine en bas à gauche; k = côté du carton / 200. */
 const Cartes = (() => {
-  const mm = 72 / 25.4, PW = 612, PH = 792, S = 63.5 * mm, k = S / 200, X0 = (PW - 3 * S) / 2, Y0 = (PH - 4 * S) / 2, B = 1.5 * mm;
+  const mm = 72 / 25.4, PW = 612, PH = 792, S = 63.5 * mm, k = S / 200, X0 = (PW - 3 * S) / 2, Y0 = (PH - 4 * S) / 2, B = 1.5 * mm, HC = 88.5 * mm;
   const INK = '#26302c', GR = '#4b5550', CREAM = '#f9f6ed', GREEN = '#17541b';
   /* Genre : [texte, repère, fond de la pastille, mot] — rond vert animé, carré brun inanimé, losange bleu autre mot */
   const STY = { A: ['#17541b', '#17541b', '#eaedea', 'animé'], I: ['#7a3d1c', '#a8552b', '#f1e2d7', 'inanimé'], '': ['#2b5270', '#3f6f8f', '#e3ebf0', ''] };
@@ -20,14 +22,18 @@ const Cartes = (() => {
   const TYPES = {
     1: { titre: 'Image et fiche', court: 'Image · fiche du mot', recto: 'image', verso: 'fiche', aide: 'L’image d’un côté; de l’autre, le mot, son genre, la traduction et le pluriel. Pour apprendre et se corriger soi-même.' },
     2: { titre: 'Image et dos Meshkanau', court: 'Image · dos Meshkanau', recto: 'image', verso: 'dos', aide: 'L’image seule, et un dos identique pour tous les cartons. Pour le jeu de mémoire et les jeux à l’oral.' },
-    3: { titre: 'Image, mot et dos Meshkanau', court: 'Image et mot · dos Meshkanau', recto: 'mot', verso: 'dos', aide: 'L’image avec le mot écrit dessous, et un dos identique. Pour lire, classer et associer.' }
+    3: { titre: 'Image, mot et dos Meshkanau', court: 'Image et mot · dos Meshkanau', recto: 'mot', verso: 'dos', aide: 'L’image avec le mot écrit dessous, et un dos identique. Pour lire, classer et associer.' },
+    4: { titre: 'Carte à collectionner', court: 'Carte à collectionner · dos Meshkanau', recto: 'collection', verso: 'dosCarte', carte: true, aide: 'Une carte plus haute : l’image, le mot, son genre, la traduction, le pluriel, son rang dans la thématique et un code QR qui ouvre le mot dans le jeu. Pour collectionner, échanger et jouer.' }
   };
+  /* Format d'un type : hauteur du carton, nombre de rangées par feuille, marge du bas. Le carton carré : 4 rangées; la carte : 3. */
+  const geo = type => TYPES[type].carte ? { h: HC, R: 3, y0: (PH - 3 * HC) / 2 } : { h: S, R: 4, y0: Y0 };
+  const APP = 'https://onirix42.github.io/meshkanau/';   // adresse du jeu, pour le code QR des cartes à collectionner
   const NOTE = 'Test, mots à valider';
   const CORPS = ['body', 'face', 'eyes', 'side', 'hand'];
   const JOURS = ['d_sun', 'd_mon', 'd_tue', 'd_wed', 'd_thu', 'd_fri', 'd_sat'];
 
   /* ---------- Polices : les mêmes fichiers pour mesurer, pour l'aperçu et pour le PDF ---------- */
-  const POLICES = { And: 'fonts/cartes/Andika-Bold.ttf', Int: 'fonts/cartes/Inter-400.ttf', IntB: 'fonts/cartes/Inter-650.ttf' };
+  const POLICES = { And: 'fonts/cartes/Andika-Bold.ttf', Int: 'fonts/cartes/Inter-400.ttf', IntB: 'fonts/cartes/Inter-650.ttf', IntI: 'fonts/cartes/Inter-400-Italic.ttf' };
   const octets = {}, mesure = {};
   let logoPng = null, logoUrl = '';
   async function polices() {
@@ -68,10 +74,12 @@ const Cartes = (() => {
         const corps = CORPS.includes(w.scene), g = w.genre === 'A' || w.genre === 'I' ? w.genre : '';
         const j = JOURS.indexOf(w.id), mo = /^m(0[1-9]|1[0-2])$/.test(w.id) && w.scene === 'months' ? +w.id.slice(1) : 0;
         const cal = j >= 0 && w.scene === 'days' ? { jour: j } : mo ? { mois: mo - 1 } : null;
-        if (!num[w.id]) num[w.id] = ++max;   // mot nouveau, pas encore au registre : numéro provisoire à la suite
-        return { id: w.id, num: num[w.id], innu: w.innu, fr: w.fr, genre: g, tag: g ? (w.tag || '') : '', cat: g ? '' : (CAT[w.cat] || ''), lat: w.lat || '', label: w.label || '', pl,
+        const prov = !num[w.id];
+        if (prov) num[w.id] = ++max;   // mot nouveau, pas encore au registre : numéro provisoire à la suite
+        return { id: w.id, num: num[w.id], prov, innu: w.innu, fr: w.fr, genre: g, tag: g ? (w.tag || '') : '', cat: g ? '' : (CAT[w.cat] || ''), lat: w.lat || '', label: w.label || '', pl,
           src: cal ? '' : corps ? 'img/corps_carte/' + w.id + '.webp' : (w.img || w.simg || ''), brut: corps, cal };
       }).sort((a, b) => a.num - b.num);
+      mots.forEach((w, i) => { w.rang = i + 1; w.de = mots.length; });   // rang dans la thématique : « N° 6 de 50 »
       return { id, name: t.name, innu: t.innu || '', groupe, mots };
     }).filter(t => t.mots.length);
     return LISTE;
@@ -214,7 +222,96 @@ const Cartes = (() => {
       signature(o, w, x, y, false);
     }
   };
+  /* ---------- Carte à collectionner (type 4) : cotes en mm depuis le coin supérieur gauche de la carte ---------- */
+  const tenir = (t, f, z, w, min) => Math.max(min, Math.min(z, z * w / sw(t, f, z)));
+  function deux(t, f, z, seps) {   // deux lignes aussi égales que possible, après un trait d'union ou à une espace
+    let m = null;
+    for (let i = 1; i < t.length - 1; i++) if (seps.includes(t[i])) {
+      const a = t[i] === '-' ? t.slice(0, i + 1) : t.slice(0, i), b = t.slice(i + 1), l = Math.max(sw(a, f, z), sw(b, f, z));
+      if (!m || l < m.l) m = { l, ls: [a, b] };
+    }
+    return m && m.ls;
+  }
+  function codeQR(o, url, x, y, c) {   // x, y : coin inférieur gauche, c : côté; les modules voisins d'une rangée forment une seule barre
+    if (typeof qrcode === 'undefined') return;
+    const q = qrcode(0, 'L'); q.addData(url); q.make();
+    const n = q.getModuleCount(), z = 2, u = c / (n + 2 * z);
+    o.push({ t: 'r', x, y, w: c, h: c, rx: .8 * mm, f: '#fff' });
+    for (let r = 0; r < n; r++) for (let i = 0; i < n; i++) if (q.isDark(r, i)) {
+      let j = i; while (j < n && q.isDark(r, j)) j++;
+      o.push({ t: 'r', x: x + (z + i) * u, y: y + c - (z + r + 1) * u, w: (j - i) * u + .02, h: u + .02, f: INK }); i = j;
+    }
+  }
+  RECTO.collection = function (o, box, t, w, x, y) {
+    const g = w.genre, ac = STY[g][1], X = v => x + v * mm, Y = v => y + HC - v * mm, TRAIT = '#e2dac8', L = 53.5 * mm;
+    const R = (vx, vy, vw, vh, r, f, st, s) => o.push(Object.assign({ t: 'r', x: X(vx), y: Y(vy + vh), w: vw * mm, h: vh * mm, f }, r ? { rx: r * mm } : {}, st ? { st, sw: s } : {}));
+    const T = (vx, vy, s, p, z, f, a) => o.push(Object.assign({ t: 't', s, x: X(vx), y: Y(vy), z, p, f }, a ? { a } : {}));
+    R(2.3, 2.3, 63.5 - 4.6, 88.5 - 4.6, 2, CREAM);   // le cadre à la couleur du genre est le fond de la carte (page, svgCarton)
+    /* bandeau : la thématique et le rang à gauche, le repère de genre à droite */
+    const lib = g ? [w.tag, STY[g][3]].filter(Boolean).join(' · ') : w.cat; let px = 58.6;
+    if (lib) {
+      const pw = 6.6 + sw(lib, 'IntB', 6) / mm; px = 58.6 - pw;
+      R(px, 3.9, pw, 4.5, 2.25, ac);
+      const cx = X(px + 2.65), cy = Y(6.15), r = .95 * mm;
+      if (g === 'A') o.push({ t: 'c', x: cx, y: cy, r, f: '#fff' });
+      else if (g === 'I') o.push({ t: 'r', x: cx - r * .95, y: cy - r * .95, w: r * 1.9, h: r * 1.9, f: '#fff' });
+      else o.push({ t: 'p', pts: [[cx, cy + r * 1.22], [cx + r * 1.22, cy], [cx, cy - r * 1.22], [cx - r * 1.22, cy]], f: '#fff' });
+      T(px + 4.7, 6.9, lib, 'IntB', 6, '#fff');
+    }
+    const nom = t.innu || t.name, rang = 'N° ' + w.rang + ' de ' + w.de, dispo = (px - 6.8) * mm;
+    let ts = tenir(nom, 'IntB', 7, dispo, 5.6), nl = sw(nom, 'IntB', ts) > dispo && deux(nom, 'IntB', 5.6, ' ');
+    if (!nl) { ts = tenir(nom, 'IntB', 7, dispo, 4.2); T(5, 5.75, nom, 'IntB', ts, INK); T(5, 8.5, rang, 'Int', 5.5, GR); }
+    else {   // nom très long : deux lignes, le rang à la suite
+      const suite = '  ·  ' + rang; ts = Math.min(tenir(nl[0], 'IntB', 5.6, dispo, 4.2), tenir(nl[1] + suite, 'IntB', 5.6, dispo, 4.2));
+      T(5, 5.55, nl[0], 'IntB', ts, INK); T(5, 8.15, nl[1], 'IntB', ts, INK); T(5 + sw(nl[1], 'IntB', ts) / mm, 8.15, suite, 'Int', ts, GR);
+    }
+    /* le mot : une ligne, ou deux quand il est très long; la traduction : une ligne, ou deux */
+    let ml = [w.innu], ms = tenir(w.innu, 'And', 15.5, L, 10.5);
+    if (sw(w.innu, 'And', ms) > L) {
+      const d = deux(w.innu, 'And', 12.5, '- ');
+      if (d) { ml = d; ms = Math.min(tenir(d[0], 'And', 12.5, L, 8), tenir(d[1], 'And', 12.5, L, 8)); } else ms = tenir(w.innu, 'And', ms, L, 7);
+    }
+    let fl = [w.fr], fs = tenir(w.fr, 'Int', 7.6, L, 6.6);
+    if (sw(w.fr, 'Int', fs) > L) { fs = 6.8; fl = couper(w.fr, 'Int', fs, L); while (fl.length > 2 && fs > 5) { fs -= .1; fl = couper(w.fr, 'Int', fs, L); } }
+    const yfr = 65.6 - (fl.length - 1) * 2.9, ymot = yfr - 4.2 - (ml.length - 1) * 4.5, ih = ymot - (ml.length === 1 ? 6.1 : 5.6) - 9.8;
+    R(4.6, 9.8, 54.3, ih, 1.6, '#fff', TRAIT, .2 * mm);
+    dessin(o, w, x, y, (88.5 - 9.8 - ih / 2) * mm / k, 51.1 * mm / k, (ih - 3.2) * mm / k);
+    ml.forEach((l, i) => T(5, ymot + i * 4.5, l, 'And', ms, INK));
+    fl.forEach((l, i) => T(5, yfr + i * 2.9, l, 'Int', fs, GR));
+    o.push({ t: 'l', x1: X(5), y1: Y(67.5), x2: X(58.5), y2: Y(67.5), st: TRAIT, sw: .2 * mm });
+    /* sous le trait : le pluriel et le nom scientifique à gauche (trois lignes au plus), le code QR à droite */
+    codeQR(o, APP + '#mot=' + (w.prov ? w.id : w.num), X(46.7), Y(68.5 + 11.8), 11.8 * mm);
+    const lw = 40.2 * mm, et = 'Pluriel : ', le = sw(et, 'Int', 6.3), I = [];
+    if (w.pl) {
+      const d = sw(w.pl, 'IntB', 5.6) > lw - le && deux(w.pl, 'IntB', 6.3, '- ');
+      if (d && sw(d[0], 'IntB', 6.3) <= lw - le && sw(d[1], 'IntB', 6.3) <= lw) I.push(['pl', d[0], 6.3], ['pl2', d[1], 6.3]);
+      else I.push(['pl', w.pl, tenir(w.pl, 'IntB', 6.3, lw - le, 4)]);
+    }
+    if (w.lat) {
+      let ls = 6.2, ll = couper(w.lat, 'IntI', ls, lw); const mx = Math.min(2, 3 - I.length);
+      while (ll.length > mx && ls > 4.4) { ls -= .1; ll = couper(w.lat, 'IntI', ls, lw); }
+      ll.forEach(l => I.push(['lat', l, ls]));
+    }
+    I.slice(0, 3).forEach(([q, s, z], i) => {
+      const v = 71.3 + i * 2.9;
+      if (q === 'pl') { T(5, v, 'Pluriel :', 'Int', 6.3, GR); T(5 + le / mm, v, s, 'IntB', z, INK); }
+      else T(5, v, s, q === 'lat' ? 'IntI' : 'IntB', z, q === 'lat' ? GR : INK);
+    });
+    /* signature : le logo et le nom à gauche, le numéro de la carte à droite */
+    logo(o, X(5), Y(85.5), 4.5 * mm);
+    T(10.4, 84.35, 'Meshkanau', 'IntB', 7.6, GREEN);
+    T(58.5, 84.35, 'N° ' + w.num, 'Int', 6.8, GR, 'e');
+  };
   const VERSO = {
+    dosCarte(o, box, t, w, x, y) {
+      const X = v => x + v * mm, Y = v => y + HC - v * mm, c = x + S / 2;
+      o.push({ t: 'r', x: X(3.2), y: Y(88.5 - 3.2), w: (63.5 - 6.4) * mm, h: (88.5 - 6.4) * mm, rx: 2 * mm, f: 'none', st: '#cfe0c4', sw: .3 * mm });
+      o.push({ t: 'r', x: c - 14.4 * mm, y: Y(21.1 + 28.8), w: 28.8 * mm, h: 28.8 * mm, rx: 4.6 * mm, f: CREAM });
+      logo(o, c - 13.5 * mm, Y(22 + 27), 27 * mm);
+      o.push({ t: 't', s: 'Meshkanau', x: c, y: Y(59.6), z: 17, p: 'IntB', f: CREAM, a: 'm' });
+      o.push({ t: 't', s: 'Innu-aimun', x: c, y: Y(65.4), z: 9.5, p: 'And', f: '#f0c9a8', a: 'm' });
+      o.push({ t: 't', s: 'Cartes à collectionner · Première édition', x: c, y: Y(79.6), z: 5.6, p: 'Int', f: '#dfe9d8', a: 'm' });
+    },
     fiche(o, box, t, w, x, y) {
       const g = w.genre, [dk, ac, bg, lab] = STY[g], tx = g ? [w.tag, lab].filter(Boolean).join(' · ') : w.cat;
       if (tx) {
@@ -255,8 +352,8 @@ const Cartes = (() => {
       o.push({ t: 't', s: 'Meshkanau', x: x + S / 2, y: y + 43 * k, z: 21 * k, p: 'IntB', f: CREAM, a: 'm' });
     }
   };
-  const FOND = { fiche: CREAM, dos: GREEN };
-  const place = (i, verso) => { const r = Math.floor(i / 3), q = verso ? 2 - i % 3 : i % 3; return [X0 + q * S, Y0 + (3 - r) * S]; };
+  const FOND = { fiche: CREAM, dos: GREEN, dosCarte: GREEN };
+  const place = (i, verso, g = geo(1)) => { const r = Math.floor(i / 3), q = verso ? 2 - i % 3 : i % 3; return [X0 + q * S, g.y0 + (g.R - 1 - r) * g.h]; };
 
   /* Les feuilles d'un jeu : chaque thématique commence sur une nouvelle feuille */
   function feuilles(c) {
@@ -264,13 +361,49 @@ const Cartes = (() => {
     for (const id of c.themes) {
       const t = LISTE.find(t => t.id === id); if (!t) continue;
       const M = t.mots.flatMap(w => c.double ? [w, w] : [w]);
-      for (let a = 0; a < M.length; a += 12) F.push({ t, ws: M.slice(a, a + 12) });
+      const n = 3 * geo(c.type).R;   // 12 cartons ou 9 cartes par feuille
+      for (let a = 0; a < M.length; a += n) F.push({ t, ws: M.slice(a, a + n) });
     }
     F.forEach((f, i) => { f.no = i + 1; f.de = F.length; });
     return F;
   }
+  /* Une page de cartes à collectionner : 9 cartes, fond perdu de 1,5 mm autour de la grille, repères de coupe dans les marges,
+     mention dans la marge gauche (lue de bas en haut) et repère de 50 mm dans la marge droite */
+  function pageCartes(c, f, verso) {
+    const o = [], T = TYPES[c.type], g = geo(c.type), ws = f.ws, n = ws.length, R = Math.ceil(n / 3), haut = g.y0 + 3 * HC, L = '#8d9590';
+    if (verso) for (let r = 0; r < R; r++) {   // le dos : un fond vert d'un seul tenant
+      const m = Math.min(3, n - r * 3), xg = X0 + (3 - m) * S - B, bas = (r + 1) * 3 >= n ? B : .5;
+      o.push({ t: 'r', x: xg, y: haut - (r + 1) * HC - bas, w: X0 + 3 * S + B - xg, h: HC + (r ? 0 : B) + bas, f: FOND[T.verso] });
+    }
+    else ws.forEach((w, i) => {   // le cadre de chaque carte, à la couleur du genre; il déborde sur le pourtour de la grille
+      const [x, y] = place(i, 0, g), ga = i % 3 === 0 ? B : 0, dr = i % 3 === 2 || i === n - 1 ? B : 0, bas = i + 3 >= n ? B : 0;
+      o.push({ t: 'r', x: x - ga, y: y - bas, w: S + ga + dr, h: HC + (i < 3 ? B : 0) + bas, f: STY[w.genre][1] });
+    });
+    ws.forEach((w, i) => { const [x, y] = place(i, verso, g); (verso ? VERSO[T.verso] : RECTO[T.recto])(o, c.type, f.t, w, x, y); });
+    if (!verso) {
+      ws.forEach((w, i) => {   // filet clair entre deux cartes voisines
+        const [x, y] = place(i, 0, g);
+        if (i % 3 < 2 && i + 1 < n) o.push({ t: 'l', x1: x + S, y1: y + HC, x2: x + S, y2: y, st: '#f3efe2', sw: .1 * mm });
+        if (i + 3 < n) o.push({ t: 'l', x1: x, y1: y, x2: x + S, y2: y, st: '#f3efe2', sw: .1 * mm });
+      });
+      const a = B + .9 * mm, b = a + 3 * mm, bas = haut - R * HC;
+      for (let q = 0; q < 4; q++) { const x = X0 + q * S; o.push({ t: 'l', x1: x, y1: haut + a, x2: x, y2: haut + b, st: L, sw: .15 * mm }, { t: 'l', x1: x, y1: bas - a, x2: x, y2: bas - b, st: L, sw: .15 * mm }); }
+      for (let r = 0; r <= R; r++) { const y = haut - r * HC; o.push({ t: 'l', x1: X0 - a, y1: y, x2: X0 - b, y2: y, st: L, sw: .15 * mm }, { t: 'l', x1: X0 + 3 * S + a, y1: y, x2: X0 + 3 * S + b, y2: y, st: L, sw: .15 * mm }); }
+    }
+    const p = ws[0].num, d = ws[n - 1].num;
+    const pied = 'Boîte ' + c.type + ' · Cartes à collectionner · ' + f.t.name + ' · carte' + (p === d ? ' ' + p : 's ' + p + ' à ' + d) + ' · feuille ' + f.no + ' de ' + f.de
+      + (c.rectoSeul ? '' : verso ? ', verso · 100 %, bord long' : ', recto') + ' · ' + NOTE;
+    o.push({ t: 't', s: pied, x: 6.6 * mm, y: g.y0, z: Math.min(6.6, 6.6 * 3 * HC / sw(pied, 'Int', 6.6)), p: 'Int', f: GR, rot: 90 });
+    if (!verso) {
+      const x = PW - 6.6 * mm, y1 = PH / 2 - 25 * mm, y2 = PH / 2 + 25 * mm;
+      o.push({ t: 'l', x1: x, y1, x2: x, y2, st: GR, sw: .6 }, { t: 'l', x1: x - 2, y1, x2: x + 2, y2: y1, st: GR, sw: .6 }, { t: 'l', x1: x - 2, y1: y2, x2: x + 2, y2, st: GR, sw: .6 });
+      o.push({ t: 't', s: '50 mm', x: x + .9 * mm, y: y2 + 2 * mm, z: 6.6, p: 'Int', f: GR, rot: 90 });
+    }
+    return o;
+  }
   /* Une page (recto ou verso) d'une feuille */
   function page(c, f, verso) {
+    if (TYPES[c.type].carte) return pageCartes(c, f, verso);
     const o = [], T = TYPES[c.type], ws = f.ws, n = ws.length;
     if (verso) ws.forEach((w, i) => { const [x, y] = place(i, 1); o.push({ t: 'r', x: x - B, y: y - B, w: S + 2 * B, h: S + 2 * B, f: FOND[T.verso] }); });
     ws.forEach((w, i) => { const [x, y] = place(i, verso); (verso ? VERSO[T.verso] : RECTO[T.recto])(o, c.type, f.t, w, x, y); });
@@ -310,7 +443,7 @@ const Cartes = (() => {
       else if (e.t === 'p') s += `<polygon points="${e.pts.map(p => n2(p[0]) + ',' + n2(PH - p[1])).join(' ')}" fill="${e.f}"/>`;
       else if (e.t === 'l') s += `<line x1="${n2(e.x1)}" y1="${n2(PH - e.y1)}" x2="${n2(e.x2)}" y2="${n2(PH - e.y2)}" stroke="${e.st}" stroke-width="${e.sw}"/>`;
       else if (e.t === 'i') s += `<image href="${e.src === 'logo' ? logoUrl : IMG_URL[e.src]}" x="${n2(e.x)}" y="${n2(PH - e.y - e.h)}" width="${n2(e.w)}" height="${n2(e.h)}" preserveAspectRatio="none"/>`;
-      else if (e.t === 't') s += `<text x="${n2(e.x)}" y="${n2(PH - e.y)}" font-family="Carton${e.p}" font-size="${n2(e.z)}" fill="${e.f}"${e.a ? ` text-anchor="${e.a === 'm' ? 'middle' : 'end'}"` : ''}>${esc(e.s)}</text>`;
+      else if (e.t === 't') s += `<text x="${n2(e.x)}" y="${n2(PH - e.y)}" font-family="Carton${e.p}" font-size="${n2(e.z)}" fill="${e.f}"${e.a ? ` text-anchor="${e.a === 'm' ? 'middle' : 'end'}"` : ''}${e.rot ? ` transform="rotate(${-e.rot} ${n2(e.x)} ${n2(PH - e.y)})"` : ''}>${esc(e.s)}</text>`;
     }
     return s;
   }
@@ -324,10 +457,10 @@ const Cartes = (() => {
   /* Un seul carton (pour montrer les types) */
   function svgCarton(type, t, w, verso) {
     noter([w]);
-    const o = [], T = TYPES[type], [x, y] = place(0, 0);
-    o.push({ t: 'r', x, y, w: S, h: S, f: verso ? FOND[T.verso] : '#fff' });
+    const o = [], T = TYPES[type], g = geo(type), [x, y] = place(0, 0, g);
+    o.push({ t: 'r', x, y, w: S, h: g.h, f: verso ? FOND[T.verso] : T.carte ? STY[w.genre][1] : '#fff' });
     (verso ? VERSO[T.verso] : RECTO[T.recto])(o, type, t, w, x, y);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(x)} ${n2(PH - y - S)} ${n2(S)} ${n2(S)}" aria-hidden="true">${STYLE}${svgFormes(o)}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(x)} ${n2(PH - y - g.h)} ${n2(S)} ${n2(g.h)}" aria-hidden="true">${STYLE}${svgFormes(o)}</svg>`;
   }
 
   /* ---------- Sortie 2 : PDF ---------- */
@@ -356,7 +489,7 @@ const Cartes = (() => {
         else if (e.t === 'p') pg.drawSvgPath('M' + e.pts.map(p => p[0] + ',' + (PH - p[1])).join(' L') + ' Z', { x: 0, y: PH, color: rvb(e.f) });
         else if (e.t === 'l') pg.drawLine({ start: { x: e.x1, y: e.y1 }, end: { x: e.x2, y: e.y2 }, thickness: e.sw, color: rvb(e.st) });
         else if (e.t === 'i') pg.drawImage(I[e.src], { x: e.x, y: e.y, width: e.w, height: e.h });
-        else if (e.t === 't') { const l = e.a ? sw(e.s, e.p, e.z) : 0; pg.drawText(e.s, { x: e.x - (e.a === 'm' ? l / 2 : e.a === 'e' ? l : 0), y: e.y, size: e.z, font: P[e.p], color: rvb(e.f) }); }
+        else if (e.t === 't') { const l = e.a ? sw(e.s, e.p, e.z) : 0; pg.drawText(e.s, Object.assign({ x: e.x - (e.a === 'm' ? l / 2 : e.a === 'e' ? l : 0), y: e.y, size: e.z, font: P[e.p], color: rvb(e.f) }, e.rot ? { rotate: PDFLib.degrees(e.rot) } : {})); }
       }
       if (++fait % 6 === 0) { if (suivi) suivi(.6 + .38 * fait / (F.length * (c.rectoSeul ? 1 : 2)), 'Mise en page'); await new Promise(r => setTimeout(r)); }
     }

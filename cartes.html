@@ -59,12 +59,13 @@ a{color:#3b6563}
 .tile[aria-pressed=true] .tx{padding-right:28px}
 .tile[aria-pressed=true]::after{content:'✓';position:absolute;top:50%;right:8px;transform:translateY(-50%);width:24px;height:24px;line-height:24px;font-size:14px;text-align:center;border-radius:50%;background:var(--gold);color:white;font-weight:800;box-shadow:0 1px 4px #0003}
 /* Types de carton */
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .type{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left;padding:14px;border-radius:18px;border:3px solid #dfe5e0;background:white}
 .type:hover{background:white;border-color:#c7dadb}
 .type[aria-checked=true]{border-color:var(--gold);background:#fff8f3}
 .type .duo{display:flex;align-items:flex-end;justify-content:center;gap:10px}
 .type .duo div{flex:1;max-width:150px;min-width:0;text-align:center}
+.regles{margin:12px 0 0}
 .type .duo svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px #d9ded9,0 3px 8px #0002;background:white}
 .type .duo small{display:block;margin-top:5px;font-size:12px;color:#5c6660}
 .type .nom{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--teal);font-size:16px;line-height:1.25}
@@ -115,6 +116,9 @@ h3.t{font-size:16px;margin:0}
 .jauge{position:absolute;left:0;top:-4px;height:4px;width:0;background:var(--gold);transition:width .2s}
 .erreur{background:#fdecea;border:1px solid #f1b7ae;border-radius:14px;padding:14px 16px;line-height:1.5}
 footer{padding:4px 6px}
+@media (max-width:1080px){
+  .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:820px){
   .types{grid-template-columns:1fr}
   .type .duo div{max-width:170px}
@@ -149,8 +153,9 @@ footer{padding:4px 6px}
 
   <section class="card" aria-labelledby="h2">
     <h2 id="h2"><span class="no">2</span>Le type de carton</h2>
-    <p class="small raide">Les mêmes images, trois façons de jouer. Chaque carton mesure 63,5 mm de côté.</p>
+    <p class="small raide">Les mêmes images, quatre façons de jouer. Les cartons carrés mesurent 63,5 mm de côté; la carte à collectionner, 63,5 × 88,5 mm.</p>
     <div class="types" id="types" role="radiogroup" aria-labelledby="h2"></div>
+    <p class="small regles">Pour jouer avec les cartes à collectionner : <a href="docs/Meshkanau_Jouer-avec-les-cartes_3-jeux.pdf" target="_blank" rel="noopener">les règles de trois jeux simples (PDF, 2 pages)</a>.</p>
   </section>
 
   <section class="card" aria-labelledby="h3">
@@ -177,6 +182,7 @@ footer{padding:4px 6px}
         <li><b>Recto verso</b> : retourne sur le bord long. Le dos de chaque carton tombe alors derrière son image.</li>
         <li><b>Coupe</b> : suis les lignes grises du recto. La couleur du dos dépasse un peu, exprès, pour pardonner un léger décalage.</li>
         <li><b>Rangement</b> : le numéro au bas de chaque carton, de 1 à 800 et plus, sert à reclasser les cartons dans la boîte.</li>
+        <li><b>Cartes à collectionner</b> : 9 cartes par feuille. Coupe d’un repère à l’autre, dans les marges; le trait de 50 mm est dans la marge de droite. Le code QR de chaque carte ouvre la fiche du mot dans le jeu, pour l’entendre.</li>
       </ol>
     </div>
     <div>
@@ -201,7 +207,8 @@ footer{padding:4px 6px}
 <script src="js/cartes-numeros.js?v=20261227cartes"></script>
 <script src="js/vendor/pdf-lib.min.js?v=1.17.1"></script>
 <script src="js/vendor/fontkit.umd.min.js?v=1.1.1"></script>
-<script src="js/cartes.js?v=20261227cartes"></script>
+<script src="js/qrcode.js?v=20261125l"></script>
+<script src="js/cartes.js?v=20261227collection"></script>
 <script>
 /* Page des cartons à imprimer : les choix (thématiques, type, options) sont gardés dans l'adresse,
    pour retrouver ou partager un réglage :  cartes.html?t=corps,famille&type=1&double=1&recto=1  (t=tout : toutes). */
@@ -211,7 +218,7 @@ footer{padding:4px 6px}
   let L;
   try { L = await Cartes.init(); }
   catch (e) { $('themes').innerHTML = ''; $('erreur').hidden = false; $('erreur').textContent = 'Les mots du jeu n’ont pas pu être lus. Vérifie la connexion, puis recharge la page.'; console.error(e); return; }
-  const E = { sel: new Set(), type: [1, 2, 3].includes(+q.get('type')) ? +q.get('type') : 1, double: q.get('double') === '1', recto: q.get('recto') === '1', vis: 2 };
+  const E = { sel: new Set(), type: [1, 2, 3, 4].includes(+q.get('type')) ? +q.get('type') : 1, double: q.get('double') === '1', recto: q.get('recto') === '1', vis: 2 };
   const t0 = q.get('t') || '';
   (t0 === 'tout' ? L.map(t => t.id) : t0.split(',')).forEach(id => { if (L.some(t => t.id === id)) E.sel.add(id); });
   const config = () => ({ themes: L.filter(t => E.sel.has(t.id)).map(t => t.id), type: E.type, double: E.double, rectoSeul: E.recto, auteur: q.get('auteur') || '' });
@@ -226,14 +233,14 @@ footer{padding:4px 6px}
   $('bRien').onclick = () => { E.sel.clear(); E.vis = 2; maj(); };
   /* 2. Types : un carton d'exemple, recto et verso, dessiné par le même générateur que le PDF */
   $('types').addEventListener('click', e => { const b = e.target.closest('.type'); if (!b) return; E.type = +b.dataset.type; maj(); });
-  $('types').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); E.type = (E.type - 1 + d + 3) % 3 + 1; maj(); $('types').querySelector('[aria-checked=true]').focus(); });
+  $('types').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); E.type = (E.type - 1 + d + 4) % 4 + 1; maj(); $('types').querySelector('[aria-checked=true]').focus(); });
   let exId = '';
   async function types() {
     const t = L.find(t => E.sel.has(t.id)) || L.find(t => t.id === 'animaux') || L[0];
     const w = t.mots.find(w => w.src && w.genre) || t.mots[0];
     if (exId !== w.id) {
       await Cartes.images([w]); exId = w.id;
-      $('types').innerHTML = [1, 2, 3].map(n => { const T = Cartes.TYPES[n]; return `<button type="button" class="type" role="radio" data-type="${n}" aria-checked="false"><span class="duo"><div>${Cartes.svgCarton(n, t, w, 0)}<small>Recto</small></div><div>${Cartes.svgCarton(n, t, w, 1)}<small>Verso</small></div></span><span class="txt"><span class="nom"><span class="puce"></span>${esc(T.titre)}</span><p>${esc(T.aide)}</p></span></button>`; }).join('');
+      $('types').innerHTML = [1, 2, 3, 4].map(n => { const T = Cartes.TYPES[n]; return `<button type="button" class="type" role="radio" data-type="${n}" aria-checked="false"><span class="duo"><div>${Cartes.svgCarton(n, t, w, 0)}<small>Recto</small></div><div>${Cartes.svgCarton(n, t, w, 1)}<small>Verso</small></div></span><span class="txt"><span class="nom"><span class="puce"></span>${esc(T.titre)}</span><p>${esc(T.aide)}</p></span></button>`; }).join('');
     }
     $('types').querySelectorAll('.type').forEach(b => { const on = +b.dataset.type === E.type; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
   }
@@ -252,7 +259,7 @@ footer{padding:4px 6px}
     if (moi !== jeton) return;
     $('apInfo').textContent = F.length > vis.length ? 'Voici les ' + vis.length + ' premières feuilles sur ' + F.length + ', telles qu’elles seront imprimées.' : (F.length > 1 ? 'Voici les ' + F.length + ' feuilles' : 'Voici la feuille') + ', telle' + (F.length > 1 ? 's' : '') + ' qu’elle' + (F.length > 1 ? 's seront imprimées.' : ' sera imprimée.');
     A.innerHTML = vis.map(f => { const a = f.ws[0].num, b = f.ws[f.ws.length - 1].num;
-      return `<figure class="feuille"><figcaption>Feuille ${f.no} de ${f.de} <span>· ${esc(f.t.name)} · carton${a === b ? ' ' + a : 's ' + a + ' à ' + b}</span></figcaption><div class="pages${c.rectoSeul ? ' seul' : ''}"><div class="pg"><small>Recto</small>${Cartes.svgPage(c, f, 0)}</div>${c.rectoSeul ? '' : `<div class="pg"><small>Verso</small>${Cartes.svgPage(c, f, 1)}</div>`}</div></figure>`; }).join('')
+      return `<figure class="feuille"><figcaption>Feuille ${f.no} de ${f.de} <span>· ${esc(f.t.name)} · ${Cartes.TYPES[c.type].carte ? 'carte' : 'carton'}${a === b ? ' ' + a : 's ' + a + ' à ' + b}</span></figcaption><div class="pages${c.rectoSeul ? ' seul' : ''}"><div class="pg"><small>Recto</small>${Cartes.svgPage(c, f, 0)}</div>${c.rectoSeul ? '' : `<div class="pg"><small>Verso</small>${Cartes.svgPage(c, f, 1)}</div>`}</div></figure>`; }).join('')
       + (F.length > vis.length ? `<div class="plus"><button type="button" id="bPlus">Afficher ${Math.min(6, F.length - vis.length) > 1 ? 'les ' + Math.min(6, F.length - vis.length) + ' feuilles suivantes' : 'la feuille suivante'}</button></div>` : '');
     const p = $('bPlus'); if (p) p.onclick = () => { p.disabled = true; p.textContent = 'Préparation…'; E.vis += 6; apercu(); };
   }
@@ -260,10 +267,10 @@ footer{padding:4px 6px}
   /* Résumé, adresse et boutons */
   let pret = null;   // dernier PDF produit, tant que les choix ne changent pas
   function maj() {
-    const c = config(), F = Cartes.feuilles(c), n = F.reduce((s, f) => s + f.ws.length, 0), T = Cartes.TYPES[c.type];
+    const c = config(), F = Cartes.feuilles(c), n = F.reduce((s, f) => s + f.ws.length, 0), T = Cartes.TYPES[c.type], mot = T.carte ? 'carte' : 'carton';
     document.querySelectorAll('.tile').forEach(b => b.setAttribute('aria-pressed', E.sel.has(b.dataset.t)));
     $('oDouble').setAttribute('aria-checked', E.double); $('oRecto').setAttribute('aria-checked', E.recto);
-    $('rTitre').textContent = n ? pl(n, 'carton') + ' · ' + pl(F.length, 'feuille') + (c.rectoSeul ? '' : ' recto verso') : 'Aucune thématique choisie';
+    $('rTitre').textContent = n ? pl(n, mot) + ' · ' + pl(F.length, 'feuille') + (c.rectoSeul ? '' : ' recto verso') : 'Aucune thématique choisie';
     $('rDetail').textContent = n ? T.court + ' · ' + (c.themes.length === L.length ? 'toutes les thématiques' : c.themes.length > 2 ? c.themes.length + ' thématiques' : c.themes.map(id => L.find(t => t.id === id).name).join(' et ')) : 'Choisis une thématique pour voir tes cartons.';
     $('bPdf').disabled = $('bOuvrir').disabled = !n; $('bPdf').textContent = 'Télécharger le PDF';
     const u = new URLSearchParams();
@@ -272,7 +279,7 @@ footer{padding:4px 6px}
     try { history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString().replace(/%2C/g, ',') : '')); } catch (e) { /* page intégrée ailleurs : l'adresse ne change pas */ }
     pret = null; types(); apercu();
   }
-  const nomFichier = c => 'Meshkanau_Boite-' + c.type + '_' + (c.themes.length === L.length ? 'complete' : c.themes.length > 2 ? c.themes.length + '-thematiques' : c.themes.join('-')) + (c.double ? '_en-double' : '') + (c.rectoSeul ? '_recto' : '') + '.pdf';
+  const nomFichier = c => 'Meshkanau_' + (Cartes.TYPES[c.type].carte ? 'Cartes-a-collectionner' : 'Boite-' + c.type) + '_' + (c.themes.length === L.length ? 'complete' : c.themes.length > 2 ? c.themes.length + '-thematiques' : c.themes.join('-')) + (c.double ? '_en-double' : '') + (c.rectoSeul ? '_recto' : '') + '.pdf';
   async function produire() {
     const c = config(), cle = JSON.stringify(c);
     if (pret && pret.cle === cle) return pret;

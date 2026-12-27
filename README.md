@@ -168,7 +168,7 @@ Pour les jeux, un bloc « Jeux · Jouer avec la langue » (affiché seulement si
 La page [`cartes.html`](https://onirix42.github.io/meshkanau/cartes.html) prépare des cartons carrés à découper, comme ceux d'un jeu de mémoire : 12 cartons de 63,5 mm par feuille Lettre, à imprimer recto verso (retourner sur le bord long, à 100 %). L'enseignant ou le parent choisit :
 
 - les **thématiques** (29, soit 797 cartons en tout; une feuille ne mélange jamais deux thématiques);
-- le **type de carton** : 1. image et fiche (au verso : le mot, son genre, la traduction, le pluriel, le nom scientifique); 2. image et dos Meshkanau (jeu de mémoire, jeux à l'oral); 3. image, mot et dos Meshkanau;
+- le **type de carton** : 1. image et fiche (au verso : le mot, son genre, la traduction, le pluriel, le nom scientifique); 2. image et dos Meshkanau (jeu de mémoire, jeux à l'oral); 3. image, mot et dos Meshkanau; 4. carte à collectionner (voir plus bas);
 - les **options** : chaque carton en double (paires du jeu de mémoire), recto seulement.
 
 Les feuilles s'affichent à l'écran avant l'impression, puis le PDF est créé dans le navigateur, sans serveur. Le réglage tient dans l'adresse, par exemple `cartes.html?t=corps,famille&type=1&double=1` (`t=tout` pour tout choisir, `recto=1` pour le recto seulement).
@@ -176,6 +176,8 @@ Les feuilles s'affichent à l'écran avant l'impression, puis le PDF est créé 
 Chaque carton porte un numéro, de 1 à 797, pour le rangement. Ces numéros sont fixés une fois pour toutes dans `js/cartes-numeros.js` : `node outils/cartes-numeros.js` ajoute les nouveaux mots à la suite sans jamais changer un numéro déjà imprimé. Repères de genre : rond vert pour un nom animé (NA), carré brun pour un nom inanimé (NI), losange bleu pour un autre mot (verbe, pronom, particule, expression).
 
 Les mots, les genres, les pluriels et les images sont lus directement dans le jeu (`index.html`, `js/pluriel.js`, `js/tanite.js`) : une correction faite dans le jeu se retrouve dans les cartons. La mise en page (`js/cartes.js`) est décrite une seule fois et sert à l'aperçu comme au PDF. Deux différences avec le jeu : les parties du corps utilisent les illustrations en haute définition de `img/corps_carte/`, et les jours et les mois sont dessinés pour le carton (une semaine ou une année, avec le jour ou le mois en doré). Les mots sans image (les chiffres) affichent leur étiquette en grand.
+
+**Cartes à collectionner (type 4).** Une carte plus haute, de 63,5 × 88,5 mm, 9 par feuille Lettre, au dos Meshkanau. Le recto porte la thématique et le rang de la carte dans sa thématique (« N° 6 de 22 »), le repère de genre, l'image, le mot, la traduction, le pluriel, le nom scientifique en italique et le numéro de carton. Un code QR ouvre la fiche du mot dans le jeu (`index.html#mot=426`), pour l'entendre. Le cadre prend la couleur du genre et déborde de 1,5 mm autour de la grille; la coupe se fait d'un repère à l'autre, dans les marges. Exemple : `cartes.html?t=animaux&type=4`. Les règles de trois jeux simples (« Le mot appelé », « La carte disparue », « Animé ou inanimé ? ») sont dans [`docs/Meshkanau_Jouer-avec-les-cartes_3-jeux.pdf`](docs/Meshkanau_Jouer-avec-les-cartes_3-jeux.pdf), en lien sous les types de carton.
 
 ## Thématiques
 
