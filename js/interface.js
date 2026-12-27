@@ -93,6 +93,11 @@ const Interface = (() => {
       void m.offsetWidth;
       m.classList.remove('mfit');
     });
+    /* Dans l'encart des verbes, les trois formes gardent la même taille : celle de la plus longue. */
+    document.querySelectorAll('#panel .vbtab').forEach(t => {
+      const bs = [...t.querySelectorAll('.mword')], fs = bs.map(x => parseFloat(getComputedStyle(x).fontSize)), f = Math.min(...fs);
+      if (fs.some(x => x > f)) bs.forEach(x => { x.style.fontSize = f + 'px'; });
+    });
   }
 
   function init() {

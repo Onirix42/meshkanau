@@ -60,7 +60,7 @@ Genre donné par le dictionnaire innu-aimun.ca. Ces 21 objets animés s’ajoute
 | Les sports et les jeux | Tuan | Une balle, un ballon | NA | non | à valider |
 | Les sports et les jeux | Kapapamashkuaitsheu-tuan | Une rondelle de hockey | NA | non | à valider |
 | Les sports et les jeux | Utatinakanashkusham | Un ski | NA | non | à valider |
-| Les sports et les jeux | Pakashimu-anakapeshakan | Un maillot de bain | NA | oui | à valider |
+| Les vêtements | Pakashimu-anakapeshakan | Un maillot de bain | NA | oui | à valider |
 | Les sports et les jeux | Teuepitshikan | Une toupie | NA | non | à valider |
 | Au campement | Anapi | Un filet de pêche | NA | non | à valider |
 | Au campement | Atshapi | Un arc | NA | oui | à valider |

@@ -363,7 +363,7 @@ const Possessif = (() => {
     $('drawingHelp').textContent = sans('consignes') ? '' : 'Regarde à qui appartient la chose. Dis le mot à voix haute, puis touche « Vérifier ».';
     $('drawing').innerHTML = `<div class="jset psq">${tete('🎙️ À toi de dire')}<div class="psduo">${persCard(p, { qui: true })}<img class="psimg" src="${imgDe(m)}" alt=""></div>
       <h3 class="psask">${esc(P.scene)} ${frOn() ? `Dis « ${esc(m.fr[iP(p)].toLowerCase())} » en innu-aimun.` : 'Dis le mot à voix haute.'}</h3>
-      <p id="psverif"><button class="primary" onclick="Possessif.direVoir()">✔️ Vérifier</button></p>
+      <p id="psverif"><button class="primary" onclick="Possessif.direVoir()">✓ Vérifier</button></p>
       <div id="psfb" class="feedback" role="status" aria-live="polite">${ORAL() ? 'Pense au début du mot : Niń, Tshiń ou Uiń ?' : 'Pense au début du mot : ni-, tshi- ou u- ?'}</div>
       <p id="psauto" class="jacts" hidden><button class="primary" onclick="Possessif.direAuto(true)">👍 Je l’ai bien dit</button><button onclick="Possessif.direAuto(false)">🔁 À revoir</button></p></div>`;
     $('panel').innerHTML = '';

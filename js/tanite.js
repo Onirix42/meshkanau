@@ -223,7 +223,7 @@ const Tanite = (() => {
         <div class="tadepart" id="taDepart">${Q.pos ? '' : `<img class="tadrag" id="taDrag" src="${FILLE.src}" alt="La fillette : glisse-la dans l’image" draggable="false">`}</div>
         <div class="tazone" id="taZone">${scn([...D.d, ...fille.map(c => Object.assign({}, c, { cls: 'pose' }))], { id: 'taStage', label: 'Le décor' })}</div>
       </div>
-      <p class="jacts"><button id="taverif" class="primary" ${Q.pos && !Q.rep ? '' : 'disabled'} onclick="Tanite.verifier()">✔️ Vérifier</button>${btnSuivant('Mot suivant')}</p>
+      <p class="jacts"><button id="taverif" class="primary" ${Q.pos && !Q.rep ? '' : 'disabled'} onclick="Tanite.verifier()">✓ Vérifier</button>${btnSuivant('Mot suivant')}</p>
       <div id="tafb" class="feedback" role="status" aria-live="polite">${Q.msg || 'Où va la fillette ?'}</div></div>`;
     $('panel').innerHTML = '';
     if (Q.rep) { const n = $('tanext'); if (n) n.hidden = false; const v = $('taverif'); if (v) v.hidden = true; }
@@ -329,7 +329,7 @@ const Tanite = (() => {
       <div class="tamots" role="group" aria-label="Choisis le ${oral ? 'son' : 'mot'}">${Q.ord.map((x, i) => oral
         ? `<button type="button" data-id="${x}" aria-pressed="${Q.choix === x}" onclick="Tanite.motSon('${x}')">🔊 Son ${i + 1}<small id="taM${i}" hidden lang="moe">${esc(M[x].innu)}</small></button>`
         : `<button type="button" data-id="${x}" lang="moe" onclick="Tanite.motRep('${x}')">${esc(cap(M[x].innu))}</button>`).join('')}</div>
-      ${oral ? `<p class="jacts"><button id="taverif" class="primary" ${Q.choix && !Q.rep ? '' : 'disabled'} onclick="Tanite.motRep(null)">✔️ Vérifier</button></p>` : ''}
+      ${oral ? `<p class="jacts"><button id="taverif" class="primary" ${Q.choix && !Q.rep ? '' : 'disabled'} onclick="Tanite.motRep(null)">✓ Vérifier</button></p>` : ''}
       <div id="tafb" class="feedback" role="status" aria-live="polite">Quel mot va avec l’image ?</div><p>${btnSuivant('Image suivante')}</p></div>`;
     $('panel').innerHTML = '';
   }

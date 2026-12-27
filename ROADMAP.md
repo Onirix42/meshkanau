@@ -150,6 +150,25 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [ ] Plus tard : réglages enregistrés dans `classe.html` (favoris de l'enseignant).
 - [ ] Proposer aux techniciens l'Accès guidé de l'iPad pour garder l'élève dans Safari.
 
+### Mode Classe, version 2 (branche `classe-v2`, 26 décembre 2026)
+
+- [x] Page réordonnée pour les enseignants : le mode de jeu, puis les thématiques, puis
+      les activités offertes sous les thématiques choisies. Les options avancées sont
+      repliées. Même format d'adresse et de code QR : les anciens liens restent valables.
+- [ ] Essai par Hubert Lessart et les enseignants au retour de janvier 2027.
+
+### Défis et activités : interface revue (branche `defis-ui`, 26 décembre 2026)
+
+- [x] Glisser-déposer partagé (`js/glisser.js`) pour les défis où l'on place, trie ou
+      range; toucher reste toujours possible. Sur téléphone, le glisser est désactivé
+      là où la page doit défiler.
+- [x] « Grand écran (TBI) » : agrandissement automatique sur les écrans larges, avec un
+      interrupteur dans Réglages.
+- [x] Cibles tactiles d'au moins 44 px, tailles de texte minimales, mots longs ajustés
+      à la ligne, consignes « Glisse ou touche… » harmonisées.
+- [ ] Essai sur de vrais appareils (iPad, téléphone, TBI) : les tests ont été faits dans
+      un navigateur simulé.
+
 ### « Derrière le mot » (directement dans `main`, 24 novembre 2026)
 Volet facultatif des fiches : un petit dessin au trait et une courte explication
 sur la provenance du mot. Il enrichit la fiche sans nuire au jeu.
@@ -471,14 +490,22 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 
 ## Phase 5 — Verbes, mots de liaison et phrases
 
+- [x] Corrections du 26 déc. 2026 : Netupiss (autobus) passe de L'école aux moyens de
+      transport, à côté de Katshishkutamatsheutapan, affiché « Autobus scolaire »; le
+      maillot de bain passe des sports aux vêtements, avec un modèle pour homme et un
+      modèle pour femme (même mot).
 - [x] Tuile « Les premiers verbes » dans « Comprendre la langue » (branche
       `cahier-virginie-2`, 26 déc. 2026, `js/verbes.js`) : 80 verbes du cahier et du
       dictionnaire en neuf illustrations, à la forme du dictionnaire (« il ou elle… »).
   - [x] Dix verbes avec leurs formes Niń, Tshiń et Uiń, copiées du conjugueur
         verbe.innu-aimun.ca. Aucune forme n'est générée par le jeu.
+  - [x] Encart Niń, Tshiń, Uiń pour les 78 verbes illustrés qui se disent d'une personne
+        (26 déc. 2026) : 12 copiés du conjugueur, 66 construits sur le verbe modèle de
+        même classe et de même type de radical (type lu dans le dictionnaire), tous à
+        valider. Les défis de la tuile tirent dans les 78 verbes.
   - [x] Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (écrit) et
         🎭 Mime l'action (oral et écrit). 🧑‍🍳 Qui fait quoi ? dans Les métiers.
-  - [ ] Faire valider les 80 verbes, les trente formes et les huit liens métier-verbe :
+  - [ ] Faire valider les 80 verbes, les formes des 78 verbes et les huit liens métier-verbe :
         `docs/verbes-validation.md`.
   - [ ] Enregistrer à Uashat les formes conjuguées (le conjugueur n'a que l'Ouest et l'Est).
   - [ ] Décider du sort de cinq verbes du cahier gardés au lexique seulement.

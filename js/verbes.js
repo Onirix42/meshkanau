@@ -7,12 +7,21 @@
    scènes vb1 à vb9 : Explorer, Trouver le repère et Choisir le mot marchent comme
    dans les autres thématiques.
 
-   AUCUNE FORME N'EST GÉNÉRÉE AUTOMATIQUEMENT. Les formes Niń / Tshiń / Uiń des dix
-   verbes de la première illustration (vb1) sont copiées du conjugueur
-   verbe.innu-aimun.ca (verbes VAI, indépendant indicatif présent), avec son
-   découpage préfixe | radical | suffixe. Statut : à valider à Uashat
-   (docs/verbes-validation.md). Le conjugueur n'offre pas d'enregistrement du
-   dialecte central : ces formes n'ont donc pas de son dans le jeu.
+   AUCUNE FORME N'EST GÉNÉRÉE PAR LE JEU : toutes sont écrites dans VERBES_CONJ.
+   - Illustration vb1 (10 verbes), plus Nipau et Ashtueimᵘ : formes Niń / Tshiń / Uiń
+     copiées du conjugueur verbe.innu-aimun.ca (indépendant indicatif présent), avec
+     son découpage préfixe | radical | suffixe.
+   - Illustrations vb2 à vb9 (66 autres verbes) : formes construites une à une sur le
+     verbe modèle du conjugueur qui a la même classe (VAI, VTI, VTA) et le même type de
+     radical. Le type de radical de chaque verbe est lu dans le dictionnaire
+     innu-aimun.ca (« rad : »). Préfixes du conjugueur : ni-, tshi- devant une
+     consonne; nit-, tshit- devant a, e, i; n-, tsh- devant u. Verbes VTA : « je le… »,
+     « tu le… », « il ou elle le… ». La règle a été vérifiée sur les 41 verbes modèles
+     du conjugueur (build : aucun écart).
+   - Uteu et Pikutin (VII, « ça bout », « c'est brisé ») n'ont pas de formes Niń / Tshiń.
+   Statut de toutes les formes : à valider à Uashat (docs/verbes-validation.md). Le
+   conjugueur n'offre pas d'enregistrement du dialecte central : ces formes n'ont
+   donc pas de son dans le jeu.
 
    Défis (theme 'verbes')
    - 👆 Qui le fait ? (vbqui) : on lit la forme, on montre Niń, Tshiń ou Uiń. Écrit.
@@ -45,7 +54,78 @@ const VERBES_CONJ = {
   vb_shikatshu: { f: ['ni|shikatshi|n', 'tshi|shikatshi|n', '|shikatsh|u'], fr: ['J’ai froid', 'Tu as froid', 'Il ou elle a froid'] },
   vb_tshishishu: { f: ['ni|tshishishu|n', 'tshi|tshishishu|n', '|tshishish|u'], fr: ['J’ai chaud', 'Tu as chaud', 'Il ou elle a chaud'] },
   vb_puamu: { f: ['ni|puamu|n', 'tshi|puamu|n', '|puam|u'], fr: ['Je rêve', 'Tu rêves', 'Il ou elle rêve'] },
-  vb_natau: { f: ['ni|natau|n', 'tshi|natau|n', '|nata|u'], fr: ['Je chasse', 'Tu chasses', 'Il ou elle chasse'] }
+  vb_natau: { f: ['ni|natau|n', 'tshi|natau|n', '|nata|u'], fr: ['Je chasse', 'Tu chasses', 'Il ou elle chasse'] },
+  /* Illustrations vb2 à vb9 (26 déc. 2026). r : type de radical lu dans le dictionnaire (« rad : »).
+     mod : verbe modèle du conjugueur, de même classe et de même type de radical, sur lequel la
+     forme est construite. c : 1 quand le verbe est lui-même un modèle du conjugueur (forme copiée). */
+  vb_nipau: { f: ['ni|nipa|n', 'tshi|nipa|n', '|nipa|u'], fr: ['Je dors', 'Tu dors', 'Il ou elle dort'], r: 'a long', c: 1 },
+  vb_apishikushu: { f: ['nit|apishikushi|n', 'tshit|apishikushi|n', '|apishikush|u'], fr: ['Je me réveille', 'Tu te réveilles', 'Il ou elle se réveille'], r: 'i bref', mod: 'akushu' },
+  vb_tshishuashpishu: { f: ['ni|tshishuashpishu|n', 'tshi|tshishuashpishu|n', '|tshishuashpish|u'], fr: ['Je m’habille', 'Tu t’habilles', 'Il ou elle s’habille'], r: 'u bref', mod: 'tshishishu' },
+  vb_tshishtapunitishu: { f: ['ni|tshishtapunitishu|n', 'tshi|tshishtapunitishu|n', '|tshishtapunitish|u'], fr: ['Je me lave', 'Tu te laves', 'Il ou elle se lave'], r: 'u bref', mod: 'tshishishu' },
+  vb_mitshishu: { f: ['ni|mitshishu|n', 'tshi|mitshishu|n', '|mitshish|u'], fr: ['Je mange', 'Tu manges', 'Il ou elle mange'], r: 'u bref', mod: 'tshishishu' },
+  vb_piminueu: { f: ['ni|piminue|n', 'tshi|piminue|n', '|piminue|u'], fr: ['Je cuisine', 'Tu cuisines', 'Il ou elle cuisine'], r: 'e long', mod: 'atusseu' },
+  vb_apu: { f: ['nit|api|n', 'tshit|api|n', '|ap|u'], fr: ['Je suis assis', 'Tu es assis', 'Il ou elle est assis'], r: 'i bref', mod: 'akushu' },
+  vb_uapanitshakumau: { f: ['n|uapanitshakuma|n', 'tsh|uapanitshakuma|n', '|uapanitshakuma|u'], fr: ['Je me regarde dans le miroir', 'Tu te regardes dans le miroir', 'Il ou elle se regarde dans le miroir'], r: 'a long', mod: 'nipau' },
+  vb_nauetshinashu: { f: ['ni|nauetshinashu|n', 'tshi|nauetshinashu|n', '|nauetshinash|u'], fr: ['Je plie du linge pour le ranger', 'Tu plies du linge pour le ranger', 'Il ou elle plie du linge pour le ranger'], r: 'u bref', mod: 'tshishishu' },
+  vb_mitshimashu: { f: ['ni|mitshimashu|n', 'tshi|mitshimashu|n', '|mitshimash|u'], fr: ['Je fais mon épicerie', 'Tu fais ton épicerie', 'Il ou elle fait son épicerie'], r: 'u bref', mod: 'tshishishu' },
+  vb_tshishaitsheu: { f: ['ni|tshishaitshe|n', 'tshi|tshishaitshe|n', '|tshishaitshe|u'], fr: ['Je passe le balai', 'Tu passes le balai', 'Il ou elle passe le balai'], r: 'e long', mod: 'atusseu' },
+  vb_aiamiau: { f: ['nit|aiamia|n', 'tshit|aiamia|n', '|aiamia|u'], fr: ['Je prie', 'Tu pries', 'Il ou elle prie'], r: 'a long', mod: 'nipau' },
+  vb_kuashkutu: { f: ['ni|kuashkuti|n', 'tshi|kuashkuti|n', '|kuashkut|u'], fr: ['Je saute', 'Tu sautes', 'Il ou elle saute'], r: 'i bref', mod: 'mishishtu' },
+  vb_uitshauiu: { f: ['n|uitshaui|n', 'tsh|uitshaui|n', '|uitshaui|u'], fr: ['Je cours', 'Tu cours', 'Il ou elle court'], r: 'i long', mod: 'ueńutishiu' },
+  vb_pakashimu: { f: ['ni|pakashimu|n', 'tshi|pakashimu|n', '|pakashim|u'], fr: ['Je me baigne, je nage', 'Tu te baignes, tu nages', 'Il ou elle se baigne, nage'], r: 'u bref', mod: 'nikamu' },
+  vb_shushukueu: { f: ['ni|shushukue|n', 'tshi|shushukue|n', '|shushukue|u'], fr: ['Je glisse sur une pente', 'Tu glisses sur une pente', 'Il ou elle glisse sur une pente'], r: 'e long', mod: 'atusseu' },
+  vb_pimishkau: { f: ['ni|pimishka|n', 'tshi|pimishka|n', '|pimishka|u'], fr: ['J’avironne, je me déplace en canot', 'Tu avironnes, tu te déplaces en canot', 'Il ou elle avironne, se déplace en canot'], r: 'a long', mod: 'nipau' },
+  vb_tashkamuteu: { f: ['ni|tashkamute|n', 'tshi|tashkamute|n', '|tashkamute|u'], fr: ['Je traverse à pied', 'Tu traverses à pied', 'Il ou elle traverse à pied'], r: 'e long', mod: 'atusseu' },
+  vb_tshiueuiu: { f: ['ni|tshiueui|n', 'tshi|tshiueui|n', '|tshiueui|u'], fr: ['Je me retourne sur moi-même', 'Tu te retournes sur toi-même', 'Il ou elle se retourne sur lui-même'], r: 'i long', mod: 'ueńutishiu' },
+  vb_mutshitshipanu: { f: ['ni|mutshitshipan|', 'tshi|mutshitshipan|', '|mutshitshipan|u'], fr: ['Je tombe la tête la première', 'Tu tombes la tête la première', 'Il ou elle tombe la tête la première'], r: 'n/ń', mod: 'tshiuepańu' },
+  vb_kusseu: { f: ['ni|kusse|n', 'tshi|kusse|n', '|kusse|u'], fr: ['Je pêche à la ligne', 'Tu pêches à la ligne', 'Il ou elle pêche à la ligne'], r: 'e long', mod: 'atusseu' },
+  vb_akushiu: { f: ['nit|akushi|n', 'tshit|akushi|n', '|akushi|u'], fr: ['Je monte, je grimpe', 'Tu montes, tu grimpes', 'Il ou elle monte, grimpe'], r: 'i long', mod: 'ueńutishiu', note: 'Nitakushin s’écrit aussi comme « je suis malade » (akushu) et « j’arrive » (takushinu) : c’est la phrase qui dit lequel.' },
+  vb_nitapakushiu: { f: ['ni|nitapakushi|n', 'tshi|nitapakushi|n', '|nitapakushi|u'], fr: ['Je descends l’escalier', 'Tu descends l’escalier', 'Il ou elle descend l’escalier'], r: 'i long', mod: 'ueńutishiu' },
+  vb_amatshueu: { f: ['nit|amatshue|n', 'tshit|amatshue|n', '|amatshue|u'], fr: ['Je monte la côte', 'Tu montes la côte', 'Il ou elle monte la côte'], r: 'e long', mod: 'atusseu' },
+  vb_pinashueu: { f: ['ni|pinashue|n', 'tshi|pinashue|n', '|pinashue|u'], fr: ['Je descends la côte', 'Tu descends la côte', 'Il ou elle descend la côte'], r: 'e long', mod: 'atusseu' },
+  vb_pitutsheu: { f: ['ni|pitutshe|n', 'tshi|pitutshe|n', '|pitutshe|u'], fr: ['J’entre', 'Tu entres', 'Il ou elle entre'], r: 'e long', mod: 'atusseu' },
+  vb_unuiu: { f: ['n|unui|n', 'tsh|unui|n', '|unui|u'], fr: ['Je sors', 'Tu sors', 'Il ou elle sort'], r: 'i long', mod: 'ueńutishiu' },
+  vb_mashinaitsheu: { f: ['ni|mashinaitshe|n', 'tshi|mashinaitshe|n', '|mashinaitshe|u'], fr: ['J’écris', 'Tu écris', 'Il ou elle écrit'], r: 'e long', mod: 'atusseu' },
+  vb_itashinaitsheu: { f: ['nit|itashinaitshe|n', 'tshit|itashinaitshe|n', '|itashinaitshe|u'], fr: ['Je dessine', 'Tu dessines', 'Il ou elle dessine'], r: 'e long', mod: 'atusseu' },
+  vb_peshaitsheu: { f: ['ni|peshaitshe|n', 'tshi|peshaitshe|n', '|peshaitshe|u'], fr: ['Je peins, je colorie', 'Tu peins, tu colories', 'Il ou elle peint, colorie'], r: 'e long', mod: 'atusseu' },
+  vb_tshishkutamatishu: { f: ['ni|tshishkutamatishu|n', 'tshi|tshishkutamatishu|n', '|tshishkutamatish|u'], fr: ['J’étudie', 'Tu étudies', 'Il ou elle étudie'], r: 'u bref', mod: 'tshishishu' },
+  vb_tshishkutamatsheu: { f: ['ni|tshishkutamatshe|n', 'tshi|tshishkutamatshe|n', '|tshishkutamatshe|u'], fr: ['J’enseigne', 'Tu enseignes', 'Il ou elle enseigne'], r: 'e long', mod: 'atusseu' },
+  vb_atuaitsheu: { f: ['nit|atuaitshe|n', 'tshit|atuaitshe|n', '|atuaitshe|u'], fr: ['Je montre du doigt', 'Tu montres du doigt', 'Il ou elle montre du doigt'], r: 'e long', mod: 'atusseu' },
+  vb_tepueu: { f: ['ni|tepue|n', 'tshi|tepue|n', '|tepue|u'], fr: ['Je crie', 'Tu cries', 'Il ou elle crie'], r: 'e long', mod: 'atusseu' },
+  vb_metueu: { f: ['ni|metue|n', 'tshi|metue|n', '|metue|u'], fr: ['Je joue, je m’amuse', 'Tu joues, tu t’amuses', 'Il ou elle joue, s’amuse'], r: 'e long', mod: 'atusseu' },
+  vb_kanieu: { f: ['ni|kanieu|n', 'tshi|kanieu|n', '|kanie|u'], fr: ['Je gagne', 'Tu gagnes', 'Il ou elle gagne'], r: 'u long', mod: 'tshiueu' },
+  vb_tshimutu: { f: ['ni|tshimuti|n', 'tshi|tshimuti|n', '|tshimut|u'], fr: ['Je vole, je triche', 'Tu voles, tu triches', 'Il ou elle vole, triche'], r: 'i bref', mod: 'mishishtu' },
+  vb_shunashkuateimu: { f: ['ni|shunashkuatei|n', 'tshi|shunashkuatei|n', '|shunashkuatei|mᵘ'], fr: ['Je patine, je joue au hockey', 'Tu patines, tu joues au hockey', 'Il ou elle patine, joue au hockey'], r: 'ai/ei', mod: 'tshipaimᵘ' },
+  vb_assimataitsheu: { f: ['nit|assimataitshe|n', 'tshit|assimataitshe|n', '|assimataitshe|u'], fr: ['Je tricote', 'Tu tricotes', 'Il ou elle tricote'], r: 'e long', mod: 'atusseu' },
+  vb_mau: { f: ['ni|ma|n', 'tshi|ma|n', '|ma|u'], fr: ['Je pleure', 'Tu pleures', 'Il ou elle pleure'], r: 'a long', mod: 'nipau' },
+  vb_tshishuapu: { f: ['ni|tshishuapi|n', 'tshi|tshishuapi|n', '|tshishuap|u'], fr: ['Je suis fâché', 'Tu es fâché', 'Il ou elle est fâché'], r: 'i bref', mod: 'tshitimu' },
+  vb_ushtuenitamu: { f: ['n|ushtuenit|en', 'tsh|ushtuenit|en', '|ushtuenit|amᵘ'], fr: ['J’ai de la peine', 'Tu as de la peine', 'Il ou elle a de la peine'], r: 'consonne', mod: 'uapatamᵘ' },
+  vb_mashkatenitamu: { f: ['ni|mashkatenit|en', 'tshi|mashkatenit|en', '|mashkatenit|amᵘ'], fr: ['Je suis surpris', 'Tu es surpris', 'Il ou elle est surpris'], r: 'consonne', mod: 'tshitapatamᵘ' },
+  vb_mamitunenitamu: { f: ['ni|mamitunenit|en', 'tshi|mamitunenit|en', '|mamitunenit|amᵘ'], fr: ['Je pense, je réfléchis', 'Tu penses, tu réfléchis', 'Il ou elle pense, réfléchit'], r: 'consonne', mod: 'tshitapatamᵘ' },
+  vb_uitimushiutshenitamu: { f: ['n|uitimushiutshenit|en', 'tsh|uitimushiutshenit|en', '|uitimushiutshenit|amᵘ'], fr: ['Je me sens amoureux', 'Tu te sens amoureux', 'Il ou elle se sent amoureux'], r: 'consonne', mod: 'uapatamᵘ' },
+  vb_kushtatshikushu: { f: ['ni|kushtatshikushi|n', 'tshi|kushtatshikushi|n', '|kushtatshikush|u'], fr: ['Je fais un cauchemar', 'Tu fais un cauchemar', 'Il ou elle fait un cauchemar'], r: 'i bref', mod: 'akushu' },
+  vb_animu: { f: ['nit|animu|n', 'tshit|animu|n', '|anim|u'], fr: ['J’éternue', 'Tu éternues', 'Il ou elle éternue'], r: 'u bref', mod: 'nikamu' },
+  vb_shaniku: { f: ['ni|shaniku|n', 'tshi|shaniku|n', '|shanik|u'], fr: ['Je me mouche', 'Tu te mouches', 'Il ou elle se mouche'], r: 'u bref', mod: 'nikamu' },
+  vb_pakumu: { f: ['ni|pakumu|n', 'tshi|pakumu|n', '|pakum|u'], fr: ['Je vomis', 'Tu vomis', 'Il ou elle vomit'], r: 'u bref', mod: 'puamu' },
+  vb_nanamipanu: { f: ['ni|nanamipan|', 'tshi|nanamipan|', '|nanamipan|u'], fr: ['Je tremble', 'Tu trembles', 'Il ou elle tremble'], r: 'n/ń', mod: 'tshiuepańu' },
+  vb_tshishkuepanu: { f: ['ni|tshishkuepan|', 'tshi|tshishkuepan|', '|tshishkuepan|u'], fr: ['J’ai un étourdissement', 'Tu as un étourdissement', 'Il ou elle a un étourdissement'], r: 'n/ń', mod: 'tshiuepańu' },
+  vb_ushikuitishu: { f: ['n|ushikuitishu|n', 'tsh|ushikuitishu|n', '|ushikuitish|u'], fr: ['Je me blesse', 'Tu te blesses', 'Il ou elle se blesse'], r: 'u bref', mod: 'tshishishu' },
+  vb_uinatshikueu: { f: ['n|uinatshikue|n', 'tsh|uinatshikue|n', '|uinatshikue|u'], fr: ['J’ai la morve au nez', 'Tu as la morve au nez', 'Il ou elle a la morve au nez'], r: 'e long', mod: 'atusseu' },
+  vb_ashuapamaushu: { f: ['nit|ashuapamaushu|n', 'tshit|ashuapamaushu|n', '|ashuapamaush|u'], fr: ['Je suis enceinte', 'Tu es enceinte', 'Elle est enceinte'], r: 'u bref', mod: 'tshishishu' },
+  vb_uauitshieu: { f: ['n|uauitshi|au', 'tsh|uauitshi|au', '|uauitshi|eu'], fr: ['Je l’aide', 'Tu l’aides', 'Il ou elle l’aide'], r: 'i', mod: 'uitshieu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_shuenimeu: { f: ['ni|shuenim|au', 'tshi|shuenim|au', '|shuenim|eu'], fr: ['Je le chéris, je l’embrasse', 'Tu le chéris, tu l’embrasses', 'Il ou elle le chérit, l’embrasse'], r: 'm', mod: 'uapameu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_tapitsheimueu: { f: ['ni|tapitsheimu|au', 'tshi|tapitsheimu|au', '|tapitsheimu|eu'], fr: ['Je le peigne', 'Tu le peignes', 'Il ou elle le peigne'], r: 'u(a)', mod: 'petueu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_nashueu: { f: ['ni|nashu|au', 'tshi|nashu|au', '|nashu|eu'], fr: ['Je le poursuis', 'Tu le poursuis', 'Il ou elle le poursuit'], r: 'shu', mod: 'peshueu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_shiukapishtueu: { f: ['ni|shiukapishtu|au', 'tshi|shiukapishtu|au', '|shiukapishtu|eu'], fr: ['Je lui fais un clin d’œil', 'Tu lui fais un clin d’œil', 'Il ou elle lui fait un clin d’œil'], r: 'u(a)', mod: 'petueu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_nushanieu: { f: ['ni|nushani|au', 'tshi|nushani|au', '|nushani|eu'], fr: ['Je l’allaite', 'Tu l’allaites', 'Elle l’allaite'], r: 'i', mod: 'uitshieu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_pamitatshimaushu: { f: ['ni|pamitatshimaushu|n', 'tshi|pamitatshimaushu|n', '|pamitatshimaush|u'], fr: ['Je promène un enfant', 'Tu promènes un enfant', 'Il ou elle promène un enfant'], r: 'u bref', mod: 'tshishishu' },
+  vb_uakameu: { f: ['n|uakam|au', 'tsh|uakam|au', '|uakam|eu'], fr: ['Je l’agace', 'Tu l’agaces', 'Il ou elle l’agace'], r: 'm', mod: 'uapameu', note: 'Ce verbe se dit quand on fait l’action à quelqu’un : à lui ou à elle.' },
+  vb_shashkaimu: { f: ['ni|shashkai|n', 'tshi|shashkai|n', '|shashkai|mᵘ'], fr: ['J’allume', 'Tu allumes', 'Il ou elle allume'], r: 'ai/ei', mod: 'tashkaimᵘ' },
+  vb_ashtueimu: { f: ['nit|ashtuei|n', 'tshit|ashtuei|n', '|ashtuei|mᵘ'], fr: ['J’éteins', 'Tu éteins', 'Il ou elle éteint'], r: 'ai/ei', c: 1 },
+  vb_utshikutau: { f: ['n|utshikuta|n', 'tsh|utshikuta|n', '|utshikuta|u'], fr: ['Je fais couler quelque chose', 'Tu fais couler quelque chose', 'Il ou elle fait couler quelque chose'], r: 'a long', mod: 'apashtau' },
+  vb_pitshipimeu: { f: ['ni|pitshipime|n', 'tshi|pitshipime|n', '|pitshipime|u'], fr: ['Je mets de l’essence', 'Tu mets de l’essence', 'Il ou elle met de l’essence'], r: 'e long', mod: 'atusseu' },
+  vb_uepimitamu: { f: ['n|uepimit|en', 'tsh|uepimit|en', '|uepimit|amᵘ'], fr: ['Je lance quelque chose', 'Tu lances quelque chose', 'Il ou elle lance quelque chose'], r: 'consonne', mod: 'uapatamᵘ' },
+  vb_akunamu: { f: ['nit|akun|en', 'tshit|akun|en', '|akun|amᵘ'], fr: ['Je photographie', 'Tu photographies', 'Il ou elle photographie'], r: 'consonne', mod: 'tshiminamᵘ' }
 };
 
 /* Actions faciles à mimer en classe (🎭 Mime l'action) */
@@ -86,7 +166,7 @@ const Verbes = (() => {
     const P = POSS_PERS[p];
     return `<span class="pspers ${P.g}${opt.petit ? ' petit' : ''}"><img src="${P.img}" alt="" loading="lazy"><span class="pslab"><b lang="moe">${P.pron}</b><small>${P.fr}${opt.qui ? ' · ' + P.qui : ''}</small></span></span>`;
   }
-  const RAPPEL = 'Niń : le verbe commence par ni- (je). Tshiń : par tshi- (tu). Uiń : pas de préfixe (il ou elle). Devant une voyelle, on ajoute un t : nit-, tshit-.';
+  const RAPPEL = 'Niń : le verbe commence par ni- (je). Tshiń : par tshi- (tu). Uiń : pas de préfixe (il ou elle). Devant a, e ou i, on ajoute un t : nit-, tshit-. Devant u : n-, tsh-.';
 
   /* ======================= Préparation ======================= */
   const conjugues = () => Object.keys(VERBES_CONJ).map(findWord).filter(w => w && img(w));
@@ -175,7 +255,7 @@ const Verbes = (() => {
     aide('Regarde qui fait l’action. Dis le mot à voix haute, puis touche « Vérifier ».');
     $('drawing').innerHTML = `<div class="jset psq">${tete(NOMS.vbdire)}<div class="psduo">${persCard(p, { qui: true })}<img class="psimg" src="${img(w)}" alt=""></div>
       <h3 class="psask">${frOn() ? `Dis « ${esc(forme(id, p).fr.toLowerCase())} » en innu-aimun.` : 'Dis le mot à voix haute.'}</h3>
-      <p id="vbverif"><button class="primary" onclick="Verbes.direVoir()">✔️ Vérifier</button></p>
+      <p id="vbverif"><button class="primary" onclick="Verbes.direVoir()">✓ Vérifier</button></p>
       <div id="vbfb" class="feedback" role="status" aria-live="polite">Le verbe : <b lang="moe">${esc(w.innu)}</b>. Pense au début du mot : ni-, tshi- ou rien ?</div>
       <p id="vbauto" class="jacts" hidden><button class="primary" onclick="Verbes.auto(true)">👍 Je l’ai bien dit</button><button onclick="Verbes.auto(false)">🔁 À revoir</button></p></div>`;
     $('panel').innerHTML = '';
@@ -260,7 +340,7 @@ const Verbes = (() => {
     if (!w || ORAL()) return '';
     if (VERBES_CONJ[w.id]) {
       const c = VERBES_CONJ[w.id];
-      return `<div class="vbfiche"><p class="vbft">Niń, Tshiń, Uiń : qui le fait ?</p><table class="vbtab">${POSS_ORDRE.map(p => `<tr><th scope="row">${persCard(p, { petit: true })}</th><td><b class="mword" lang="moe">${html(w.id, p)}</b></td>${frOn() ? `<td class="small">${esc(forme(w.id, p).fr)}</td>` : ''}</tr>`).join('')}</table>${c.note ? `<p class="small">${esc(c.note)}</p>` : ''}<p class="small">Formes du conjugueur innu-aimun.ca, à valider à Uashat. Son à venir.</p></div>`;
+      return `<div class="vbfiche"><p class="vbft">Niń, Tshiń, Uiń : qui le fait ?</p><table class="vbtab">${POSS_ORDRE.map(p => `<tr><th scope="row">${persCard(p, { petit: true })}</th><td><b class="mword" lang="moe">${html(w.id, p)}</b></td>${frOn() ? `<td class="small">${esc(forme(w.id, p).fr)}</td>` : ''}</tr>`).join('')}</table>${c.note ? `<p class="small">${esc(c.note)}</p>` : ''}<p class="small">${c.mod ? `Formes construites sur le modèle du conjugueur innu-aimun.ca (comme <span lang="moe">${esc(c.mod)}</span>), à valider à Uashat. Son à venir.` : 'Formes du conjugueur innu-aimun.ca, à valider à Uashat. Son à venir.'}</p></div>`;
     }
     const pr = VERBES_METIERS.find(x => x[0] === w.id);
     if (pr) {
@@ -274,7 +354,9 @@ const Verbes = (() => {
   /* Pour la page À propos (points à valider) */
   function points() {
     return [
-      `Faire valider à Uashat les formes Niń / Tshiń / Uiń des ${Object.keys(VERBES_CONJ).length} verbes de la première illustration (docs/verbes-validation.md). Elles sont copiées du conjugueur verbe.innu-aimun.ca; aucune forme n’est générée par le jeu.`,
+      `Faire valider à Uashat les formes Niń / Tshiń / Uiń des ${Object.keys(VERBES_CONJ).length} verbes (docs/verbes-validation.md). ${Object.values(VERBES_CONJ).filter(c => !c.mod).length} sont copiées du conjugueur verbe.innu-aimun.ca; les ${Object.values(VERBES_CONJ).filter(c => c.mod).length} autres sont construites sur le verbe modèle du conjugueur de même type de radical (type lu dans le dictionnaire). Aucune forme n’est générée par le jeu.`,
+      'Verbes VTA (Uauitshieu, Shuenimeu, Tapitsheimueu, Nashueu, Shiukapishtueu, Nushanieu, Uakameu) : les formes données sont « je le… », « tu le… », « il ou elle le… ». À confirmer en priorité.',
+      'Nitakushin s’écrit de la même façon pour « j’arrive » (takushinu), « je suis malade » (akushu) et « je monte » (akushiu). À confirmer.',
       'Le conjugueur offre des enregistrements des dialectes de l’Ouest et de l’Est seulement : les formes conjuguées n’ont pas de son dans le jeu. Enregistrements de Uashat à faire, ou choix d’un dialecte à trancher avec Hubert Lessart.',
       `Défi 🧑‍🍳 Qui fait quoi ? : faire valider les ${VERBES_METIERS.length} liens entre un métier et son verbe (Kapiminuesht et piminueu, Kanataut et natau…).`
     ];
@@ -283,7 +365,7 @@ const Verbes = (() => {
   const css = `.vbsf{color:#6b756f}.vbrad{color:#8a3d12;background:#fff1e3;border-radius:.18em;box-shadow:inset 0 -.09em 0 #df7a49}
 .vbcartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.4rem 0}.vbcarte{display:flex;flex-direction:column;align-items:center;gap:4px;padding:.45rem;border:3px solid #d9d3c3;border-radius:16px;background:#fff;min-width:0}.vbcarte img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain}.vbcarte b{font-size:1.05rem;overflow-wrap:anywhere;text-align:center}.vbcarte small{font-size:.8rem;color:#4b5550;text-align:center}.vbcarte.good{border-color:#17541b;background:#e3f1e3}.vbcarte.wrong{border-color:#b42318;background:#fde7e5}
 .psimg.vbgrand{width:220px;height:220px}
-.vbfiche{margin:.6rem 0;padding:.6rem .7rem;border:1px solid #d8ddd9;border-radius:14px;background:#fbfaf6}.vbft{margin:0 0 .35rem;font-weight:700}.vbtab{border-collapse:collapse;width:100%}.vbtab th,.vbtab td{padding:.2rem .35rem;text-align:left;vertical-align:middle;border:0}.vbtab td b{font-size:1.25rem}.vblien{margin:.5rem 0}
+.vbfiche{margin:.6rem 0;padding:.6rem .7rem;border:1px solid #d8ddd9;border-radius:14px;background:#fbfaf6}.vbft{margin:0 0 .35rem;font-weight:700}.vbtab,.vbtab tbody{display:block;width:100%}.vbtab tr{display:grid;grid-template-columns:7.2rem minmax(0,1fr);column-gap:.6rem;align-items:center;padding:.2rem 0}.vbtab th{grid-row:1/span 2;padding:0;border:0}.vbtab td{display:block;grid-column:2;min-width:0;padding:0;border:0;text-align:left}.vbtab td b{display:block;white-space:nowrap;font-size:1.25rem;line-height:1.25}.vbtab td.small{align-self:start}.vblien{margin:.5rem 0}
 @media(max-width:520px){.vbcartes{gap:.35rem}.vbcarte{padding:.3rem}.vbcarte b{font-size:.92rem}.psimg.vbgrand{width:170px;height:170px}}`;
   if (typeof document !== 'undefined') { const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
 
