@@ -132,7 +132,7 @@ Sur certaines fiches, le bouton « Innu-aitun » ouvre une bulle culturelle : un
 - Chaque vidéo joue en entier, normalement, dans la bulle (de 27 secondes à 10 minutes), avec les sous-titres français de l'archive quand ils existent, le nom des personnes qu'on voit ou qu'on entend, le crédit et un lien vers la page d'origine (masqué en mode Classe). Quand le passage lié au mot arrive tard, l'amorce dit où il est. Un avis précède les vidéos de chasse et de préparation du gibier.
 - Le symbole des capsules culturelles est une raquette (asham), sur le bouton. La même raquette signale, dans les résultats de la recherche, les mots qui ont une capsule.
 - Les vidéos ne sont pas copiées dans le dépôt : elles sont lues à partir de l'archive, comme les sons. Elles demandent une connexion Internet.
-- À l'essai : 24 capsules tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la Côte-Nord, 2010), pour 20 mots : Asham, Ush, Patshuianitshuap, Kun, Mishkumi, Tshishikau-pishimᵘ, Nutin, Utshekatakᵘ, Kashkuan, Epishiminishkueu, Nissi-pishimᵘ, Uapush, Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Innineu, Nukum, Katshishkutamatsheutshuap et Kanikamusht. Toutes sont « à valider » (`docs/innu-aitun-validation.md`).
+- À l'essai : 34 capsules tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la Côte-Nord, 2010), pour 40 mots. Premier lot, 20 mots : Asham, Ush, Patshuianitshuap, Kun, Mishkumi, Tshishikau-pishimᵘ, Nutin, Utshekatakᵘ, Kashkuan, Epishiminishkueu, Nissi-pishimᵘ, Uapush, Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Innineu, Nukum, Katshishkutamatsheutshuap et Kanikamusht. Deuxième lot (27 déc. 2026), 20 mots et dix vidéos de plus : Mishtamekᵘ, Shikuan, Ishkuteu, Mit, Unatsheshkᵘ, Utshemitunan, Tshishe-pishimᵘ, Takau, Nussima, Inniship, Shiship-pishimᵘ, Utikuan, Tshimuan, Utapanashkᵘ, Shakaikan, Shipu, Meshkanau, Nakuakan, Tishunakan et Nitanishkutapanukuma. Toutes sont « à valider » (`docs/innu-aitun-validation.md`).
 - Le mode Classe permet de retirer la bulle (`sans=aitun`).
 
 Le contenu est dans `js/aitun.js`, en trois registres : les archives (`AI_SOURCES` : détenteur des droits, autorisation, crédit), les capsules (`AI_CAPSULES`) et les liens mot → capsules (`AI_MOTS`). D'autres archives (ITUM, archives personnelles, familles) s'ajoutent comme de nouvelles sources, sans toucher au vocabulaire.
@@ -216,7 +216,7 @@ Le détail est dans la [feuille de route](ROADMAP.md). En bref :
 - verbes : 80 premiers verbes en ligne (26 déc. 2026), dont dix avec leurs formes Niń, Tshiń et Uiń, à valider et à enregistrer à Uashat; ensuite, phrases courtes, avec le son du mot puis une phrase d'exemple (cinq mots qui relient sont déjà en ligne);
 - mots du cahier de Virginie Michel : 226 mots et sept tuiles ajoutés le 26 déc. 2026, à valider (`docs/cahier-virginie-validation.md`); photos à fournir pour le campement et les objets de tradition;
 - achat des domaines meshkanau.ca et meshkanau.com;
-- photos d'objets culturels innus; capsules sur l'innu-aitun : bulle à l'essai dans `main` depuis le 27 déc. 2026, avec 24 capsules de Nametau innu pour 20 mots, à valider;
+- photos d'objets culturels innus; capsules sur l'innu-aitun : bulle à l'essai dans `main` depuis le 27 déc. 2026, avec 34 capsules de Nametau innu pour 40 mots, à valider;
 - enregistrements faits à Uashat, avec le consentement des personnes enregistrées;
 - plus tard, un jeu de dés coopératif pour la classe et la famille.
 

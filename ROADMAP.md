@@ -255,22 +255,37 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
 - [x] Uapush : troisième vidéo, « La préparation et la recette » (10 min 45 s),
       avec un avis; 24 capsules en tout. Fusion dans `main` à la demande
       d'Eric Boily, les capsules restant « à valider ».
+- [x] Lot 2 (27 déc. 2026, directement dans `main` à la demande d'Eric Boily) :
+      dix vidéos de plus pour vingt mots de plus, soit 34 capsules pour
+      40 mots. Nouvelles vidéos : baleines d'Essipit (Mishtamekᵘ), neige du
+      printemps (Shikuan), allumer un feu (Ishkuteu, Mit, Unatsheshkᵘ), grands
+      froids (Utshemitunan, Tshishe-pishimᵘ, Takau), petite-fille (Nussima,
+      deuxième vidéo de Nukum), chasse aux canards (Inniship,
+      Shiship-pishimᵘ), branches (Utikuan), signes de pluie (Tshimuan),
+      passage à l'hiver (Utapanashkᵘ, Shakaikan), itinéraire (Shipu,
+      Meshkanau). Vidéos déjà en ligne reliées à un mot de plus : Nakuakan
+      (collets à marmotte et à perdrix), Tishunakan (piège à lièvre),
+      Nitanishkutapanukuma (visite à l'arrière-grand-mère).
 - [ ] Obtenir la confirmation écrite de Céline Bellefleur : lecture à partir de
       l'hébergement actuel, sous-titres français, images d'aperçu,
       formule de crédit, copie de sauvegarde; vérifier si l'accord du Musée
       régional de la Côte-Nord ou de l'ONF est aussi nécessaire.
-- [ ] Faire valider les 24 capsules (Virginie, Noëlla, Hubert) : parler entendu,
+- [ ] Faire valider les 34 capsules (Virginie, Noëlla, Hubert) : parler entendu,
       convenance pour les élèves, amorces (`docs/innu-aitun-validation.md`).
 - [ ] À décider avec l'équipe : chasse au caribou et tente à suer (Atikᵘ), chasse
       aux outardes (Nishk), capture de la perdrix (Innineu), blague d'adulte à
       la fin du collet à marmotte (Uinashkᵘ), mention du pensionnat (école),
       droits sur la musique du concert de Kashtin (Kanikamusht), images de la
-      préparation du lièvre (Uapush).
+      préparation du lièvre (Uapush). Lot 2 : canard plumé (Inniship,
+      Shiship-pishimᵘ), récit de tirs à la carabine sur les baleines
+      (Mishtamekᵘ), chasse située « en mai » pour le mois d'avril, peau de
+      castor grattée (grands froids), récit d'une grossesse (Nussima).
 - [ ] Essayer sur iPad et sur le réseau de l'école (lecture, sous-titres, débit).
 - [ ] Après validation : passer les capsules à « validé » et mettre
       `AI_MODE_REVISION` à `false`.
-- [ ] Ensuite : les autres vidéos de l'archive (caribou, phoque, fruits de mer,
-      forêt, communautés), puis les archives
+- [ ] Ensuite : les autres vidéos de l'archive (deuxièmes vidéos pour Asham,
+      Ush, Patshuianitshuap, Nutin et Atikᵘ; phoque, fruits de mer,
+      communautés), puis les archives
       d'ITUM, d'Eric Boily et de membres de la communauté (une entrée par
       archive dans `AI_SOURCES`, avec l'autorisation et le consentement des
       personnes filmées ou de leur famille).

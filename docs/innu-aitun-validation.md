@@ -1,15 +1,15 @@
 # Innu-aitun : capsules à valider
 
 Bulle « Innu-aitun » (dans `main` depuis le 27 déc. 2026, à l'essai). Sur certaines fiches, une
-bulle facultative présente une vidéo d'archives liée au mot. À l'essai : 24 capsules
+bulle facultative présente une vidéo d'archives liée au mot. À l'essai : 34 capsules
 tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la
-Côte-Nord, 2010), pour 20 mots. Chaque vidéo joue en entier. Tout est « à valider » tant
+Côte-Nord, 2010), pour 40 mots. Chaque vidéo joue en entier. Tout est « à valider » tant
 que Virginie Michel, Noëlla Mckenzie ou Hubert Lessart ne l'ont pas confirmé. Après
 validation, passer `statut` à `'validé'` et remplir `vsrc` (nom complet, date) dans
 `AI_CAPSULES` (js/aitun.js).
 
 Pour voir une capsule dans le jeu : ouvrir la fiche du mot, puis toucher le bouton vert « Innu-aitun » (la raquette), dans le coin supérieur droit de la fiche.
-Asham, Ush et Kun ont deux vidéos, Uapush en a trois : la bulle offre un bouton par sujet.
+Asham, Ush, Kun, Nukum et Nakuakan ont deux vidéos, Uapush en a trois : la bulle offre un bouton par sujet.
 
 ## Les huit premières capsules
 
@@ -44,6 +44,32 @@ Asham, Ush et Kun ont deux vidéos, Uapush en a trois : la bulle offre un bouton
 | Patshuianitshuap (une tente de toile) | [Campement d'automne : l'organisation](https://www.nametauinnu.ca/fr/nomade/detail/35/13.html) | 3 min 12 s | Marie-Clara Jourdain, Pelache Mark, narration | Où monter la tente ? Deux choses comptent : le bois de chauffage et l'abri contre le vent. Regarde et écoute. | La tente de toile est montée à partir de 2 min 30 s. | | | |
 | Kanikamusht (un chanteur) | [Innu Nikamu : concert de Kashtin](https://www.nametauinnu.ca/fr/culture/nation/detail/65/77.html) | 8 min 27 s | Le groupe Kashtin | En 1988, le groupe Kashtin chante au festival Innu Nikamu, à Mani-utenam. Tout le monde connaît les chansons par cœur. | Sans sous-titres. Droits sur la musique à vérifier à part. | | | |
 | Uapush (lièvre) | [Lièvre : préparation](https://www.nametauinnu.ca/fr/culture/outil/detail/36/71.html) | 10 min 45 s | Zacharie Bellefleur | Zacharie Bellefleur montre à Messenak comment arranger un lièvre, puis le cuisiner. | Ajoutée le 27 déc. 2026. On voit de près le lièvre dépouillé et découpé; le site avertit que certaines images peuvent heurter la sensibilité. Avis dans la bulle. La recette commence vers 9 minutes. | | | |
+
+## Lot 2 : dix vidéos pour vingt mots de plus (27 déc. 2026)
+
+Ajoutées directement dans `main`. Chaque paire a été vérifiée dans les sous-titres français, et
+des images de chaque vidéo ont été regardées; aucune n'a été écoutée en entier.
+
+| Mot | Capsule | Durée | Qui parle | Amorce dans le jeu | À savoir | Parler OK ? | Convient aux élèves ? | Amorce OK ? |
+|---|---|---|---|---|---|---|---|---|
+| Mishtamekᵘ (une baleine) | [Faire connaissance](https://www.nametauinnu.ca/fr/culture/nation/detail/64/72.html) | 4 min 44 s | Lévis Ross | Lévis Ross, capitaine à Essipit, raconte ses rencontres avec les baleines. Écoute ses histoires. | Vers 3 min 41 s, le capitaine raconte que des gens tiraient autrefois sur les baleines à la carabine. | | | |
+| Shikuan (c'est le printemps) | [Printemps](https://www.nametauinnu.ca/fr/culture/outil/detail/44/110.html) | 1 min 10 s | Basile Bellefleur | Au printemps, quelle neige fait fondre la neige au sol ? Écoute Basile Bellefleur. |  | | | |
+| Ishkuteu (un feu); Mit (un morceau de bois de chauffage); Unatsheshkᵘ (l'écorce) | [Culture matérielle](https://www.nametauinnu.ca/fr/culture/outil.html) | 2 min 35 s | Zacharie Bellefleur | Zacharie Bellefleur montre comment allumer un feu avec du bois et de l'écorce. Regarde bien ses gestes. | Vidéo d'ouverture de la section. L'enfant qu'on voit n'est pas nommé par l'archive. Une seule amorce pour trois mots. | | | |
+| Utshemitunan (le jour de l'An); Tshishe-pishimᵘ (janvier); Takau (il fait froid) | [Les grands froids](https://www.nametauinnu.ca/fr/nomade/detail/32/38.html) | 4 min 32 s | Antoine Mark, Kanikuen Gabriel, Marie-Josette Bellefleur, narration | Janvier et février sont les mois les plus froids. Au campement, on fête le jour de l'An, puis on s'occupe sous la tente. Regarde et écoute. | On raconte les coups de feu tirés pour les souhaits du jour de l'An. On voit une peau de castor tendue et grattée, et un petit castor suspendu à la fin. Une seule amorce pour trois mots. | | | |
+| Nussima (mon petit-fils ou ma petite-fille); Nukum (ma grand-mère), deuxième vidéo | [Petite-fille](https://www.nametauinnu.ca/fr/culture/ouverture/detail/58/138.html) | 3 min 40 s | Evelyne St-Onge et Laura Pinette | Evelyne St-Onge rappelle à sa petite-fille, Laura Pinette, ce qu'elles faisaient ensemble en forêt. Écoute. | La grand-mère raconte aussi comment on lui a annoncé la grossesse de sa fille; la petite-fille est enceinte à l'image. | | | |
+| Inniship (canard noir); Shiship-pishimᵘ (avril) | [Chasse aux canards](https://www.nametauinnu.ca/fr/nomade/detail/28.html) | 3 min 53 s | Philippe Pietacho | Philippe Pietacho montre où les Innus chassaient le canard au printemps. Comment la chasse se terminait-elle ? Regarde et écoute. | On voit un canard qu'on plume. Avis dans la bulle. La vidéo situe la chasse « en mai », alors que le mois du canard est avril. Les canards filmés ne sont pas forcément des canards noirs. | | | |
+| Utikuan (une branche) | [Forêt](https://www.nametauinnu.ca/fr/culture/outil/detail/44/99.html) | 1 min 09 s | Basile Bellefleur | En forêt, les branches annoncent le temps qu'il fera. Écoute Basile Bellefleur. |  | | | |
+| Tshimuan (il pleut) | [Traces](https://www.nametauinnu.ca/fr/culture/outil/detail/44/109.html) | 1 min 30 s | Basile Bellefleur | L'hiver, la neige et les traces d'animaux annoncent la pluie. Écoute Basile Bellefleur. |  | | | |
+| Utapanashkᵘ (tabagane); Shakaikan (un lac) | [Le passage à l'hiver](https://www.nametauinnu.ca/fr/nomade/detail/35/16.html) | 4 min 06 s | Antoine Mark, narration | Un bon matin, le lac est gelé : on peut marcher dessus. C'est aussi le temps de fabriquer le toboggan. Regarde et écoute. | Vers 2 min 10 s, une phrase parle des caribous abattus qu'on ramène sur le toboggan (aucune image de chasse repérée). Une seule amorce pour deux mots. | | | |
+| Shipu (une rivière); Meshkanau (un chemin, un sentier) | [L'itinéraire](https://www.nametauinnu.ca/fr/nomade/detail/40/11.html) | 4 min 29 s | Basile Bellefleur, Joseph Bellefleur, Joseph Bernard, narration | Pour monter dans le territoire, on suivait les rivières et les portages. Écoute les noms des lieux. | Beaucoup de noms de lieux, débit soutenu. Une seule amorce pour deux mots. | | | |
+
+### Vidéos déjà en ligne, reliées à un mot de plus
+
+| Mot | Capsule déjà en ligne | À savoir | Lien OK ? |
+|---|---|---|---|
+| Nakuakan (un collet) | [Collet à marmotte](https://www.nametauinnu.ca/fr/culture/outil/detail/36/55.html) et [Collet à perdrix](https://www.nametauinnu.ca/fr/culture/outil/detail/36/57.html) | Deux boutons dans la bulle. Mêmes réserves que pour Uinashkᵘ (blague d'adulte à 3 min 18 s) et Innineu (perdrix capturée, avis). | |
+| Tishunakan (un piège) | [Piège à lièvre](https://www.nametauinnu.ca/fr/culture/outil/detail/36/58.html) | L'image de la fiche montre un piège de métal; la vidéo, un piège de bois où un arbre tombe sur le lièvre. | |
+| Nitanishkutapanukuma (mon arrière-grand-mère) | [Visite guidée 3 : grand-mère](https://www.nametauinnu.ca/fr/visite/detail/77.html) | La vidéo parle bien de l'arrière-grand-mère de Messenak. Mêmes réserves que pour Nukum (avis dans la bulle). | |
 
 ## Questions
 
@@ -86,6 +112,20 @@ Asham, Ush et Kun ont deux vidéos, Uapush en a trois : la bulle offre un bouton
    pas l'animal) et, pour Nukum, la vidéo parle de l'arrière-grand-mère. Les garder ?
 15. **La préparation du lièvre.** Troisième vidéo de Uapush, de 10 min 45 s : on y voit de
    près le lièvre dépouillé, vidé et découpé. Convient-elle aux élèves, et à partir de quel âge ?
+16. **La chasse aux canards.** On y voit un canard qu'on plume, avec un avis dans la bulle.
+   La vidéo situe la chasse « en mai » : la garder sur Shiship-pishimᵘ (avril) ? Les
+   canards filmés sont-ils des inniship ?
+17. **Les baleines.** Vers 3 min 41 s, Lévis Ross raconte que des gens tiraient autrefois
+   sur les baleines à la carabine. Convient-elle telle quelle ? Mishtamekᵘ est-il le bon
+   mot pour les baleines dont il parle ?
+18. **Les grands froids.** Une même vidéo sert à Utshemitunan, Tshishe-pishimᵘ et Takau. On
+   y raconte les coups de feu des souhaits du jour de l'An et on voit une peau de castor
+   grattée. Garder les trois liens ?
+19. **La petite-fille.** La grand-mère raconte l'annonce de la grossesse de sa fille.
+   Convient-elle aux plus jeunes ?
+20. **Une vidéo pour plusieurs mots.** Feu, bois de chauffage et écorce; lac et tabagane;
+   rivière et chemin : faut-il une amorce différente pour chaque mot ?
+21. **Tishunakan.** Le piège de bois de la vidéo est-il bien un tishunakan ?
 
 ## Droits
 

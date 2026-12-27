@@ -176,7 +176,7 @@ const AI_CAPSULES = {
     avis: 'Cette vidéo montre une chasse aux outardes.',
     statut: 'à valider',
     noteValidation: 'Sans sous-titres. Aucune personne n’est créditée par l’archive.' },
-  'NI-054': { source: 'NI', sujet: 'Le collet',
+  'NI-054': { source: 'NI', sujet: 'Le collet à perdrix',
     media: AI_NI_CLIPS + '054.mp4', affiche: AI_NI_AFFICHES + '57_splash.jpg',
     page: AI_NI_PAGES + 'culture/outil/detail/36/57.html', duree: 93,
     avec: '',
@@ -184,7 +184,7 @@ const AI_CAPSULES = {
     avis: 'Cette vidéo montre la capture d’une perdrix.',
     statut: 'à valider',
     noteValidation: 'Sans sous-titres ni paroles créditées (musique : Rodrigue Fontaine, Bill St-Onge, Luc Bacon). Capsule placée sur Innineu (tétras du Canada, perdrix de savane) plutôt que sur Uapineu (la perdrix blanche), à la demande d’Eric Boily, 27 déc. 2026.' },
-  'NI-052': { source: 'NI', sujet: 'Le collet',
+  'NI-052': { source: 'NI', sujet: 'Le collet à marmotte',
     media: AI_NI_CLIPS + '052.mp4', affiche: AI_NI_AFFICHES + '55_splash.jpg',
     page: AI_NI_PAGES + 'culture/outil/detail/36/55.html', soustitres: AI_NI_ST + '052.vtt', duree: 211,
     avec: 'Agathe Pietacho',
@@ -245,7 +245,77 @@ const AI_CAPSULES = {
     t: 'Zacharie Bellefleur montre à Messenak comment arranger un lièvre, puis le cuisiner.',
     avis: 'Cette vidéo montre de près comment on dépouille et découpe un lièvre. Le site d’origine prévient que certaines images peuvent heurter la sensibilité.',
     statut: 'à valider',
-    noteValidation: 'Le site d’origine avertit que certaines images peuvent heurter la sensibilité. Vidéo de 10 min 45 s, jouée en entier : la recette commence vers 9 minutes. Décider du public visé.' }
+    noteValidation: 'Le site d’origine avertit que certaines images peuvent heurter la sensibilité. Vidéo de 10 min 45 s, jouée en entier : la recette commence vers 9 minutes. Décider du public visé.' },
+
+  /* ---------- Lot 2 : dix vidéos pour vingt mots de plus (ajoutées le 27 déc. 2026) ---------- */
+  'NI-069': { source: 'NI', sujet: 'Les baleines d’Essipit',
+    media: AI_NI_CLIPS + '069.mp4', affiche: AI_NI_AFFICHES + '72_splash.jpg',
+    page: AI_NI_PAGES + 'culture/nation/detail/64/72.html', soustitres: AI_NI_ST + '069.vtt', duree: 284,
+    avec: 'Lévis Ross',
+    t: 'Lévis Ross, capitaine à Essipit, raconte ses rencontres avec les baleines. Écoute ses histoires.',
+    statut: 'à valider',
+    noteValidation: 'Vers 3 min 41 s, le capitaine raconte que des gens tiraient autrefois sur les baleines à la carabine : convenance à confirmer.' },
+  'NI-108': { source: 'NI', sujet: 'La neige du printemps',
+    media: AI_NI_CLIPS + '108.mp4', affiche: AI_NI_AFFICHES + '110_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/110.html', soustitres: AI_NI_ST + '108.vtt', duree: 70,
+    avec: 'Basile Bellefleur',
+    t: 'Au printemps, quelle neige fait fondre la neige au sol ? Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-178': { source: 'NI', sujet: 'Allumer un feu',
+    media: AI_NI_CLIPS + '178.mp4', affiche: AI_NI_AFFICHES + '166_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil.html', soustitres: AI_NI_ST + '178.vtt', duree: 155,
+    avec: 'Zacharie Bellefleur',
+    t: 'Zacharie Bellefleur montre comment allumer un feu avec du bois et de l’écorce. Regarde bien ses gestes.',
+    statut: 'à valider',
+    noteValidation: 'L’enfant qu’on voit n’est pas nommé par l’archive.' },
+  'NI-035': { source: 'NI', sujet: 'Les grands froids',
+    media: AI_NI_CLIPS + '035.mp4', affiche: AI_NI_AFFICHES + '38_splash.jpg',
+    page: AI_NI_PAGES + 'nomade/detail/32/38.html', soustitres: AI_NI_ST + '035.vtt', duree: 272,
+    avec: 'Antoine Mark, Kanikuen Gabriel et Marie-Josette Bellefleur',
+    t: 'Janvier et février sont les mois les plus froids. Au campement, on fête le jour de l’An, puis on s’occupe sous la tente. Regarde et écoute.',
+    statut: 'à valider',
+    noteValidation: 'On raconte les coups de feu tirés pour les souhaits du jour de l’An; on voit une peau de castor tendue et grattée. Une seule amorce pour trois mots (jour de l’An, janvier, il fait froid).' },
+  'NI-145': { source: 'NI', sujet: 'Avec sa petite-fille',
+    media: AI_NI_CLIPS + '145.mp4', affiche: AI_NI_AFFICHES + '138_splash.jpg',
+    page: AI_NI_PAGES + 'culture/ouverture/detail/58/138.html', soustitres: AI_NI_ST + '145.vtt', duree: 220,
+    avec: 'Evelyne St-Onge et Laura Pinette',
+    t: 'Evelyne St-Onge rappelle à sa petite-fille, Laura Pinette, ce qu’elles faisaient ensemble en forêt. Écoute.',
+    statut: 'à valider',
+    noteValidation: 'La grand-mère raconte aussi comment on lui a annoncé la grossesse de sa fille.' },
+  'NI-175': { source: 'NI', sujet: 'La chasse aux canards',
+    media: AI_NI_CLIPS + '175.mp4', affiche: AI_NI_AFFICHES + '163_splash.jpg',
+    page: AI_NI_PAGES + 'nomade/detail/28.html', soustitres: AI_NI_ST + '175.vtt', duree: 233,
+    avec: 'Philippe Pietacho',
+    t: 'Philippe Pietacho montre où les Innus chassaient le canard au printemps. Comment la chasse se terminait-elle ? Regarde et écoute.',
+    avis: 'Cette vidéo parle de la chasse aux canards. On y voit un canard qu’on plume.',
+    statut: 'à valider',
+    noteValidation: 'La vidéo situe la chasse « en mai », alors que le mois du canard est avril : lien avec Shiship-pishimᵘ à confirmer. Les canards filmés ne sont pas forcément des canards noirs.' },
+  'NI-097': { source: 'NI', sujet: 'Lire les branches',
+    media: AI_NI_CLIPS + '097.mp4', affiche: AI_NI_AFFICHES + '99_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/99.html', soustitres: AI_NI_ST + '097.vtt', duree: 69,
+    avec: 'Basile Bellefleur',
+    t: 'En forêt, les branches annoncent le temps qu’il fera. Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-107': { source: 'NI', sujet: 'Les signes de pluie',
+    media: AI_NI_CLIPS + '107.mp4', affiche: AI_NI_AFFICHES + '109_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/109.html', soustitres: AI_NI_ST + '107.vtt', duree: 90,
+    avec: 'Basile Bellefleur',
+    t: 'L’hiver, la neige et les traces d’animaux annoncent la pluie. Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-013': { source: 'NI', sujet: 'Le lac gèle',
+    media: AI_NI_CLIPS + '013.mp4', affiche: AI_NI_AFFICHES + '16_splash.jpg',
+    page: AI_NI_PAGES + 'nomade/detail/35/16.html', soustitres: AI_NI_ST + '013.vtt', duree: 246,
+    avec: 'Antoine Mark',
+    t: 'Un bon matin, le lac est gelé : on peut marcher dessus. C’est aussi le temps de fabriquer le toboggan. Regarde et écoute.',
+    statut: 'à valider',
+    noteValidation: 'Vers 2 min 10 s, une phrase parle des caribous abattus qu’on ramène sur le toboggan (pas d’image de chasse repérée).' },
+  'NI-008': { source: 'NI', sujet: 'La route des rivières',
+    media: AI_NI_CLIPS + '008.mp4', affiche: AI_NI_AFFICHES + '11_splash.jpg',
+    page: AI_NI_PAGES + 'nomade/detail/40/11.html', soustitres: AI_NI_ST + '008.vtt', duree: 269,
+    avec: 'Basile Bellefleur, Joseph Bellefleur et Joseph Bernard',
+    t: 'Pour monter dans le territoire, on suivait les rivières et les portages. Écoute les noms des lieux.',
+    statut: 'à valider',
+    noteValidation: 'Beaucoup de noms de lieux, débit soutenu : convenance pour les plus jeunes à confirmer.' }
 };
 
 /* Liens mot → capsules. L'ordre de la liste est l'ordre des boutons de choix. */
@@ -267,9 +337,31 @@ const AI_MOTS = {
   a_caribou: ['NI-212'],               /* Atikᵘ · caribou */
   oi_nishk: ['NI-038'],                /* Nishk · outarde */
   oi_innineu: ['NI-054'],              /* Innineu · tétras du Canada (perdrix de savane) */
-  fa_grandmother: ['NI-208'],          /* Nukum · ma grand-mère */
+  fa_grandmother: ['NI-208', 'NI-145'], /* Nukum · ma grand-mère */
   bt_school: ['NI-207'],               /* Katshishkutamatsheutshuap · une école */
-  mt_singer: ['NI-074']                /* Kanikamusht · un chanteur */
+  mt_singer: ['NI-074'],               /* Kanikamusht · un chanteur */
+  /* Lot 2 (27 déc. 2026) */
+  g_g1_7: ['NI-069'],                  /* Mishtamekᵘ · une baleine */
+  me_spring: ['NI-108'],               /* Shikuan · c'est le printemps */
+  te_campfire: ['NI-178'],             /* Ishkuteu · un feu */
+  ca_firewood: ['NI-178'],             /* Mit · un morceau de bois de chauffage */
+  ar_bark: ['NI-178'],                 /* Unatsheshkᵘ · l'écorce */
+  tf_newyear: ['NI-035'],              /* Utshemitunan · le jour de l'An */
+  m01: ['NI-035'],                     /* Tshishe-pishimᵘ · janvier */
+  me_cold: ['NI-035'],                 /* Takau · il fait froid */
+  fa_grandchild: ['NI-145'],           /* Nussima · mon petit-fils ou ma petite-fille */
+  oi_inniship: ['NI-175'],             /* Inniship · canard noir */
+  m04: ['NI-175'],                     /* Shiship-pishimᵘ · avril */
+  ar_branch: ['NI-097'],               /* Utikuan · une branche */
+  me_rain: ['NI-107'],                 /* Tshimuan · il pleut */
+  t_toboggan: ['NI-013'],              /* Utapanashkᵘ · tabagane */
+  te_lake: ['NI-013'],                 /* Shakaikan · un lac */
+  te_river: ['NI-008'],                /* Shipu · une rivière */
+  te_road: ['NI-008'],                 /* Meshkanau · un chemin, un sentier */
+  /* Capsules déjà en ligne, reliées à un mot de plus */
+  ca_snare: ['NI-052', 'NI-054'],      /* Nakuakan · un collet */
+  ca_trap: ['NI-055'],                 /* Tishunakan · un piège */
+  fa_ggmother: ['NI-208']              /* Nitanishkutapanukuma · mon arrière-grand-mère */
 };
 
 /* Dessin au trait du bouton (viewBox 0 0 40 40), comme les dessins de « Derrière le mot » : une raquette (asham),
