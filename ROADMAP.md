@@ -222,7 +222,7 @@ sur la provenance du mot. Il enrichit la fiche sans nuire au jeu.
       (avec consentement), et d'autres thématiques mot par mot.
 - [ ] Plus tard : volet après la correction du défi « La date d'aujourd'hui ».
 
-### Bulle « Innu-aitun » (branche `bulle-innu-aitun`, 27 décembre 2026)
+### Bulle « Innu-aitun » (branche `bulle-innu-aitun`, fusionnée dans `main` le 27 décembre 2026)
 Bulle culturelle facultative sur certaines fiches : une courte vidéo d'archives liée
 au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son sujet.
 - [x] Bulle sur le modèle de « Derrière le mot » : fermée par défaut, rien ne joue
@@ -235,7 +235,7 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       peut servir à plusieurs mots.
 - [x] Chaque vidéo joue en entier, normalement, dans la bulle. Quand le passage
       lié au mot arrive tard, l'amorce dit où il est; un avis précède les
-      vidéos de chasse.
+      vidéos de chasse et de préparation du gibier.
 - [x] Symbole des capsules culturelles : une raquette (asham), sur le bouton.
 - [x] Sous-titres français de l'archive (`node outils/aitun-sous-titres.js`).
 - [x] Crédit sous chaque vidéo; source citée dans #apropos.
@@ -248,21 +248,23 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       20 mots (Patshuianitshuap, Nutin, Utshekatakᵘ, Kashkuan, Epishiminishkueu,
       Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Uapineu, Nukum,
       Katshishkutamatsheutshuap, Kanikamusht; deuxième vidéo pour Asham et Ush).
+- [x] Uapush : troisième vidéo, « La préparation et la recette » (10 min 45 s),
+      avec un avis; 24 capsules en tout. Fusion dans `main` à la demande
+      d'Eric Boily, les capsules restant « à valider ».
 - [ ] Obtenir la confirmation écrite de Céline Bellefleur : lecture à partir de
       l'hébergement actuel, sous-titres français, images d'aperçu,
       formule de crédit, copie de sauvegarde; vérifier si l'accord du Musée
       régional de la Côte-Nord ou de l'ONF est aussi nécessaire.
-- [ ] Faire valider les 23 capsules (Virginie, Noëlla, Hubert) : parler entendu,
+- [ ] Faire valider les 24 capsules (Virginie, Noëlla, Hubert) : parler entendu,
       convenance pour les élèves, amorces (`docs/innu-aitun-validation.md`).
-- [ ] Décider avant la fusion : chasse au caribou et tente à suer (Atikᵘ), chasse
+- [ ] À décider avec l'équipe : chasse au caribou et tente à suer (Atikᵘ), chasse
       aux outardes (Nishk), capture de la perdrix (Uapineu), blague d'adulte à
       la fin du collet à marmotte (Uinashkᵘ), mention du pensionnat (école),
-      droits sur la musique du concert de Kashtin (Kanikamusht).
+      droits sur la musique du concert de Kashtin (Kanikamusht), images de la
+      préparation du lièvre (Uapush).
 - [ ] Essayer sur iPad et sur le réseau de l'école (lecture, sous-titres, débit).
-- [ ] Après validation : passer les capsules à « validé », mettre
-      `AI_MODE_REVISION` à `false`, puis fusionner dans `main`.
-- [ ] Uapush : décider si « Lièvre : préparation » (10 min 45 s, images
-      sensibles selon le site) convient; la capsule est en réserve.
+- [ ] Après validation : passer les capsules à « validé » et mettre
+      `AI_MODE_REVISION` à `false`.
 - [ ] Ensuite : les autres vidéos de l'archive (caribou, phoque, fruits de mer,
       forêt, communautés), puis les archives
       d'ITUM, d'Eric Boily et de membres de la communauté (une entrée par

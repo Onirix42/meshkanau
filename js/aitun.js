@@ -237,15 +237,15 @@ const AI_CAPSULES = {
     statut: 'à valider',
     noteValidation: 'Concert de 8 min 27 s, sans sous-titres. Les droits sur la musique ne relèvent pas seulement du musée : à vérifier avant toute publication.' },
 
-  /* ---------- En réserve : capsules repérées, hors de l'application ---------- */
+  /* ---------- Troisième vidéo de Uapush (ajoutée le 27 déc. 2026) ---------- */
   'NI-068': { source: 'NI', sujet: 'La préparation et la recette',
-    media: AI_NI_CLIPS + '068.mp4', affiche: '',
+    media: AI_NI_CLIPS + '068.mp4', affiche: AI_NI_AFFICHES + '71_splash.jpg',
     page: AI_NI_PAGES + 'culture/outil/detail/36/71.html', soustitres: AI_NI_ST + '068.vtt', duree: 645,
     avec: 'Zacharie Bellefleur',
     t: 'Zacharie Bellefleur montre à Messenak comment arranger un lièvre, puis le cuisiner.',
-    avis: 'Cette vidéo montre la préparation d’un animal pour le repas.',
-    statut: 'en réserve',
-    noteValidation: 'Le site d’origine avertit que certaines images peuvent heurter la sensibilité. Vidéo de 10 min 45 s : choisir un ou deux extraits (la préparation, la recette) et décider du public visé.' }
+    avis: 'Cette vidéo montre de près comment on dépouille et découpe un lièvre. Le site d’origine prévient que certaines images peuvent heurter la sensibilité.',
+    statut: 'à valider',
+    noteValidation: 'Le site d’origine avertit que certaines images peuvent heurter la sensibilité. Vidéo de 10 min 45 s, jouée en entier : la recette commence vers 9 minutes. Décider du public visé.' }
 };
 
 /* Liens mot → capsules. L'ordre de la liste est l'ordre des boutons de choix. */

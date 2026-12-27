@@ -1,7 +1,7 @@
 # Innu-aitun : capsules à valider
 
-Bulle « Innu-aitun » (branche `bulle-innu-aitun`, 27 déc. 2026). Sur certaines fiches, une
-bulle facultative présente une vidéo d'archives liée au mot. À l'essai : 23 capsules
+Bulle « Innu-aitun » (dans `main` depuis le 27 déc. 2026, à l'essai). Sur certaines fiches, une
+bulle facultative présente une vidéo d'archives liée au mot. À l'essai : 24 capsules
 tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la
 Côte-Nord, 2010), pour 20 mots. Chaque vidéo joue en entier. Tout est « à valider » tant
 que Virginie Michel, Noëlla Mckenzie ou Hubert Lessart ne l'ont pas confirmé. Après
@@ -9,7 +9,7 @@ validation, passer `statut` à `'validé'` et remplir `vsrc` (nom complet, date)
 `AI_CAPSULES` (js/aitun.js).
 
 Pour voir une capsule dans le jeu : ouvrir la fiche du mot, puis toucher le bouton vert « Innu-aitun » (la raquette), dans le coin supérieur droit de la fiche.
-Asham, Ush, Kun et Uapush ont deux vidéos : la bulle offre un bouton par sujet.
+Asham, Ush et Kun ont deux vidéos, Uapush en a trois : la bulle offre un bouton par sujet.
 
 ## Les huit premières capsules
 
@@ -24,7 +24,7 @@ Asham, Ush, Kun et Uapush ont deux vidéos : la bulle offre un bouton par sujet.
 | Uapush (lièvre) | [Piège à lièvre](https://www.nametauinnu.ca/fr/culture/outil/detail/36/58.html) | 1 min 34 s | Jean-Baptiste Bellefleur | Jean-Baptiste Bellefleur montre un piège à lièvre, une technique apprise d'un aîné. | | | |
 | Nissi-pishimᵘ (mai) | [Visite guidée 5 : printemps](https://www.nametauinnu.ca/fr/visite/detail/79.html). Le nom du mois est expliqué de 0:09 à 0:15. | 5 min 36 s | Messenak et Zacharie Bellefleur | Que veut dire le nom du mois de mai ? La réponse est au tout début de la vidéo, qui raconte ensuite le printemps et la pêche au saumon. | | | |
 
-## Les quinze capsules ajoutées ensuite
+## Les seize capsules ajoutées ensuite
 
 | Mot | Capsule | Durée | Qui parle | Amorce dans le jeu | À savoir | Parler OK ? | Convient aux élèves ? | Amorce OK ? |
 |---|---|---|---|---|---|---|---|---|
@@ -43,6 +43,7 @@ Asham, Ush, Kun et Uapush ont deux vidéos : la bulle offre un bouton par sujet.
 | Katshishkutamatsheutshuap (une école) | [Visite guidée 2 : l'école](https://www.nametauinnu.ca/fr/visite/detail/76.html) | 2 min 16 s | Messenak | Messenak raconte son entrée à la maternelle, à La Romaine. Aimera-t-il l'école ? | Narration en français. Messenak dit sa peur de devenir « pensionnaire » comme son grand-père. | | | |
 | Patshuianitshuap (une tente de toile) | [Campement d'automne : l'organisation](https://www.nametauinnu.ca/fr/nomade/detail/35/13.html) | 3 min 12 s | Marie-Clara Jourdain, Pelache Mark, narration | Où monter la tente ? Deux choses comptent : le bois de chauffage et l'abri contre le vent. Regarde et écoute. | La tente de toile est montée à partir de 2 min 30 s. | | | |
 | Kanikamusht (un chanteur) | [Innu Nikamu : concert de Kashtin](https://www.nametauinnu.ca/fr/culture/nation/detail/65/77.html) | 8 min 27 s | Le groupe Kashtin | En 1988, le groupe Kashtin chante au festival Innu Nikamu, à Mani-utenam. Tout le monde connaît les chansons par cœur. | Sans sous-titres. Droits sur la musique à vérifier à part. | | | |
+| Uapush (lièvre) | [Lièvre : préparation](https://www.nametauinnu.ca/fr/culture/outil/detail/36/71.html) | 10 min 45 s | Zacharie Bellefleur | Zacharie Bellefleur montre à Messenak comment arranger un lièvre, puis le cuisiner. | Ajoutée le 27 déc. 2026. On voit de près le lièvre dépouillé et découpé; le site avertit que certaines images peuvent heurter la sensibilité. Avis dans la bulle. La recette commence vers 9 minutes. | | | |
 
 ## Questions
 
@@ -83,21 +84,15 @@ Asham, Ush, Kun et Uapush ont deux vidéos : la bulle offre un bouton par sujet.
    castor (4 min 49 s) : est-ce trop long pour une bulle ? L'amorce dit où regarder.
 14. **Castor et grand-mère.** Le lien avec le mot est mince pour le castor (on ne voit
    pas l'animal) et, pour Nukum, la vidéo parle de l'arrière-grand-mère. Les garder ?
-
-## En réserve
-
-| Mot | Capsule | Durée | Pourquoi en réserve |
-|---|---|---|---|
-| Uapush (lièvre) | [Lièvre : préparation](https://www.nametauinnu.ca/fr/culture/outil/detail/36/71.html), avec Zacharie Bellefleur et Messenak | 10 min 45 s | Le site avertit que certaines images peuvent heurter la sensibilité. À voir ensemble avant de l'afficher : décider si elle convient, et pour quel public. |
-
-Une capsule en réserve n'apparaît pas dans le jeu.
+15. **La préparation du lièvre.** Troisième vidéo de Uapush, de 10 min 45 s : on y voit de
+   près le lièvre dépouillé, vidé et découpé. Convient-elle aux élèves, et à partir de quel âge ?
 
 ## Droits
 
 Céline Bellefleur a confirmé que le contenu de Nametau innu peut servir à Meshkanau
 (décembre 2026). La [page des droits du site](https://www.nametauinnu.ca/fr/accueil/droits.html)
 demande une autorisation du Musée régional de la Côte-Nord pour copier ou republier le
-contenu. À obtenir par écrit avant la fusion dans `main` :
+contenu. À obtenir par écrit :
 
 - lire les vidéos à partir de l'hébergement actuel;
 - reprendre les sous-titres français et les images d'aperçu;

@@ -388,6 +388,30 @@ const AI_SOUS_TITRES = {
     [171.01,175.81,"Elle est aussi facile à monter\nque le tipi et, en prime,"],
     [175.88,178.65,"accepte d'héberger\nun petit poêle de métal"],
     [178.72,181.56,"avec lequel les gens\nfont la cuisine."]
+  ],
+  "NI-068": [
+    [7.29,19.53,"Messenak, tu vas voir\ncomment on arrange un lièvre."],
+    [28.06,30.59,"Je l'ai pogné au collet."],
+    [37.91,41.23,"Toi, tu vas être sûrement\nun expert pour pogner le lièvre."],
+    [50.89,53.08,"La peau est fragile."],
+    [53.15,58.73,"Si la peau n'est pas brisée\ntu peux t'en servir"],
+    [58.79,61.69,"pour te réchauffer les pieds."],
+    [88.48,92,"Là on est rendu aux palettes."],
+    [114.29,119.26,"Faut pas oublier de faire\nattention avec ton couteau."],
+    [130.42,134.82,"Si tu fais ça de cette façon-là,"],
+    [134.89,138.26,"tu seras sûrement\nun bon cuisinier."],
+    [192.09,195.25,"Je ne sais pas encore"],
+    [195.32,199.86,"avec quoi je vais\naccompagner ce lièvre."],
+    [220.29,226.16,"La tête est encore gelée."],
+    [326.66,331,"Es-tu toujours attentif?"],
+    [424.08,428.86,"Tu devrais me complimenter\npour le repas qui s'en vient."],
+    [508.06,511.69,"Faut enlever le fiel."],
+    [545.22,547.56,"Faut pas que j'oublie le sel."],
+    [590.19,593.92,"C'est prêt à cuire."],
+    [604.45,607.82,"C'est ça ma recette."],
+    [607.88,613.79,"Bon, tes cours sont terminés\npour aujourd'hui,"],
+    [613.86,618.06,"ça va aller à demain."],
+    [618.12,624.96,"La suite demain avec\nle chef Henri Bernard."]
   ]
 };
 
