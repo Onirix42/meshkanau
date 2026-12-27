@@ -129,9 +129,10 @@ Sur certaines fiches, le bouton « Innu-aitun » ouvre une bulle culturelle : un
 - C'est facultatif : rien ne s'ouvre, ne joue ni ne se charge tout seul. La vidéo n'est demandée qu'au moment où l'on appuie sur lecture.
 - La bulle n'apparaît jamais pendant une question de défi, seulement en exploration et après la correction.
 - Un mot peut avoir plusieurs vidéos (pour le lièvre : le piège, la neige du lièvre, plus tard la préparation et la recette). La bulle offre alors un bouton par sujet. Une même vidéo peut servir à plusieurs mots.
-- Une capsule est une vidéo entière ou un extrait (début et fin en secondes), de 30 secondes à 3 minutes environ, avec les sous-titres français de l'archive, le nom des personnes qu'on voit ou qu'on entend, le crédit et un lien vers la page d'origine (masqué en mode Classe).
+- Chaque vidéo joue en entier, normalement, dans la bulle (de 27 secondes à 10 minutes), avec les sous-titres français de l'archive quand ils existent, le nom des personnes qu'on voit ou qu'on entend, le crédit et un lien vers la page d'origine (masqué en mode Classe). Quand le passage lié au mot arrive tard, l'amorce dit où il est. Un avis précède les vidéos de chasse.
+- Le symbole des capsules culturelles est une raquette (asham), sur le bouton.
 - Les vidéos ne sont pas copiées dans le dépôt : elles sont lues à partir de l'archive, comme les sons. Elles demandent une connexion Internet.
-- Pilote : huit capsules tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la Côte-Nord, 2010), pour sept mots : Asham, Ush, Kun, Mishkumi, Tshishikau-pishimᵘ, Uapush et Nissi-pishimᵘ. Toutes sont « à valider » (`docs/innu-aitun-validation.md`).
+- À l'essai : 23 capsules tirées de [Nametau innu](https://www.nametauinnu.ca/fr/accueil.html) (Musée régional de la Côte-Nord, 2010), pour 20 mots : Asham, Ush, Patshuianitshuap, Kun, Mishkumi, Tshishikau-pishimᵘ, Nutin, Utshekatakᵘ, Kashkuan, Epishiminishkueu, Nissi-pishimᵘ, Uapush, Uinashkᵘ, Amishkᵘ, Atikᵘ, Nishk, Uapineu, Nukum, Katshishkutamatsheutshuap et Kanikamusht. Toutes sont « à valider » (`docs/innu-aitun-validation.md`).
 - Le mode Classe permet de retirer la bulle (`sans=aitun`).
 
 Le contenu est dans `js/aitun.js`, en trois registres : les archives (`AI_SOURCES` : détenteur des droits, autorisation, crédit), les capsules (`AI_CAPSULES`) et les liens mot → capsules (`AI_MOTS`). D'autres archives (ITUM, archives personnelles, familles) s'ajoutent comme de nouvelles sources, sans toucher au vocabulaire.
@@ -215,7 +216,7 @@ Le détail est dans la [feuille de route](ROADMAP.md). En bref :
 - verbes : 80 premiers verbes en ligne (26 déc. 2026), dont dix avec leurs formes Niń, Tshiń et Uiń, à valider et à enregistrer à Uashat; ensuite, phrases courtes, avec le son du mot puis une phrase d'exemple (cinq mots qui relient sont déjà en ligne);
 - mots du cahier de Virginie Michel : 226 mots et sept tuiles ajoutés le 26 déc. 2026, à valider (`docs/cahier-virginie-validation.md`); photos à fournir pour le campement et les objets de tradition;
 - achat des domaines meshkanau.ca et meshkanau.com;
-- photos d'objets culturels innus; capsules sur l'innu-aitun : bulle à l'essai sur la branche `bulle-innu-aitun`, avec huit capsules de Nametau innu, à valider avant la fusion;
+- photos d'objets culturels innus; capsules sur l'innu-aitun : bulle à l'essai sur la branche `bulle-innu-aitun`, avec 23 capsules de Nametau innu pour 20 mots, à valider avant la fusion;
 - enregistrements faits à Uashat, avec le consentement des personnes enregistrées;
 - plus tard, un jeu de dés coopératif pour la classe et la famille.
 

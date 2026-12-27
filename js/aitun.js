@@ -15,7 +15,7 @@
    TROIS REGISTRES
    - AI_SOURCES  : les archives (une entrée par archive : détenteur des droits,
                    autorisation obtenue, formule de crédit).
-   - AI_CAPSULES : les capsules (une vidéo ou un extrait de vidéo).
+   - AI_CAPSULES : les capsules (une vidéo d'archives, jouée en entier).
    - AI_MOTS     : les liens mot → capsules. Un mot peut avoir plusieurs capsules
                    (le piège, la préparation, la recette…) : la bulle offre alors
                    un choix par sujet. Une capsule peut servir à plusieurs mots.
@@ -29,9 +29,10 @@
                  dans le dépôt : elles sont lues à partir de l'archive.
       - affiche : image d'aperçu (facultatif).
       - page   : page d'origine, pour le lien « Voir sur … ».
-      - duree  : durée de la vidéo complète, en secondes.
-      - debut, fin : pour un extrait, en secondes (facultatif). Viser de
-                 30 secondes à 3 minutes.
+      - duree  : durée de la vidéo, en secondes.
+      - debut, fin : bornes d'un extrait, en secondes (facultatif). Aucune
+                 capsule ne s'en sert : les vidéos jouent en entier, normalement.
+                 Quand le passage lié au mot arrive tard, l'amorce dit où il est.
       - avec   : personnes qu'on voit ou qu'on entend, telles que créditées par
                  l'archive.
       - t      : phrase d'amorce du mode 📖 Écrit.
@@ -77,7 +78,7 @@ const AI_NI_PAGES = 'https://www.nametauinnu.ca/fr/';
 const AI_NI_ST = 'https://www.nametauinnu.ca/srt/fr/';
 
 const AI_CAPSULES = {
-  /* ---------- Pilote : huit capsules de Nametau innu ---------- */
+  /* ---------- Premières capsules : huit vidéos de Nametau innu ---------- */
   'NI-045': { source: 'NI', sujet: 'Son importance',
     media: AI_NI_CLIPS + '045.mp4', affiche: AI_NI_AFFICHES + '48_splash.jpg',
     page: AI_NI_PAGES + 'culture/outil/detail/39/48.html', soustitres: AI_NI_ST + '045.vtt', duree: 173,
@@ -124,11 +125,117 @@ const AI_CAPSULES = {
   'NI-210': { source: 'NI', sujet: 'Le nom du mois',
     media: AI_NI_CLIPS + '210.mp4', affiche: AI_NI_AFFICHES + '189_splash.jpg',
     page: AI_NI_PAGES + 'visite/detail/79.html', soustitres: AI_NI_ST + '210.vtt', duree: 336,
-    debut: 8, fin: 30,
-    avec: 'Zacharie Bellefleur',
-    t: 'Zacharie Bellefleur dit ce que veut dire le nom du mois de mai.',
+    avec: 'Messenak et Zacharie Bellefleur',
+    t: 'Que veut dire le nom du mois de mai ? La réponse est au tout début de la vidéo, qui raconte ensuite le printemps et la pêche au saumon.',
     statut: 'à valider',
-    noteValidation: 'Le sous-titre de la source écrit « nissi-pishim » : à décider pour le mode oral. Comparer avec la fiche « Derrière le mot » de mai (mois de l’oie).' },
+    noteValidation: 'Le passage sur le nom du mois va de 0:09 à 0:15. Le sous-titre de la source écrit « nissi-pishim » : à décider pour le mode oral. Comparer avec la fiche « Derrière le mot » de mai (mois de l’oie).' },
+
+  /* ---------- Suite : les quinze autres paires repérées dans l'analyse ---------- */
+  'NI-106': { source: 'NI', sujet: 'La neige ronde',
+    media: AI_NI_CLIPS + '106.mp4', affiche: AI_NI_AFFICHES + '108_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/108.html', soustitres: AI_NI_ST + '106.vtt', duree: 37,
+    avec: 'Basile Bellefleur',
+    t: 'Faut-il toujours des raquettes pour marcher sur la neige ? Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-051': { source: 'NI', sujet: 'Le premier essai',
+    media: AI_NI_CLIPS + '051.mp4', affiche: AI_NI_AFFICHES + '54_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/27/54.html', soustitres: AI_NI_ST + '051.vtt', duree: 102,
+    avec: 'Jean-Baptiste Bellefleur',
+    t: 'Jean-Baptiste Bellefleur essaie un canot neuf. Quel jour ne faut-il jamais le mettre à l’eau pour la première fois ?',
+    statut: 'à valider' },
+  'NI-110': { source: 'NI', sujet: 'Le vent du chasseur',
+    media: AI_NI_CLIPS + '110.mp4', affiche: AI_NI_AFFICHES + '112_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/112.html', soustitres: AI_NI_ST + '110.vtt', duree: 118,
+    avec: 'Basile Bellefleur',
+    t: 'Pourquoi le chasseur marche-t-il face au vent ? Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-100': { source: 'NI', sujet: 'L’étoile du jour',
+    media: AI_NI_CLIPS + '100.mp4', affiche: AI_NI_AFFICHES + '102_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/102.html', soustitres: AI_NI_ST + '100.vtt', duree: 137,
+    avec: 'Basile Bellefleur',
+    t: 'Avant le lever du jour, une étoile annonce le soleil. Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-101': { source: 'NI', sujet: 'Lire les nuages',
+    media: AI_NI_CLIPS + '101.mp4', affiche: AI_NI_AFFICHES + '103_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/103.html', soustitres: AI_NI_ST + '101.vtt', duree: 157,
+    avec: 'Basile Bellefleur',
+    t: 'Que disent les nuages sur le temps qu’il fera demain ? Écoute Basile Bellefleur.',
+    statut: 'à valider' },
+  'NI-103': { source: 'NI', sujet: 'La neige de février',
+    media: AI_NI_CLIPS + '103.mp4', affiche: AI_NI_AFFICHES + '105_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/44/105.html', soustitres: AI_NI_ST + '103.vtt', duree: 133,
+    avec: 'Basile Bellefleur',
+    t: 'En février tombe une neige qui restera jusqu’au printemps. Écoute Basile Bellefleur.',
+    statut: 'à valider',
+    noteValidation: 'La vidéo parle de la neige de février, pas de l’origine du nom du mois : à comparer avec l’explication apprise par Virginie et Noëlla.' },
+  'NI-038': { source: 'NI', sujet: 'La chasse du printemps',
+    media: AI_NI_CLIPS + '038.mp4', affiche: AI_NI_AFFICHES + '41_splash.jpg',
+    page: AI_NI_PAGES + 'nomade/detail/30.html', duree: 217,
+    avec: '',
+    t: 'Au printemps, quand les rivières sont libres de glace, on s’approche des outardes en chaloupe, cachée sous des branches d’épinette. Regarde.',
+    avis: 'Cette vidéo montre une chasse aux outardes.',
+    statut: 'à valider',
+    noteValidation: 'Sans sous-titres. Aucune personne n’est créditée par l’archive.' },
+  'NI-054': { source: 'NI', sujet: 'Le collet',
+    media: AI_NI_CLIPS + '054.mp4', affiche: AI_NI_AFFICHES + '57_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/36/57.html', duree: 93,
+    avec: '',
+    t: 'En forêt, une longue racine souple et une perche suffisent pour attraper la perdrix. Regarde.',
+    avis: 'Cette vidéo montre la capture d’une perdrix.',
+    statut: 'à valider',
+    noteValidation: 'Sans sous-titres ni paroles créditées (musique : Rodrigue Fontaine, Bill St-Onge, Luc Bacon). Le mot de Meshkanau désigne le lagopède des saules; l’oiseau de la vidéo est à identifier.' },
+  'NI-052': { source: 'NI', sujet: 'Le collet',
+    media: AI_NI_CLIPS + '052.mp4', affiche: AI_NI_AFFICHES + '55_splash.jpg',
+    page: AI_NI_PAGES + 'culture/outil/detail/36/55.html', soustitres: AI_NI_ST + '052.vtt', duree: 211,
+    avec: 'Agathe Pietacho',
+    t: 'Agathe Pietacho pose un collet à marmotte avec ce qu’elle a sous la main. Regarde et écoute.',
+    statut: 'à valider',
+    noteValidation: 'À 3 min 18 s, une blague d’adulte (« Il nous reste encore du temps pour faire l’amour ») : à décider avant de montrer la vidéo à des élèves.' },
+  'NI-183': { source: 'NI', sujet: 'En canot chez le castor',
+    media: AI_NI_CLIPS + '183.mp4', affiche: AI_NI_AFFICHES + '171_splash.jpg',
+    page: AI_NI_PAGES + 'culture/territoire/detail/48/171.html', soustitres: AI_NI_ST + '183.vtt', duree: 289,
+    avec: 'Brian Bellefleur',
+    t: 'Les castors inondent parfois de grandes étendues. On les traverse alors en canot. Regarde bien à partir de 3 minutes.',
+    statut: 'à valider',
+    noteValidation: 'On ne voit pas l’animal; les canots passent par-dessus ce qui semble être ses barrages (vers 3:00 et 3:40). Brian Bellefleur raconte ses souvenirs d’enfance et la fabrication des canots, pas le castor : lien avec le mot à confirmer.' },
+  'NI-212': { source: 'NI', sujet: 'La première chasse',
+    media: AI_NI_CLIPS + '212.mp4', affiche: AI_NI_AFFICHES + '191_splash.jpg',
+    page: AI_NI_PAGES + 'visite/detail/81.html', soustitres: AI_NI_ST + '212.vtt', duree: 631,
+    avec: 'Messenak et Zacharie Bellefleur',
+    t: 'Messenak part chasser son premier caribou avec son grand-père, Zacharie Bellefleur. La chasse commence vers 7 min 40 s.',
+    avis: 'Cette vidéo montre une tente à suer, puis une chasse au caribou. Le site d’origine prévient que certaines images peuvent heurter la sensibilité.',
+    statut: 'à valider',
+    noteValidation: 'Avant la chasse : tente à suer (matutishan), tambour, légende de l’aigle et maîtres des animaux. Contenu spirituel : accord des porteurs de savoir à obtenir.' },
+  'NI-208': { source: 'NI', sujet: 'La visite au campement',
+    media: AI_NI_CLIPS + '208.mp4', affiche: AI_NI_AFFICHES + '187_splash.jpg',
+    page: AI_NI_PAGES + 'visite/detail/77.html', soustitres: AI_NI_ST + '208.vtt', duree: 239,
+    avec: 'Messenak et Zacharie Bellefleur',
+    t: 'Messenak et son grand-père, Zacharie Bellefleur, partent en motoneige rejoindre son arrière-grand-mère à son campement d’hiver.',
+    avis: 'Le site d’origine prévient que certaines images peuvent heurter la sensibilité.',
+    statut: 'à valider',
+    noteValidation: 'Dans la vidéo, le mot désigne l’arrière-grand-mère; la fiche de Meshkanau dit « Ma grand-mère ». On y parle aussi de l’arrière-grand-père décédé, joueur de tambour, et d’un rêve.' },
+  'NI-207': { source: 'NI', sujet: 'La maternelle',
+    media: AI_NI_CLIPS + '207.mp4', affiche: AI_NI_AFFICHES + '186_splash.jpg',
+    page: AI_NI_PAGES + 'visite/detail/76.html', soustitres: AI_NI_ST + '207.vtt', duree: 136,
+    avec: 'Messenak',
+    t: 'Messenak raconte son entrée à la maternelle, à La Romaine. Aimera-t-il l’école ?',
+    statut: 'à valider',
+    noteValidation: 'Narration en français. Messenak dit sa peur de devoir partir comme son grand-père, « pensionnaire » : à décider pour les élèves.' },
+  'NI-010': { source: 'NI', sujet: 'Monter le campement',
+    media: AI_NI_CLIPS + '010.mp4', affiche: AI_NI_AFFICHES + '13_splash.jpg',
+    page: AI_NI_PAGES + 'nomade/detail/35/13.html', soustitres: AI_NI_ST + '010.vtt', duree: 192,
+    avec: 'Marie-Clara Jourdain et Pelache Mark',
+    t: 'Où monter la tente ? Deux choses comptent : le bois de chauffage et l’abri contre le vent. Regarde et écoute.',
+    statut: 'à valider',
+    noteValidation: 'La tente de toile est montée à partir de 2 min 30 s. Graphie « Pelache Mark » reprise du site (« Pelashe Mark » sur une autre page) : à vérifier.' },
+  'NI-074': { source: 'NI', sujet: 'Kashtin en concert',
+    media: AI_NI_CLIPS + '074.mp4', affiche: AI_NI_AFFICHES + '77_splash.jpg',
+    page: AI_NI_PAGES + 'culture/nation/detail/65/77.html', duree: 507,
+    avec: 'le groupe Kashtin',
+    t: 'En 1988, le groupe Kashtin chante au festival Innu Nikamu, à Mani-utenam. Tout le monde connaît les chansons par cœur.',
+    o: 'En 1988, le groupe Kashtin chante à Mani-utenam. Tout le monde connaît les chansons par cœur.',
+    statut: 'à valider',
+    noteValidation: 'Concert de 8 min 27 s, sans sous-titres. Les droits sur la musique ne relèvent pas seulement du musée : à vérifier avant toute publication.' },
 
   /* ---------- En réserve : capsules repérées, hors de l'application ---------- */
   'NI-068': { source: 'NI', sujet: 'La préparation et la recette',
@@ -143,17 +250,31 @@ const AI_CAPSULES = {
 
 /* Liens mot → capsules. L'ordre de la liste est l'ordre des boutons de choix. */
 const AI_MOTS = {
-  ca_snowshoe: ['NI-045'],             /* Asham · une raquette */
-  ca_canoe: ['NI-050'],                /* Ush · un canot */
+  ca_snowshoe: ['NI-045', 'NI-106'],   /* Asham · une raquette */
+  ca_canoe: ['NI-050', 'NI-051'],      /* Ush · un canot */
+  ca_tent: ['NI-010'],                 /* Patshuianitshuap · une tente de toile */
   me_groundsnow: ['NI-104', 'NI-105'], /* Kun · la neige au sol */
   me_ice: ['NI-102'],                  /* Mishkumi · de la glace */
   me_sun: ['NI-099'],                  /* Tshishikau-pishimᵘ · le soleil */
+  me_wind: ['NI-110'],                 /* Nutin · il vente */
+  me_star: ['NI-100'],                 /* Utshekatakᵘ · une étoile */
+  me_cloud: ['NI-101'],                /* Kashkuan · un nuage */
+  m02: ['NI-103'],                     /* Epishiminishkueu · février */
+  m05: ['NI-210'],                     /* Nissi-pishimᵘ · mai */
   a_hare: ['NI-055', 'NI-104', 'NI-068'], /* Uapush · lièvre */
-  m05: ['NI-210']                      /* Nissi-pishimᵘ · mai */
+  a_marmot: ['NI-052'],                /* Uinashkᵘ · marmotte */
+  a_beaver: ['NI-183'],                /* Amishkᵘ · castor */
+  a_caribou: ['NI-212'],               /* Atikᵘ · caribou */
+  oi_nishk: ['NI-038'],                /* Nishk · outarde */
+  oi_uapineu: ['NI-054'],              /* Uapineu · lagopède des saules */
+  fa_grandmother: ['NI-208'],          /* Nukum · ma grand-mère */
+  bt_school: ['NI-207'],               /* Katshishkutamatsheutshuap · une école */
+  mt_singer: ['NI-074']                /* Kanikamusht · un chanteur */
 };
 
-/* Dessin au trait du bouton (viewBox 0 0 40 40), comme les dessins de « Derrière le mot » : une tente et son feu. */
-const AI_PIC = '<path d="M4 33L20 8l16 25M2 33h36M20 8l-3-4M20 8l3-4"/><path d="M20 33c-2.6 0-4.4-1.8-4.4-4.2 0-2.6 2.4-3.8 3-6.8 3 1.8 5.8 4.2 5.8 7 0 2.2-1.8 4-4.4 4z"/>';
+/* Dessin au trait du bouton (viewBox 0 0 40 40), comme les dessins de « Derrière le mot » : une raquette (asham),
+   avec son cadre, ses deux traverses et son tressage. */
+const AI_PIC = '<g transform="rotate(45 20 20)"><path d="M20 1c7 0 10 5.5 10 11.5 0 7.5-6 12-10 20.5-4-8.5-10-13-10-20.5C10 6.5 13 1 20 1z"/><path d="M10.8 9h18.4M12.3 19.5h15.4"/><path stroke-width="3.2" d="M20 33.5v4.5"/><path stroke-width="1.1" d="M12 9l10.5 10.5M17 9l10 10M22 9l7 7M28 9L17.5 19.5M23 9L13 19M18 9l-7 7M15.5 9L20 4l4.5 5M15 19.5l5 8 5-8"/></g>';
 
 /* Capsules visibles d'un mot, dans l'ordre de AI_MOTS. */
 function aitunCapsules(id) {
