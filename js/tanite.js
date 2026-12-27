@@ -256,8 +256,8 @@ const Tanite = (() => {
         let cl = null, moved = false;
         const mv = ev => {
           if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
-          if (!moved) { moved = true; Q.drag = true; cl = document.createElement('img'); cl.src = FILLE.src; cl.className = 'tafantome'; cl.style.cssText = `position:fixed;pointer-events:none;z-index:60;width:${w}px;height:${h}px`; document.body.appendChild(cl); el.style.opacity = '.3'; }
-          cl.style.left = ev.clientX - dx + 'px'; cl.style.top = ev.clientY - dy + 'px';
+          if (!moved) { moved = true; Q.drag = true; cl = document.createElement('img'); cl.src = FILLE.src; cl.className = 'tafantome'; cl.style.cssText = `position:fixed;pointer-events:none;z-index:60;width:${w / ZF}px;height:${h / ZF}px`; document.body.appendChild(cl); el.style.opacity = '.3'; }
+          cl.style.left = (ev.clientX - dx) / ZF + 'px'; cl.style.top = (ev.clientY - dy) / ZF + 'px';
           const p = pieds(stage, ev.clientX - dx + w / 2, ev.clientY - dy + h);
           stage.classList.toggle('hover', p.dans);
         };

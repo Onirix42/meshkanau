@@ -170,7 +170,7 @@ const Oiseaux = (() => {
         q += `<p>Comment s’appelle-t-il ${t.sa === 'pipun' ? 'en hiver' : 'en été'} ?</p><div class="choices">${opts.map(x => btn('p1', x, esc(x))).join('')}</div>`;
       }
     }
-    P.innerHTML = `<span class="pill">Plumage ${S.i + 1} / ${N}${S.st === 2 ? ' · étape 2' : ''}</span><div class="progress"><div style="width:${S.i / N * 100}%"></div></div>${q}<div id="feedback" class="feedback" role="status" aria-live="polite">${S.msg || (S.st === 1 ? (ORAL() ? 'Touche une image.' : 'Touche une des deux images.') : 'Choisis, puis vérifie.')}</div><p>${S.done ? `<button class="primary" onclick="Oiseaux.next()">${S.i + 1 < N ? 'Oiseau suivant' : 'Voir mon résultat'}</button>` : S.st === 2 ? `<button class="primary" onclick="Oiseaux.check2()">Vérifier</button>` : ''}</p>`;
+    P.innerHTML = `<span class="pill">Plumage ${S.i + 1} / ${N}${S.st === 2 ? ' · étape 2' : ''}</span><div class="progress"><div style="width:${S.i / N * 100}%"></div></div>${q}<div id="feedback" class="feedback" role="status" aria-live="polite">${S.msg || (S.st === 1 ? (ORAL() ? 'Touche une image.' : 'Touche une des deux images.') : 'Choisis, puis vérifie.')}</div><p>${S.done ? `<button class="primary" onclick="Oiseaux.next()">${S.i + 1 < N ? 'Oiseau suivant' : 'Voir mon résultat'}</button>` : S.st === 2 ? `<button class="primary" onclick="Oiseaux.check2()">✓ Vérifier</button>` : ''}</p>`;
   }
   /* ordre mélangé mais stable pour une manche (ne change pas à chaque clic) */
   function shuffleFixed(a, seed) { let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) | 0; return (h & 1) ? [...a].reverse() : a }

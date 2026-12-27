@@ -194,7 +194,7 @@ const Liens = (() => {
         <div class="litablette" id="liTab" role="group" aria-label="Sur la table">${tablette.map(id => `<button type="button" class="lidrag" data-id="${id}" aria-label="${ORAL() ? 'Image' : esc(cap(nomBas(id)))} : mettre dans le panier">${carteNom(id)}</button>`).join('') || '<span class="small">La table est vide.</span>'}</div>
         <div class="lidrop" id="liDrop" role="group" aria-label="Le panier"><span class="liin">${Q.dans.map(id => `<button type="button" class="lidrag dans" data-id="${id}" aria-label="${ORAL() ? 'Image' : esc(cap(nomBas(id)))} : enlever du panier"><img src="${img(id)}" alt=""></button>`).join('')}</span><img class="bk" src="${BASKET}" alt=""></div>
       </div>
-      <p class="jacts"><button id="liverif" class="primary" ${Q.dans.length && !Q.rep ? '' : 'disabled'} onclick="Liens.verifier()">✔️ Vérifier</button><button id="linext" class="primary" hidden onclick="Liens.suivant()">${Q.i === Q.queue.length - 1 ? 'Voir le bilan' : 'Commande suivante'}</button></p>
+      <p class="jacts"><button id="liverif" class="primary" ${Q.dans.length && !Q.rep ? '' : 'disabled'} onclick="Liens.verifier()">✓ Vérifier</button><button id="linext" class="primary" hidden onclick="Liens.suivant()">${Q.i === Q.queue.length - 1 ? 'Voir le bilan' : 'Commande suivante'}</button></p>
       <div id="lifb" class="feedback" role="status" aria-live="polite">${Q.msg || 'Qu’est-ce qui va dans le panier ?'}</div></div>`;
     $('panel').innerHTML = '';
     Q.msg = '';
@@ -246,8 +246,8 @@ const Liens = (() => {
         let cl = null, moved = false; const x0 = e.clientX, y0 = e.clientY;
         const mv = ev => {
           if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
-          if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('lifantome'); cl.style.cssText = `position:fixed;pointer-events:none;z-index:60;width:${r0.width}px;height:${r0.height}px;left:${r0.left}px;top:${r0.top}px`; document.body.appendChild(cl); b.style.opacity = '.35'; }
-          cl.style.left = ev.clientX - dx + 'px'; cl.style.top = ev.clientY - dy + 'px';
+          if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('lifantome'); cl.style.cssText = `position:fixed;pointer-events:none;z-index:60;width:${r0.width / ZF}px;height:${r0.height / ZF}px;left:${r0.left / ZF}px;top:${r0.top / ZF}px`; document.body.appendChild(cl); b.style.opacity = '.35'; }
+          cl.style.left = (ev.clientX - dx) / ZF + 'px'; cl.style.top = (ev.clientY - dy) / ZF + 'px';
           drop.classList.toggle('hover', !depuisPanier && dedans(drop, ev.clientX, ev.clientY));
           tab.classList.toggle('hover', depuisPanier && !dedans(drop, ev.clientX, ev.clientY));
         };
