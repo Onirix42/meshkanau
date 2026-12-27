@@ -161,6 +161,21 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
       dans `js/catalogue.js` pour « Prépare… » en mode oral).
 - [ ] Essai par Hubert Lessart et les enseignants au retour de janvier 2027.
 
+### Cartons à imprimer (branche `cartons-imprimables`, 27 décembre 2026)
+
+- [x] Page `cartes.html` : choix des thématiques, du type de carton (image et fiche,
+      image et dos Meshkanau, image, mot et dos Meshkanau) et des options (en double,
+      recto seulement); aperçu des feuilles avant l'impression; PDF créé dans le navigateur.
+- [x] 797 cartons numérotés de 1 à 797 (`js/cartes-numeros.js`), 12 par feuille Lettre,
+      63,5 mm de côté, une thématique à la fois. Un numéro attribué ne change plus.
+- [x] Jours et mois dessinés pour les cartons (les images du jeu ne sont pas modifiées).
+- [ ] Essai d'impression sur papier cartonné : alignement recto verso, netteté des images.
+- [ ] Après accord : lien vers `cartes.html` depuis l'accueil et le mode Classe.
+- [ ] Retirer la mention « Test, mots à valider » du pied de page après la validation
+      de Noëlla Mckenzie, Hubert Lessart et Virginie Michel.
+- [ ] À décider : mots présents dans deux thématiques (Mishtikᵘ, Utshekatakᵘ, Shiutakan,
+      Tutush-pimi, Katakumakanishit, Pakashimu-anakapeshakan…), qui donnent deux cartons.
+
 ### Défis et activités : interface revue (branche `defis-ui`, 26 décembre 2026)
 
 - [x] Glisser-déposer partagé (`js/glisser.js`) pour les défis où l'on place, trie ou

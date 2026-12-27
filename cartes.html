@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meshkanau · Cartons à imprimer</title>
+<meta name="description" content="Des cartons à imprimer pour apprendre l’innu-aimun sans écran : choisis les thématiques et le type de carton, regarde l’aperçu, puis télécharge le PDF.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#17541b">
+<style>
+@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* Mêmes couleurs et mêmes composants que index.html et classe.html (guide visuel d'ITUM) */
+:root{--ink:#26302c;--itum:#17541b;--teal:#17541b;--pale:#eaedea;--gold:#df7a49;--sand:#f9f6ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px Inter,system-ui,sans-serif;padding-bottom:96px}
+[hidden]{display:none!important}
+header{background:var(--itum);color:white;padding:22px max(20px,calc((100vw - 1150px)/2))}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.logolink{display:block;flex:none;border-radius:16%;line-height:0;transition:transform .15s}
+.logolink:hover{transform:scale(1.05)}
+.brand .logo{width:clamp(56px,7vw,72px);height:auto;border-radius:16%;box-shadow:0 0 0 2px #f9f6ed55,0 3px 10px #0004}
+h1{font-size:clamp(24px,4vw,36px);margin:0 0 5px;line-height:1.1;letter-spacing:.01em}
+.titlelink,.titlelink:visited{color:inherit;text-decoration:none}
+header p{margin:0;color:#eaedea}
+main{max-width:1150px;margin:22px auto;padding:0 16px;display:grid;gap:18px}
+h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:white;font-size:16px;display:grid;place-items:center}
+button{font:inherit;border-radius:12px;border:2px solid #c7dadb;padding:10px 15px;background:white;color:var(--ink);cursor:pointer;min-height:44px}
+button:hover{border-color:var(--teal);background:var(--pale)}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+button:disabled:hover{border-color:#c7dadb;background:white}
+.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:650}
+.primary:hover{background:#0f3d12;color:white;border-color:#0f3d12}
+.primary:disabled:hover{background:var(--teal);border-color:var(--teal)}
+.card{background:white;border-radius:22px;padding:22px;box-shadow:0 5px 20px #17541b14}
+.small{font-size:14px;color:#4b5550;line-height:1.5}
+a{color:#3b6563}
+.intro{background:white;border-radius:18px;padding:14px 18px;box-shadow:0 5px 20px #17541b14}
+.intro p{margin:0;line-height:1.45}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.raide{margin:0 0 14px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{font-size:14px;padding:6px 12px;min-height:38px}
+/* Thématiques (mêmes tuiles que le mode Classe) */
+.tgroup h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5c6660;margin:14px 0 8px}
+.tgroup:first-child h3{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}
+.tile{position:relative;display:flex;flex-direction:row;align-items:center;gap:10px;padding:6px;overflow:hidden;text-align:left;border:2px solid transparent;border-radius:14px;min-height:58px;background:white;box-shadow:0 1px 0 #17541b14,0 3px 10px #17541b17}
+.tile:hover{background:white;border-color:#c7dadb}
+.tile .art{flex:none;display:block;width:58px;aspect-ratio:16/9;background:#f1ece0;overflow:hidden;border-radius:8px}
+.tile .art img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tile b{font-size:13.5px;line-height:1.2;color:var(--teal);overflow-wrap:anywhere}
+.tile i{font-style:normal;font-size:12.5px;line-height:1.25;color:#5c6660}
+.tile[aria-pressed=true]{border-color:var(--gold);background:#fff8f3}
+.tile[aria-pressed=true] .tx{padding-right:28px}
+.tile[aria-pressed=true]::after{content:'✓';position:absolute;top:50%;right:8px;transform:translateY(-50%);width:24px;height:24px;line-height:24px;font-size:14px;text-align:center;border-radius:50%;background:var(--gold);color:white;font-weight:800;box-shadow:0 1px 4px #0003}
+/* Types de carton */
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.type{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left;padding:14px;border-radius:18px;border:3px solid #dfe5e0;background:white}
+.type:hover{background:white;border-color:#c7dadb}
+.type[aria-checked=true]{border-color:var(--gold);background:#fff8f3}
+.type .duo{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.type .duo div{flex:1;max-width:150px;min-width:0;text-align:center}
+.type .duo svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px #d9ded9,0 3px 8px #0002;background:white}
+.type .duo small{display:block;margin-top:5px;font-size:12px;color:#5c6660}
+.type .nom{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--teal);font-size:16px;line-height:1.25}
+.type .puce{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9aa59e;background:white;display:grid;place-items:center}
+.type[aria-checked=true] .puce{border-color:var(--gold);background:var(--gold)}
+.type[aria-checked=true] .puce::after{content:'';width:8px;height:8px;border-radius:50%;background:white}
+
+.type .txt{display:grid;gap:6px}
+.type p{margin:0;font-size:14px;line-height:1.45;color:#4b5550}
+/* Options */
+.aides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}
+.aide{display:flex;gap:12px;align-items:flex-start;text-align:left;border-radius:14px;padding:10px 14px}
+.aide .sw{flex:none;width:44px;height:26px;border-radius:13px;background:#c9cfca;position:relative;margin-top:2px;transition:background .15s}
+.aide .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:left .15s}
+.aide[aria-checked=true]{border-color:var(--teal)}
+.aide[aria-checked=true] .sw{background:var(--teal)}
+.aide[aria-checked=true] .sw::after{left:21px}
+.aide span.t{display:flex;flex-direction:column;gap:2px}
+.aide small{font-size:13px;color:#5c6660;line-height:1.4}
+/* Aperçu des feuilles */
+.vide{margin:6px 0 0;padding:26px 18px;border-radius:16px;background:var(--pale);text-align:center;line-height:1.5}
+.feuille{margin:16px 0 0;padding:14px;border-radius:16px;background:var(--pale)}
+.feuille figcaption{font-size:14px;font-weight:650;color:var(--teal);margin-bottom:10px}
+.feuille figcaption span{font-weight:400;color:#4b5550}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pages.seul{grid-template-columns:minmax(0,560px);justify-content:center}
+.pg small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5c6660;margin-bottom:5px}
+.pg svg{display:block;width:100%;height:auto;background:white;border-radius:4px;box-shadow:0 0 0 1px #d5dad5,0 6px 18px #17541b22}
+.plus{display:flex;justify-content:center;margin-top:16px}
+.attente{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px;color:#4b5550}
+.attente::before{content:'';width:20px;height:20px;border-radius:50%;border:3px solid #c7dadb;border-top-color:var(--teal);animation:tour .8s linear infinite}
+@keyframes tour{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.attente::before{animation:none}}
+/* Conseils */
+.conseils{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.conseils ol{margin:8px 0 0;padding-left:22px;line-height:1.55;font-size:15.5px}
+.conseils li{margin-bottom:6px}
+.legende{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:15.5px}
+.legende li{display:flex;align-items:center;gap:10px}
+.legende svg{flex:none;width:18px;height:18px}
+h3.t{font-size:16px;margin:0}
+/* Barre du bas : le résumé et le téléchargement, toujours sous la main */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:5;background:white;border-top:1px solid #17541b22;box-shadow:0 -6px 20px #17541b1f;padding:10px max(16px,calc((100vw - 1118px)/2));padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.barre .res{flex:1;min-width:180px;line-height:1.3}
+.barre .res b{display:block;color:var(--teal);font-size:16px}
+.barre .res span{font-size:13.5px;color:#4b5550}
+.barre .acts{display:flex;gap:8px;flex-wrap:wrap}
+.jauge{position:absolute;left:0;top:-4px;height:4px;width:0;background:var(--gold);transition:width .2s}
+.erreur{background:#fdecea;border:1px solid #f1b7ae;border-radius:14px;padding:14px 16px;line-height:1.5}
+footer{padding:4px 6px}
+@media (max-width:820px){
+  .types{grid-template-columns:1fr}
+  .type .duo div{max-width:170px}
+  .conseils{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .card{padding:16px;border-radius:18px}
+  .pages{gap:8px}
+  .feuille{padding:10px}
+  .barre{flex-wrap:nowrap;gap:10px}
+  .barre .res{min-width:0}
+  .barre .res b{font-size:14.5px}
+  .barre .res span{display:none}
+  .barre .acts{flex:none}
+  .barre .acts button{padding:10px 13px}
+  #bOuvrir{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><a class="logolink" href="./" aria-hidden="true" tabindex="-1" title="Ouvrir Meshkanau"><img class="logo" src="img/logo-meshkanau.webp" alt="" width="256" height="251"></a><div><h1><a class="titlelink" href="./" title="Ouvrir Meshkanau">Meshkanau</a></h1><p>Cartons à imprimer · Pour jouer en classe ou à la maison, sans écran</p></div></div></header>
+<main>
+  <div class="intro"><p><b>Kuei !</b> Prépare tes cartons en trois étapes : choisis les thématiques, puis le type de carton, et regarde l’aperçu. Le PDF se télécharge avec le bouton au bas de l’écran.</p></div>
+  <div class="erreur" id="erreur" hidden></div>
+
+  <section class="card" aria-labelledby="h1">
+    <div class="rhead"><h2 id="h1"><span class="no">1</span>Les thématiques</h2><div class="quick"><button type="button" id="bTout">Tout choisir</button><button type="button" id="bRien">Tout enlever</button></div></div>
+    <p class="small raide">Touche une ou plusieurs thématiques. Chaque mot donne un carton.</p>
+    <div id="themes"><div class="attente">Lecture des mots du jeu</div></div>
+  </section>
+
+  <section class="card" aria-labelledby="h2">
+    <h2 id="h2"><span class="no">2</span>Le type de carton</h2>
+    <p class="small raide">Les mêmes images, trois façons de jouer. Chaque carton mesure 63,5 mm de côté.</p>
+    <div class="types" id="types" role="radiogroup" aria-labelledby="h2"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h3">
+    <h2 id="h3"><span class="no">3</span>Les options</h2>
+    <p class="small raide">Au besoin seulement.</p>
+    <div class="aides">
+      <button type="button" class="aide" id="oDouble" role="switch" aria-checked="false"><span class="sw"></span><span class="t"><b>Chaque carton en double</b><small>Deux cartons identiques par mot, pour former des paires au jeu de mémoire.</small></span></button>
+      <button type="button" class="aide" id="oRecto" role="switch" aria-checked="false"><span class="sw"></span><span class="t"><b>Recto seulement</b><small>Sans la page du dos, pour une imprimante qui n’imprime que d’un côté.</small></span></button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h4">
+    <h2 id="h4">Aperçu avant d’imprimer</h2>
+    <p class="small raide" id="apInfo">Les feuilles apparaissent ici, telles qu’elles seront imprimées.</p>
+    <div id="apercu" aria-live="polite"></div>
+  </section>
+
+  <section class="card conseils" aria-label="Conseils">
+    <div>
+      <h3 class="t">Pour bien imprimer</h3>
+      <ol>
+        <li><b>Papier</b> : du carton blanc au format Lettre (8,5 × 11 po), de 176 g/m² (65 lb) ou plus épais.</li>
+        <li><b>Taille</b> : choisis « Taille réelle » ou 100 %, pas « Ajuster à la page ». Le trait de 50 mm au bas du recto se vérifie avec une règle.</li>
+        <li><b>Recto verso</b> : retourne sur le bord long. Le dos de chaque carton tombe alors derrière son image.</li>
+        <li><b>Coupe</b> : suis les lignes grises du recto. La couleur du dos dépasse un peu, exprès, pour pardonner un léger décalage.</li>
+        <li><b>Rangement</b> : le numéro au bas de chaque carton, de 1 à 800 et plus, sert à reclasser les cartons dans la boîte.</li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="t">Les repères de genre</h3>
+      <ul class="legende">
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#17541b"/></svg><span><b>Rond vert</b> : nom animé (NA)</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" fill="#a8552b"/></svg><span><b>Carré brun</b> : nom inanimé (NI)</span></li>
+        <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 0l9 9-9 9-9-9z" fill="#3f6f8f"/></svg><span><b>Losange bleu</b> : un autre mot (verbe, pronom, particule, expression)</span></li>
+      </ul>
+      <p class="small">Les mots et les images viennent du jeu : une correction faite dans Meshkanau se retrouve ici. Les ajouts récents restent à valider par l’équipe.</p>
+    </div>
+  </section>
+  <footer class="small"><a href="./">Ouvrir Meshkanau</a> · <a href="classe.html">Mode Classe</a> · <a href="./#apropos">À propos et crédits</a></footer>
+</main>
+
+<div class="barre" id="barre"><div class="jauge" id="jauge"></div>
+  <div class="res" aria-live="polite"><b id="rTitre">Aucune thématique choisie</b><span id="rDetail">Choisis une thématique pour voir tes cartons.</span></div>
+  <div class="acts"><button type="button" id="bOuvrir" disabled>Ouvrir pour imprimer</button><button type="button" class="primary" id="bPdf" disabled>Télécharger le PDF</button></div>
+</div>
+
+<script src="js/catalogue.js?v=20261227classe"></script>
+<script src="js/cartes-numeros.js?v=20261227cartes"></script>
+<script src="js/vendor/pdf-lib.min.js?v=1.17.1"></script>
+<script src="js/vendor/fontkit.umd.min.js?v=1.1.1"></script>
+<script src="js/cartes.js?v=20261227cartes"></script>
+<script>
+/* Page des cartons à imprimer : les choix (thématiques, type, options) sont gardés dans l'adresse,
+   pour retrouver ou partager un réglage :  cartes.html?t=corps,famille&type=1&double=1&recto=1  (t=tout : toutes). */
+(async () => {
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let L;
+  try { L = await Cartes.init(); }
+  catch (e) { $('themes').innerHTML = ''; $('erreur').hidden = false; $('erreur').textContent = 'Les mots du jeu n’ont pas pu être lus. Vérifie la connexion, puis recharge la page.'; console.error(e); return; }
+  const E = { sel: new Set(), type: [1, 2, 3].includes(+q.get('type')) ? +q.get('type') : 1, double: q.get('double') === '1', recto: q.get('recto') === '1', vis: 2 };
+  const t0 = q.get('t') || '';
+  (t0 === 'tout' ? L.map(t => t.id) : t0.split(',')).forEach(id => { if (L.some(t => t.id === id)) E.sel.add(id); });
+  const config = () => ({ themes: L.filter(t => E.sel.has(t.id)).map(t => t.id), type: E.type, double: E.double, rectoSeul: E.recto, auteur: q.get('auteur') || '' });
+  const pl = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '');
+
+  /* 1. Thématiques, dans les groupes de l'accueil */
+  const groupes = [...new Set(L.map(t => t.groupe))];
+  $('themes').innerHTML = groupes.map(g => `<div class="tgroup"><h3>${esc(g)}</h3><div class="tiles">` + L.filter(t => t.groupe === g).map(t =>
+    `<button type="button" class="tile" data-t="${t.id}" aria-pressed="false"><span class="art"><img src="img/themes/${t.id}.webp" alt="" loading="lazy"></span><span class="tx"><b>${esc(t.name)}</b><i>${pl(t.mots.length, 'carton')}</i></span></button>`).join('') + '</div></div>').join('');
+  $('themes').addEventListener('click', e => { const b = e.target.closest('.tile'); if (!b) return; const id = b.dataset.t; E.sel.has(id) ? E.sel.delete(id) : E.sel.add(id); E.vis = 2; maj(); });
+  $('bTout').onclick = () => { L.forEach(t => E.sel.add(t.id)); E.vis = 2; maj(); };
+  $('bRien').onclick = () => { E.sel.clear(); E.vis = 2; maj(); };
+  /* 2. Types : un carton d'exemple, recto et verso, dessiné par le même générateur que le PDF */
+  $('types').addEventListener('click', e => { const b = e.target.closest('.type'); if (!b) return; E.type = +b.dataset.type; maj(); });
+  $('types').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); E.type = (E.type - 1 + d + 3) % 3 + 1; maj(); $('types').querySelector('[aria-checked=true]').focus(); });
+  let exId = '';
+  async function types() {
+    const t = L.find(t => E.sel.has(t.id)) || L.find(t => t.id === 'animaux') || L[0];
+    const w = t.mots.find(w => w.src && w.genre) || t.mots[0];
+    if (exId !== w.id) {
+      await Cartes.images([w]); exId = w.id;
+      $('types').innerHTML = [1, 2, 3].map(n => { const T = Cartes.TYPES[n]; return `<button type="button" class="type" role="radio" data-type="${n}" aria-checked="false"><span class="duo"><div>${Cartes.svgCarton(n, t, w, 0)}<small>Recto</small></div><div>${Cartes.svgCarton(n, t, w, 1)}<small>Verso</small></div></span><span class="txt"><span class="nom"><span class="puce"></span>${esc(T.titre)}</span><p>${esc(T.aide)}</p></span></button>`; }).join('');
+    }
+    $('types').querySelectorAll('.type').forEach(b => { const on = +b.dataset.type === E.type; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  }
+  /* 3. Options */
+  $('oDouble').onclick = () => { E.double = !E.double; E.vis = 2; maj(); };
+  $('oRecto').onclick = () => { E.recto = !E.recto; maj(); };
+
+  /* Aperçu : les premières feuilles d'abord, le reste à la demande */
+  let jeton = 0;
+  async function apercu() {
+    const moi = ++jeton, c = config(), F = Cartes.feuilles(c), A = $('apercu');
+    if (!F.length) { A.innerHTML = '<p class="vide">Choisis une thématique à l’étape 1 : tes feuilles de cartons s’afficheront ici, recto et verso.</p>'; $('apInfo').textContent = 'Les feuilles apparaissent ici, telles qu’elles seront imprimées.'; return; }
+    const vis = F.slice(0, E.vis);
+    if (!A.querySelector('.feuille')) A.innerHTML = '<div class="attente">Préparation de l’aperçu</div>';
+    await Cartes.images(vis.flatMap(f => f.ws));
+    if (moi !== jeton) return;
+    $('apInfo').textContent = F.length > vis.length ? 'Voici les ' + vis.length + ' premières feuilles sur ' + F.length + ', telles qu’elles seront imprimées.' : (F.length > 1 ? 'Voici les ' + F.length + ' feuilles' : 'Voici la feuille') + ', telle' + (F.length > 1 ? 's' : '') + ' qu’elle' + (F.length > 1 ? 's seront imprimées.' : ' sera imprimée.');
+    A.innerHTML = vis.map(f => { const a = f.ws[0].num, b = f.ws[f.ws.length - 1].num;
+      return `<figure class="feuille"><figcaption>Feuille ${f.no} de ${f.de} <span>· ${esc(f.t.name)} · carton${a === b ? ' ' + a : 's ' + a + ' à ' + b}</span></figcaption><div class="pages${c.rectoSeul ? ' seul' : ''}"><div class="pg"><small>Recto</small>${Cartes.svgPage(c, f, 0)}</div>${c.rectoSeul ? '' : `<div class="pg"><small>Verso</small>${Cartes.svgPage(c, f, 1)}</div>`}</div></figure>`; }).join('')
+      + (F.length > vis.length ? `<div class="plus"><button type="button" id="bPlus">Afficher ${Math.min(6, F.length - vis.length) > 1 ? 'les ' + Math.min(6, F.length - vis.length) + ' feuilles suivantes' : 'la feuille suivante'}</button></div>` : '');
+    const p = $('bPlus'); if (p) p.onclick = () => { p.disabled = true; p.textContent = 'Préparation…'; E.vis += 6; apercu(); };
+  }
+
+  /* Résumé, adresse et boutons */
+  let pret = null;   // dernier PDF produit, tant que les choix ne changent pas
+  function maj() {
+    const c = config(), F = Cartes.feuilles(c), n = F.reduce((s, f) => s + f.ws.length, 0), T = Cartes.TYPES[c.type];
+    document.querySelectorAll('.tile').forEach(b => b.setAttribute('aria-pressed', E.sel.has(b.dataset.t)));
+    $('oDouble').setAttribute('aria-checked', E.double); $('oRecto').setAttribute('aria-checked', E.recto);
+    $('rTitre').textContent = n ? pl(n, 'carton') + ' · ' + pl(F.length, 'feuille') + (c.rectoSeul ? '' : ' recto verso') : 'Aucune thématique choisie';
+    $('rDetail').textContent = n ? T.court + ' · ' + (c.themes.length === L.length ? 'toutes les thématiques' : c.themes.length > 2 ? c.themes.length + ' thématiques' : c.themes.map(id => L.find(t => t.id === id).name).join(' et ')) : 'Choisis une thématique pour voir tes cartons.';
+    $('bPdf').disabled = $('bOuvrir').disabled = !n; $('bPdf').textContent = 'Télécharger le PDF';
+    const u = new URLSearchParams();
+    if (c.themes.length) u.set('t', c.themes.length === L.length ? 'tout' : c.themes.join(','));
+    if (c.type !== 1) u.set('type', c.type); if (E.double) u.set('double', 1); if (E.recto) u.set('recto', 1); if (c.auteur) u.set('auteur', c.auteur);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u.toString().replace(/%2C/g, ',') : ''));
+    pret = null; types(); apercu();
+  }
+  const nomFichier = c => 'Meshkanau_Boite-' + c.type + '_' + (c.themes.length === L.length ? 'complete' : c.themes.length > 2 ? c.themes.length + '-thematiques' : c.themes.join('-')) + (c.double ? '_en-double' : '') + (c.rectoSeul ? '_recto' : '') + '.pdf';
+  async function produire() {
+    const c = config(), cle = JSON.stringify(c);
+    if (pret && pret.cle === cle) return pret;
+    $('bPdf').disabled = $('bOuvrir').disabled = true;
+    try {
+      const o = await Cartes.pdf(c, (p, quoi) => { $('jauge').style.width = Math.round(p * 100) + '%'; $('bPdf').textContent = quoi + ' ' + Math.round(p * 100) + ' %'; });
+      const blob = new Blob([o], { type: 'application/pdf' });
+      pret = { cle, url: URL.createObjectURL(blob), nom: nomFichier(c), taille: blob.size };
+      window.dernierPdf = pret;
+      return pret;
+    } finally { $('jauge').style.width = '0'; $('bPdf').textContent = 'Télécharger le PDF'; $('bPdf').disabled = $('bOuvrir').disabled = false; }
+  }
+  $('bPdf').onclick = async () => {
+    try { const p = await produire(); const a = document.createElement('a'); a.href = p.url; a.download = p.nom; document.body.appendChild(a); a.click(); a.remove(); }
+    catch (e) { console.error(e); alert('Le PDF n’a pas pu être préparé. Essaie avec moins de thématiques à la fois.'); }
+  };
+  $('bOuvrir').onclick = async () => {
+    const f = window.open('', '_blank');   // ouvert tout de suite, sinon le navigateur bloque la fenêtre
+    try { const p = await produire(); if (f) f.location.href = p.url; else location.href = p.url; }
+    catch (e) { console.error(e); if (f) f.close(); alert('Le PDF n’a pas pu être préparé. Essaie avec moins de thématiques à la fois.'); }
+  };
+  window.CartesPage = { produire, config };
+  maj();
+})();
+</script>
+</body>
+</html>
