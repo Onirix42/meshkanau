@@ -78,7 +78,7 @@ const Cartes = (() => {
   }
 
   /* ---------- Images : fond presque blanc ramené au blanc, recadrage sur le dessin, JPEG ---------- */
-  const image = src => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ko(new Error('Image : ' + src)); im.src = src; });
+  const image = src => new Promise((ok, ko) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ko(new Error('Image : ' + src)); im.src = src; });
   const toile = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const IMG = new Map();
   function preparer(src, brut) {
