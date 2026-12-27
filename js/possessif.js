@@ -318,11 +318,12 @@ const Possessif = (() => {
     document.querySelectorAll('.ptile').forEach(b => {
       b.onpointerdown = e => {
         if (b.disabled) return; const s = $('psslot'); if (!s) return;
-        const cl = b.cloneNode(true); cl.style.cssText = `position:fixed;pointer-events:none;z-index:50;left:${e.clientX - 40}px;top:${e.clientY - 28}px;opacity:.9`; document.body.appendChild(cl);
+        /* Le fantôme n'apparaît qu'après un vrai déplacement : un simple toucher reste un toucher. */
+        const x0 = e.clientX, y0 = e.clientY; let cl = null;
         let moved = false;
-        const mv = ev => { moved = true; cl.style.left = ev.clientX - 40 + 'px'; cl.style.top = ev.clientY - 28 + 'px'; const r = s.getBoundingClientRect(); s.classList.toggle('hover', ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); };
-        const up = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); cl.remove(); const r = s.getBoundingClientRect(); s.classList.remove('hover'); if (moved && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) preRep(b.dataset.t); };
-        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+        const mv = ev => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; if (!moved) { moved = true; cl = b.cloneNode(true); cl.classList.add('pghost'); document.body.appendChild(cl); } cl.style.left = ev.clientX / ZF + 'px'; cl.style.top = ev.clientY / ZF + 'px'; const r = s.getBoundingClientRect(); s.classList.toggle('hover', ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); };
+        const up = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); if (cl) cl.remove(); const r = s.getBoundingClientRect(); s.classList.remove('hover'); if (moved && ev.type === 'pointerup' && ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) preRep(b.dataset.t); };
+        document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
       };
     });
   }
@@ -336,11 +337,11 @@ const Possessif = (() => {
   function rRange() {
     $('sceneTitle').textContent = 'Range les mots';
     const fini = Object.keys(Q.placed).length === Q.cards.length;
-    $('drawingHelp').textContent = sans('consignes') ? '' : 'Touche un mot, puis touche la personne à qui la chose appartient : Niń, Tshiń ou Uiń.';
+    $('drawingHelp').textContent = sans('consignes') ? '' : 'Glisse chaque mot vers la personne à qui la chose appartient : Niń, Tshiń ou Uiń. Tu peux aussi toucher le mot, puis la personne.';
     const reste = Q.cards.filter(c => !Q.placed[c.k]);
     $('drawing').innerHTML = `<div class="jset psq psrange"><span class="pill">🗂️ Range les mots · ${Object.keys(Q.placed).length} / ${Q.cards.length}</span>
-      <div class="psbac" role="group" aria-label="Mots à ranger">${reste.map(c => `<button type="button" class="psmot ${Q.pick === c.k ? 'pick' : ''}" lang="moe" onclick="Possessif.rangePick('${c.k}')"><img src="${imgDe(c.m)}" alt="">${esc(forme(c.m, c.p).innu)}</button>`).join('') || '<p class="small">Tous les mots sont rangés.</p>'}</div>
-      <div class="pscols">${POSS_ORDRE.map(p => `<button type="button" class="pscol ${POSS_PERS[p].g}" onclick="Possessif.rangePose('${p}')" aria-label="Ranger sous ${POSS_PERS[p].pron}, ${POSS_PERS[p].fr}">${persCard(p, { petit: true })}<span class="psin">${Q.cards.filter(c => Q.placed[c.k] && c.p === p).map(c => `<span class="mword" lang="moe">${html(c.m, c.p)}</span>${frOn() ? `<small>${esc(c.m.fr[iP(c.p)])}</small>` : ''}`).join('')}</span></button>`).join('')}</div>
+      <div class="psbac" role="group" aria-label="Mots à ranger">${reste.map(c => `<button type="button" class="psmot ${Q.pick === c.k ? 'pick' : ''}" lang="moe" data-k="${c.k}" onclick="Possessif.rangePick('${c.k}')"><img src="${imgDe(c.m)}" alt="">${esc(forme(c.m, c.p).innu)}</button>`).join('') || '<p class="small">Tous les mots sont rangés.</p>'}</div>
+      <div class="pscols">${POSS_ORDRE.map(p => `<button type="button" class="pscol ${POSS_PERS[p].g}" data-p="${p}" onclick="Possessif.rangePose('${p}')" aria-label="Ranger sous ${POSS_PERS[p].pron}, ${POSS_PERS[p].fr}">${persCard(p, { petit: true })}<span class="psin">${Q.cards.filter(c => Q.placed[c.k] && c.p === p).map(c => `<span class="mword" lang="moe">${html(c.m, c.p)}</span>${frOn() ? `<small>${esc(c.m.fr[iP(c.p)])}</small>` : ''}`).join('')}</span></button>`).join('')}</div>
       <div id="psfb" class="feedback" role="status" aria-live="polite">${fini ? `<strong>Bravo !</strong> Tout est rangé${Q.err ? `, avec ${Q.err} erreur${Q.err > 1 ? 's' : ''}` : ' sans erreur'}. Regarde le début des mots dans chaque colonne : ni-, tshi-, u-.` : Q.msg || (Q.pick ? 'Touche maintenant la bonne personne.' : 'Touche un mot.')}</div>
       ${fini ? `<p class="jacts"><button class="primary" onclick="Possessif.rangeRejouer()">🔀 D’autres mots</button><button onclick="setMode('explore')">🔎 Explorer les mots</button></p>` : ''}</div>`;
     $('panel').innerHTML = '';
@@ -362,7 +363,7 @@ const Possessif = (() => {
     $('drawingHelp').textContent = sans('consignes') ? '' : 'Regarde à qui appartient la chose. Dis le mot à voix haute, puis touche « Vérifier ».';
     $('drawing').innerHTML = `<div class="jset psq">${tete('🎙️ À toi de dire')}<div class="psduo">${persCard(p, { qui: true })}<img class="psimg" src="${imgDe(m)}" alt=""></div>
       <h3 class="psask">${esc(P.scene)} ${frOn() ? `Dis « ${esc(m.fr[iP(p)].toLowerCase())} » en innu-aimun.` : 'Dis le mot à voix haute.'}</h3>
-      <p id="psverif"><button class="primary" onclick="Possessif.direVoir()">✔️ Vérifier</button></p>
+      <p id="psverif"><button class="primary" onclick="Possessif.direVoir()">✓ Vérifier</button></p>
       <div id="psfb" class="feedback" role="status" aria-live="polite">${ORAL() ? 'Pense au début du mot : Niń, Tshiń ou Uiń ?' : 'Pense au début du mot : ni-, tshi- ou u- ?'}</div>
       <p id="psauto" class="jacts" hidden><button class="primary" onclick="Possessif.direAuto(true)">👍 Je l’ai bien dit</button><button onclick="Possessif.direAuto(false)">🔁 À revoir</button></p></div>`;
     $('panel').innerHTML = '';

@@ -18,10 +18,10 @@ Branche `cahier-virginie-2`. Ce document liste les 226 mots ajoutés au jeu à p
 
 | Thématique | Mots ajoutés | Du cahier | Du dictionnaire | Avec son |
 |---|---|---|---|---|
-| L’école · Katshishkutamatsheutshuap | 16 | 9 | 7 | 11 |
+| L’école · Katshishkutamatsheutshuap | 15 | 8 | 7 | 10 |
 | Les métiers | 25 | 11 | 14 | 4 |
 | La santé | 18 | 11 | 7 | 2 |
-| Les sports et les jeux · Metueuna | 18 | 5 | 13 | 3 |
+| Les sports et les jeux · Metueuna | 17 | 5 | 12 | 2 |
 | Au campement · Kauitshinanut | 19 | 7 | 12 | 6 |
 | Les fêtes et les traditions | 18 | 5 | 13 | 12 |
 | Les objets de la maison (thématique existante) | 20 | 12 | 8 | 3 |
@@ -29,7 +29,8 @@ Branche `cahier-virginie-2`. Ce document liste les 226 mots ajoutés au jeu à p
 | Les animaux de la forêt · Aueshishat (thématique existante) | 3 | 3 | 0 | 3 |
 | Les poissons · Nameshat (thématique existante) | 1 | 1 | 0 | 0 |
 | La météo et les saisons · Eshi-tshishikat (thématique existante) | 1 | 1 | 0 | 0 |
-| Les vêtements · Matshunisha (thématique existante) | 1 | 1 | 0 | 1 |
+| Les vêtements · Matshunisha (thématique existante) | 2 | 1 | 1 | 2 |
+| Les moyens de transport (thématique existante) | 1 | 1 | 0 | 1 |
 | Les premiers verbes | 80 | 67 | 13 | 8 |
 | **Total** | **226** | **138** | **88** | **56** |
 
@@ -63,7 +64,6 @@ Défis : 🎒 Prépare ton sac (sur l’illustration « Dans le sac d’école �
 | **Teueshekaikan** | Une cloche | NI | dictionnaire | dictionnaire (central) | Tateueshekaikan | [ ] |
 | **Katshishkutamuakanisht** | Un élève, un étudiant | NAP | dictionnaire | dictionnaire (central) |  | [ ] |
 | **Tshishkutamatishun** | Un devoir, un exercice | NI | dictionnaire | à venir |  | [ ] |
-| **Netupiss** | Un autobus | NI | cahier | dictionnaire (central) | Ńetupiss | [ ] |
 
 ## Les métiers
 
@@ -158,7 +158,6 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel.
 | **Katshipikapausht** | Le gardien de but | NAP | cahier | à venir | Kapapamashkuaitsheu-utshimau | [ ] |
 | **Kashushkuateikanit** | Une patinoire; le hockey | NIP | dictionnaire | à venir | Kashunashkuateikanit; Kashushkuatiananut | [ ] |
 | **Utatinakanashkusham** | Un ski | NA | dictionnaire | à venir |  | [ ] |
-| **Pakashimu-anakapeshakan** | Un maillot de bain | NA | dictionnaire | Leçons d’innu | Pakashimu-matshunish | [ ] |
 
 ### Les jeux et les jouets
 
@@ -336,10 +335,23 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel (objets seulement; les noms d
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
 | **Ushukanakup** | Une jupe, un jupon | NI | cahier | Leçons d’innu |  | [ ] |
+| **Pakashimu-anakapeshakan** | Un maillot de bain | NA | dictionnaire | Leçons d’innu | Pakashimu-matshunish; « pour garçon » à Pessamit | [ ] |
+
+Le maillot de bain est montré deux fois avec le même mot : un modèle pour homme dans « Vêtements pour hommes » et un modèle pour femme dans « Vêtements pour femmes ». Il était d’abord classé dans Les sports et les jeux.
+
+## Les moyens de transport
+
+### Sur terre
+
+| Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
+|---|---|---|---|---|---|---|
+| **Netupiss** | Un autobus | NI | cahier | dictionnaire (central) | Ńetupiss | [ ] |
+
+Le cahier classe Netupiss avec l’école. Il est maintenant à côté de Katshishkutamatsheutapan, affiché « Autobus scolaire » comme dans le dictionnaire.
 
 ## Les premiers verbes
 
-Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (écrit, dix verbes de la première illustration), 🎭 Mime l’action (oral et écrit). Voir `docs/verbes-validation.md`.
+Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (écrit, les 78 verbes qui ont un encart Niń, Tshiń, Uiń), 🎭 Mime l’action (oral et écrit). Voir `docs/verbes-validation.md`.
 
 ### Ce que je fais · Niń, Tshiń, Uiń
 

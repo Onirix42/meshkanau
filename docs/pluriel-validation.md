@@ -196,7 +196,7 @@ Toutes les formes ont le statut « validé », sauf celles des noms participes (
 | Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
 |---|---|---|---|---|---|---|---|
 | Utapan | Automobile | NI | **Utapana** | Automobiles | page « Le nombre des noms » |  | [x] |
-| Katshishkutamatsheutapan | Autobus | NI | **Katshishkutamatsheutapana** | Autobus | règle -at / -a |  | [x] |
+| Katshishkutamatsheutapan | Autobus scolaire | NI | **Katshishkutamatsheutapana** | Autobus scolaires | règle -at / -a |  | [x] |
 | Kamakunueshiutapan | Voiture de police | NI | **Kamakunueshiutapana** | Voitures de police | règle -at / -a |  | [x] |
 | Akushiutapan | Ambulance | NI | **Akushiutapana** | Ambulances | règle -at / -a |  | [x] |
 | Ashtueitsheutapan | Camion de pompier | NI | **Ashtueitsheutapana** | Camions de pompier | règle -at / -a |  | [x] |
@@ -359,7 +359,6 @@ Sans pluriel dans le jeu : les noms en ka- (NAP, NIP et les féminins en -ishkue
 | Teueshekaikan | Une cloche | NI | **Teueshekaikana** | Des cloches | règle -at / -a |  | [ ] |
 | Katshishkutamuakanisht | Un élève, un étudiant | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
 | Tshishkutamatishun | Un devoir, un exercice | NI | **Tshishkutamatishuna** | Des devoirs, des exercices | règle -at / -a |  | [ ] |
-| Netupiss | Un autobus | NI | **Netupissa** | Des autobus | règle -at / -a |  | [ ] |
 
 ### Les métiers
 
@@ -427,7 +426,6 @@ Sans pluriel dans le jeu : les noms en ka- (NAP, NIP et les féminins en -ishkue
 | Katshipikapausht | Le gardien de but | NAP | **— à valider (nom en ka-)** | | |  | [ ] |
 | Kashushkuateikanit | Une patinoire; le hockey | NIP | **— à valider (nom en ka-)** | | |  | [ ] |
 | Utatinakanashkusham | Un ski | NA | **Utatinakanashkushamat** | Des skis | règle -at / -a |  | [ ] |
-| Pakashimu-anakapeshakan | Un maillot de bain | NA | **Pakashimu-anakapeshakanat** | Des maillots de bain | règle -at / -a |  | [ ] |
 | Metuakan | Un jouet | NI | **Metuakana** | Des jouets | règle -at / -a |  | [ ] |
 | Innikueu | Une poupée | NA | **Innikueuat** | Des poupées | règle -at / -a |  | [ ] |
 | Ueuepishun | Une balançoire | NI | **Ueuepishuna** | Des balançoires | règle -at / -a |  | [ ] |
@@ -531,6 +529,13 @@ Sans pluriel dans le jeu : les noms en ka- (NAP, NIP et les féminins en -ishkue
 | Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
 |---|---|---|---|---|---|---|---|
 | Ushukanakup | Une jupe, un jupon | NI | **Ushukanakupa** | Des jupes, des jupons | règle -at / -a |  | [ ] |
+| Pakashimu-anakapeshakan | Un maillot de bain | NA | **Pakashimu-anakapeshakanat** | Des maillots de bain | règle -at / -a; même mot sous les deux images (modèle pour homme, modèle pour femme) |  | [ ] |
+
+### Les moyens de transport · Utapana
+
+| Singulier | Français | Genre | Pluriel proposé | Français | Source | Son au pluriel | Valide ? |
+|---|---|---|---|---|---|---|---|
+| Netupiss | Un autobus | NI | **Netupissa** | Des autobus | règle -at / -a |  | [ ] |
 
 ## Animé ou inanimé ?
 

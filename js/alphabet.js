@@ -57,8 +57,8 @@ const Alpha = (() => {
     ain: 'Écoute les quatre mots. Un seul ne commence pas comme les autres : touche-le, puis vérifie.',
     aqs: 'Écoute le mot mystère. Touche l’image qui commence par le même son, puis vérifie.',
     ach: 'Touche tous les mots où tu trouves ce son, puis vérifie.',
-    asd: 'Écoute le mot. Choisis le son qui manque.',
-    amc: 'Écoute le mot. Touche les morceaux dans le bon ordre pour le reconstruire.'
+    asd: 'Écoute le mot. Glisse ou touche le son qui manque.',
+    amc: 'Écoute le mot. Glisse ou touche les morceaux dans le bon ordre pour le reconstruire.'
   };
   const sonTxt = id => { const s = Sons.son(id); return s ? s.g : id; };
   const typeTxt = { v: 'Voyelle', c: 'Consonne', x: 'Son combiné' };
@@ -282,7 +282,7 @@ const Alpha = (() => {
     $('drawingHelp').textContent = 'Écoute le mot, puis choisis le son qui manque. Au clavier, tape le son (w pour ᵘ).';
     const mot = r.parts.map((p, i) => i === r.pos ? `<span class="aslot ${G.done ? (G.reveal ? 'rev' : 'good') : ''}">${G.done ? esc(p.g) : '?'}</span>` : esc(p.g)).join('');
     $('drawing').innerHTML = `<div class="asd"><div class="asdimg">${img(w)}</div><p class="aword big" lang="moe" aria-label="Mot avec un son manquant">${mot}</p>${fr ? `<p class="small">${esc(w.fr)}</p>` : ''}<p class="audio"><button onclick="Alpha.say('${w.id}')">🔊 Écouter</button> <button onclick="Alpha.say('${w.id}',1)">🐢 Lentement</button></p></div>`;
-    $('panel').innerHTML = `${entete('asd')}<p class="aconsigne-t">${CONSIGNES.asd}</p><div class="atiles">${r.opts.map(o => `<button class="atile ${G.pick.includes(o) ? (o === r.bon ? 'good' : 'bad') : ''} ${G.done && o === r.bon ? 'good' : ''}" onclick="Alpha.choix('${o}')" ${G.done ? 'disabled' : ''} aria-label="Son ${esc(o)}"><span class="alet">${esc(o)}</span></button>`).join('')}</div><p class="small akb">⌨️ Au clavier : tape le son (sh, tsh, ss…; w pour ᵘ).${S.kb ? ` <b class="alet">${esc(S.kb)}</b>…` : ''}</p>${G.msg}${G.done ? nextBtn() : ''}`;
+    $('panel').innerHTML = `${entete('asd')}<p class="aconsigne-t">${CONSIGNES.asd}</p><div class="atiles">${r.opts.map(o => `<button class="atile ${G.pick.includes(o) ? (o === r.bon ? 'good' : 'bad') : ''} ${G.done && o === r.bon ? 'good' : ''}" data-o="${esc(o)}" onclick="Alpha.choix('${o}')" ${G.done ? 'disabled' : ''} aria-label="Son ${esc(o)}"><span class="alet">${esc(o)}</span></button>`).join('')}</div><p class="small akb">⌨️ Au clavier : tape le son (sh, tsh, ss…; w pour ᵘ).${S.kb ? ` <b class="alet">${esc(S.kb)}</b>…` : ''}</p>${G.msg}${G.done ? nextBtn() : ''}`;
   }
   function choix(o) {
     if (G.done) return; const r = G.rounds[G.step]; if (G.pick.includes(o)) return;
@@ -297,16 +297,17 @@ const Alpha = (() => {
     if (G.step >= G.N) { bilan(); return; }
     const r = G.rounds[G.step], w = W(r.w), fr = frOn(), tiles = r.parts.filter(p => p.id);
     $('sceneTitle').textContent = NOMS.amc;
-    $('drawingHelp').textContent = 'Touche les morceaux dans l’ordre. Touche un morceau placé pour le retirer. tsh, sh et ss comptent pour un seul morceau.';
+    $('drawingHelp').textContent = 'Glisse ou touche les morceaux dans l’ordre. Touche un morceau placé pour le retirer. tsh, sh et ss comptent pour un seul morceau.';
     let k = 0;
-    const slots = r.parts.map(p => { if (!p.id) return `<span class="afix">${esc(p.g)}</span>`; const j = k++, b = r.slots[j]; let cls = b ? 'on' : ''; if (G.done) cls = G.reveal ? 'rev' : 'good'; else if (G.bad && G.bad.includes(j)) cls += ' bad'; return `<button class="aslotb ${cls}" onclick="Alpha.retire(${j})" ${b === undefined || G.done ? 'disabled' : ''} aria-label="Case ${j + 1}${b ? ' : ' + esc(b.g) : ''}">${G.done ? esc(tiles[j].g.toLowerCase()) : b ? esc(b.g) : ''}</button>`; }).join('');
+    const slots = r.parts.map(p => { if (!p.id) return `<span class="afix">${esc(p.g)}</span>`; const j = k++, b = r.slots[j]; let cls = b ? 'on' : ''; if (G.done) cls = G.reveal ? 'rev' : 'good'; else if (G.bad && G.bad.includes(j)) cls += ' bad'; return `<button class="aslotb ${cls}" data-j="${j}" onclick="Alpha.retire(${j})" ${b === undefined || G.done ? 'disabled' : ''} aria-label="Case ${j + 1}${b ? ' : ' + esc(b.g) : ''}">${G.done ? esc(tiles[j].g.toLowerCase()) : b ? esc(b.g) : ''}</button>`; }).join('');
     $('drawing').innerHTML = `<div class="asd"><div class="asdimg">${img(w)}</div><div class="aslots" lang="moe">${slots}</div>${G.done ? `<p class="aword big" lang="moe">${esc(w.innu)}</p>` : ''}${fr ? `<p class="small">${esc(w.fr)}</p>` : ''}<p class="audio"><button onclick="Alpha.say('${w.id}')">🔊 Écouter</button> <button onclick="Alpha.say('${w.id}',1)">🐢 Lentement</button></p></div>`;
     const used = new Set(r.slots.filter(Boolean).map(b => b.k));
-    $('panel').innerHTML = `${entete('amc')}<p class="aconsigne-t">${CONSIGNES.amc}</p><div class="atiles">${r.bank.map((b, i) => `<button class="atile ${used.has(i) ? 'used' : ''}" onclick="Alpha.place(${i})" ${used.has(i) || G.done ? 'disabled' : ''} aria-label="Morceau ${esc(b.g)}"><span class="alet">${esc(b.g)}</span></button>`).join('')}</div><p class="small akb">⌨️ Au clavier : tape les sons dans l’ordre (w pour ᵘ), ⌫ pour retirer.${S.kb ? ` <b class="alet">${esc(S.kb)}</b>…` : ''}</p>${G.done ? '' : `<p><button class="primary acheck" onclick="Alpha.verif()" ${r.slots.filter(Boolean).length === tiles.length ? '' : 'disabled'}>✓ Vérifier</button> <button onclick="Alpha.vider()" ${r.slots.length ? '' : 'disabled'}>↺ Recommencer</button></p>`}${G.msg}${G.done ? nextBtn() : ''}`;
+    $('panel').innerHTML = `${entete('amc')}<p class="aconsigne-t">${CONSIGNES.amc}</p><div class="atiles">${r.bank.map((b, i) => `<button class="atile ${used.has(i) ? 'used' : ''}" data-i="${i}" onclick="Alpha.place(${i})" ${used.has(i) || G.done ? 'disabled' : ''} aria-label="Morceau ${esc(b.g)}"><span class="alet">${esc(b.g)}</span></button>`).join('')}</div><p class="small akb">⌨️ Au clavier : tape les sons dans l’ordre (w pour ᵘ), ⌫ pour retirer.${S.kb ? ` <b class="alet">${esc(S.kb)}</b>…` : ''}</p>${G.done ? '' : `<p><button class="primary acheck" onclick="Alpha.verif()" ${r.slots.filter(Boolean).length === tiles.length ? '' : 'disabled'}>✓ Vérifier</button> <button onclick="Alpha.vider()" ${r.slots.length ? '' : 'disabled'}>↺ Recommencer</button></p>`}${G.msg}${G.done ? nextBtn() : ''}`;
   }
-  function place(i) {
+  function place(i, cible) {
     if (G.done) return; const r = G.rounds[G.step], n = r.parts.filter(p => p.id).length;
-    let j = 0; while (r.slots[j]) j++;
+    /* cible : la case où le morceau a été glissé, si elle est libre; sinon la première case libre */
+    let j = 0; if (cible >= 0 && cible < n && !r.slots[cible]) j = cible; else while (r.slots[j]) j++;
     if (j >= n) return;
     r.slots[j] = { g: r.bank[i].g, k: i }; G.bad = []; G.msg = ''; render();
   }
