@@ -20,7 +20,7 @@ Mckenzie ou Hubert Lessart ne l'ont pas confirmé. Après validation, passer `st
 | Uapush (lièvre) | [Piège à lièvre](https://www.nametauinnu.ca/fr/culture/outil/detail/36/58.html) | 1 min 34 s | Jean-Baptiste Bellefleur | Jean-Baptiste Bellefleur montre un piège à lièvre, une technique apprise d'un aîné. | | | |
 | Nissi-pishimᵘ (mai) | [Visite guidée 5 : printemps](https://www.nametauinnu.ca/fr/visite/detail/79.html), extrait de 0:08 à 0:30 | 22 s | Zacharie Bellefleur | Zacharie Bellefleur dit ce que veut dire le nom du mois de mai. | | | |
 
-Pour voir une capsule dans le jeu : ouvrir la fiche du mot, puis toucher « Innu-aitun ».
+Pour voir une capsule dans le jeu : ouvrir la fiche du mot, puis toucher le bouton vert « Innu-aitun », dans le coin supérieur droit de la fiche.
 Kun et Uapush ont deux vidéos : la bulle offre un bouton par sujet.
 
 ## Questions
@@ -76,4 +76,6 @@ contenu. À obtenir par écrit avant la fusion dans `main` :
 
 - Sur iPad, en classe : la vidéo démarre-t-elle sur le réseau de l'école ? Les sous-titres
   s'affichent-ils ?
+- Le bouton vert dans le coin supérieur droit de la fiche est-il assez visible, sans
+  prendre trop de place ?
 - Les élèves ouvrent-ils la bulle ? La vidéo les éloigne-t-elle du jeu ?

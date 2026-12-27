@@ -228,6 +228,9 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
 - [x] Bulle sur le modèle de « Derrière le mot » : fermée par défaut, rien ne joue
       ni ne se charge tout seul; jamais pendant une question de défi, seulement
       en exploration et après la correction.
+- [x] Bien en vue sur la fiche : bouton vert « Innu-aitun » dans le coin supérieur
+      droit, à l'opposé de la pastille « Explorer »; la bulle s'ouvre dessous,
+      au-dessus de l'image. Après un défi : volet replié sous la correction.
 - [x] Plusieurs vidéos pour un même mot, avec un bouton par sujet; une même vidéo
       peut servir à plusieurs mots.
 - [x] Extraits par minutage (début et fin), sans recouper les fichiers.

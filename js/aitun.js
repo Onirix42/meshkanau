@@ -2,10 +2,12 @@
    ----------------------------------------------------------------------------
    Bulle culturelle facultative sur certaines fiches : une courte vidéo d'archives
    où des aînés montrent ou racontent ce qui entoure le mot (l'usage, le geste,
-   le savoir). Elle suit les règles de « Derrière le mot » (js/derriere.js) :
-   elle s'ouvre seulement si on la touche, rien ne joue ni ne se charge tout seul,
-   et elle n'apparaît jamais pendant une question de défi (seulement après la
-   correction).
+   le savoir). La culture a une place bien en vue : sur la fiche, le bouton
+   « Innu-aitun » est dans le coin supérieur droit, à l'opposé de la pastille
+   « Explorer », et la bulle s'ouvre au-dessus de l'image.
+   Elle suit les règles de « Derrière le mot » (js/derriere.js) : elle s'ouvre
+   seulement si on la touche, rien ne joue ni ne se charge tout seul, et elle
+   n'apparaît jamais pendant une question de défi (seulement après la correction).
 
    « Derrière le mot » explique d'où vient le mot. « Innu-aitun » montre la
    culture autour du mot. Les deux volets sont indépendants.
@@ -181,18 +183,27 @@ function aitunCapsuleHTML(id, oral) {
     + '</p>';
 }
 
-/* Rendu de la bulle. ctx = 'fiche' (exploration) ou 'apres' (après la correction d'un défi). */
+/* Rendu de la bulle.
+   ctx = 'fiche' (exploration) : bouton bien en vue dans le coin supérieur droit de la fiche, à l'opposé de
+         la pastille « Explorer »; la bulle s'ouvre juste dessous, au-dessus de l'image. À placer tout de
+         suite après la pastille.
+   ctx = 'apres' (après la correction d'un défi) : volet replié sous la correction, comme « Derrière le mot ». */
 function aitunHTML(w, oral, ctx) {
   const caps = w ? aitunCapsules(w.id) : [];
   if (!caps.length) return '';
   const pic = '<svg class="dmpic" viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + AI_PIC + '</svg>';
+  const nb = caps.length > 1 ? '<span class="ainb" aria-label="' + caps.length + ' vidéos">' + caps.length + '</span>' : '';
   const choix = caps.length > 1
     ? '<div class="aichoix" role="group" aria-label="Choisir une vidéo">' + caps.map((c, i) =>
         '<button type="button" class="aichip" aria-pressed="' + (i === 0) + '" onclick="aitunChoisir(this,\'' + c + '\')">' + aitunEsc(AI_CAPSULES[c].sujet) + '</button>').join('') + '</div>'
     : '';
-  return '<details class="dm ai dm-' + ctx + '" data-oral="' + (oral ? 1 : 0) + '" ontoggle="aitunOuvrir(this)"><summary>' + pic
-    + '<span class="dmlabel">Innu-aitun</span>' + (caps.length > 1 ? '<span class="ainb" aria-label="' + caps.length + ' vidéos">' + caps.length + '</span>' : '') + '</summary>'
-    + '<div class="dmbody">' + choix + '<div class="aicap">' + aitunCapsuleHTML(caps[0], oral) + '</div></div></details>';
+  const corps = choix + '<div class="aicap">' + aitunCapsuleHTML(caps[0], oral) + '</div>';
+  if (ctx === 'fiche')
+    return '<button type="button" class="ai aibtn" aria-expanded="false" onclick="aitunBascule(this)">' + pic + '<span class="dmlabel">Innu-aitun</span>' + nb + '</button>'
+      + '<div class="ai aizone" data-oral="' + (oral ? 1 : 0) + '"><div class="aibulle" hidden>' + corps + '</div></div>';
+  return '<details class="dm ai dm-' + ctx + '" data-oral="' + (oral ? 1 : 0) + '" ontoggle="aitunOuvrir(this,this.open)"><summary>' + pic
+    + '<span class="dmlabel">Innu-aitun</span>' + nb + '</summary>'
+    + '<div class="dmbody">' + corps + '</div></details>';
 }
 
 /* La vidéo est créée seulement quand la bulle est ouverte : rien ne se charge avant.
@@ -232,19 +243,29 @@ function aitunErreur(v) {
 }
 
 /* Ouverture ou fermeture de la bulle : on crée la vidéo à l'ouverture, on l'arrête à la fermeture. */
-function aitunOuvrir(det) {
-  if (det.open) det.querySelectorAll('.aimedia').forEach(aitunVideo);
-  else det.querySelectorAll('video').forEach(v => v.pause());
+function aitunOuvrir(boite, ouvert) {
+  if (ouvert) boite.querySelectorAll('.aimedia').forEach(aitunVideo);
+  else boite.querySelectorAll('video').forEach(v => v.pause());
+}
+
+/* Bouton du coin de la fiche : ouvre ou referme la bulle placée juste dessous. */
+function aitunBascule(btn) {
+  const zone = btn.nextElementSibling, bulle = zone && zone.querySelector('.aibulle');
+  if (!bulle) return;
+  const ouvert = bulle.hidden;
+  bulle.hidden = !ouvert;
+  btn.setAttribute('aria-expanded', String(ouvert));
+  aitunOuvrir(zone, ouvert);
 }
 
 /* Choix d'une autre capsule du même mot. */
 function aitunChoisir(btn, id) {
-  const det = btn.closest('details');
-  if (!det || !AI_CAPSULES[id]) return;
-  det.querySelectorAll('video').forEach(v => v.pause());
-  det.querySelectorAll('.aichip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-  det.querySelector('.aicap').innerHTML = aitunCapsuleHTML(id, det.dataset.oral === '1');
-  aitunOuvrir(det);
+  const boite = btn.closest('.ai');
+  if (!boite || !AI_CAPSULES[id]) return;
+  boite.querySelectorAll('video').forEach(v => v.pause());
+  boite.querySelectorAll('.aichip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  boite.querySelector('.aicap').innerHTML = aitunCapsuleHTML(id, boite.dataset.oral === '1');
+  aitunOuvrir(boite, true);
 }
 
 if (typeof module !== 'undefined') module.exports = { AI_SOURCES, AI_CAPSULES, AI_MOTS, AI_MODE_REVISION, aitunCapsules, aitunHTML };

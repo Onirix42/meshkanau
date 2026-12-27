@@ -125,6 +125,7 @@ Sur les fiches des couleurs, des mois et des jours, un petit dessin au trait et 
 
 Sur certaines fiches, le bouton « Innu-aitun » ouvre une bulle culturelle : une courte vidéo d'archives où des aînés montrent ou racontent ce qui entoure le mot (la raquette en forêt, le piège à lièvre, les sortes de neige…). « Derrière le mot » explique d'où vient le mot; « Innu-aitun » montre la culture autour du mot.
 
+- La culture a une place bien en vue : sur la fiche, le bouton « Innu-aitun » est dans le coin supérieur droit, à l'opposé de la pastille « Explorer », et la bulle s'ouvre juste dessous, au-dessus de l'image. Après la correction d'un défi, c'est un volet replié sous la correction, comme « Derrière le mot ».
 - C'est facultatif : rien ne s'ouvre, ne joue ni ne se charge tout seul. La vidéo n'est demandée qu'au moment où l'on appuie sur lecture.
 - La bulle n'apparaît jamais pendant une question de défi, seulement en exploration et après la correction.
 - Un mot peut avoir plusieurs vidéos (pour le lièvre : le piège, la neige du lièvre, plus tard la préparation et la recette). La bulle offre alors un bouton par sujet. Une même vidéo peut servir à plusieurs mots.
