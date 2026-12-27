@@ -222,6 +222,40 @@ sur la provenance du mot. Il enrichit la fiche sans nuire au jeu.
       (avec consentement), et d'autres thématiques mot par mot.
 - [ ] Plus tard : volet après la correction du défi « La date d'aujourd'hui ».
 
+### Bulle « Innu-aitun » (branche `bulle-innu-aitun`, 27 décembre 2026)
+Bulle culturelle facultative sur certaines fiches : une courte vidéo d'archives liée
+au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son sujet.
+- [x] Bulle sur le modèle de « Derrière le mot » : fermée par défaut, rien ne joue
+      ni ne se charge tout seul; jamais pendant une question de défi, seulement
+      en exploration et après la correction.
+- [x] Plusieurs vidéos pour un même mot, avec un bouton par sujet; une même vidéo
+      peut servir à plusieurs mots.
+- [x] Extraits par minutage (début et fin), sans recouper les fichiers.
+- [x] Sous-titres français de l'archive (`node outils/aitun-sous-titres.js`).
+- [x] Crédit sous chaque vidéo; source citée dans #apropos.
+- [x] Réglage du mode Classe pour retirer la bulle (`sans=aitun`); lien vers le
+      site d'origine masqué en mode Classe.
+- [x] Contenu dans `js/aitun.js` : archives, capsules et liens mot → capsules.
+- [x] Pilote : huit capsules de Nametau innu pour sept mots (Asham, Ush, Kun,
+      Mishkumi, Tshishikau-pishimᵘ, Uapush, Nissi-pishimᵘ).
+- [ ] Obtenir la confirmation écrite de Céline Bellefleur : lecture à partir de
+      l'hébergement actuel, extraits, sous-titres français, images d'aperçu,
+      formule de crédit, copie de sauvegarde; vérifier si l'accord du Musée
+      régional de la Côte-Nord ou de l'ONF est aussi nécessaire.
+- [ ] Faire valider les huit capsules (Virginie, Noëlla, Hubert) : parler entendu,
+      convenance pour les élèves, amorces (`docs/innu-aitun-validation.md`).
+- [ ] Essayer sur iPad et sur le réseau de l'école (lecture, sous-titres, débit).
+- [ ] Après validation : passer les capsules à « validé », mettre
+      `AI_MODE_REVISION` à `false`, puis fusionner dans `main`.
+- [ ] Uapush : choisir les extraits de « Lièvre : préparation » (préparation,
+      recette) et décider du public visé; la capsule est en réserve.
+- [ ] Ensuite : les autres paires repérées dans l'archive, puis les archives
+      d'ITUM, d'Eric Boily et de membres de la communauté (une entrée par
+      archive dans `AI_SOURCES`, avec l'autorisation et le consentement des
+      personnes filmées ou de leur famille).
+- [ ] Plus tard : tuile « Innu-aitun » pour parcourir les capsules par saison
+      ou par thème, chacune renvoyant aux mots qu'elle illustre.
+
 ## Phase 1 — Modèle de données : genre et noms dépendants
 
 - [x] Ajouter à chaque mot : identifiant unique, catégorie, source, statut

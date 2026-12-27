@@ -1,0 +1,125 @@
+/* Meshkanau : sous-titres français des capsules « Innu-aitun ».
+   Fichier produit par `node outils/aitun-sous-titres.js` : ne pas le modifier à la main.
+   Texte des archives, sans retouche. Format : identifiant de la capsule → [début, fin, texte], en secondes. */
+const AI_SOUS_TITRES = {
+  "NI-045": [
+    [14.25,17.86,"En hiver, les chasseurs\npartaient très tôt"],
+    [17.92,19.96,"et revenaient très tard."],
+    [20.02,22.58,"Comme les journées\nétaient courtes,"],
+    [22.65,24.69,"les Innus travaillaient\nbeaucoup"],
+    [24.76,27.32,"à l'intérieur de la tente."],
+    [27.39,30.48,"Et quand ils entendaient,\nau loin,"],
+    [30.55,34.16,"le bruit des raquettes\nsur la neige,"],
+    [34.22,38.46,"ils savaient que c'était\nles chasseurs qui revenaient."],
+    [41.73,43.76,"Bonjour! Bonjour!"],
+    [43.83,48.99,"De la visite qui arrive."],
+    [49.06,52.12,"D'où venez-vous?"],
+    [52.19,55.25,"De Unaman-shipu."],
+    [55.32,59.45,"Ha! de Unaman-shipu!"],
+    [59.52,65.32,"Le plus important en forêt,\nl'hiver, c'est la raquette."],
+    [65.39,69.81,"Sans cela,\ntu ne peux te déplacer."],
+    [69.88,75.62,"L'Innu éprouve un très grand\nrespect envers la raquette."],
+    [75.68,81.42,"Par exemple, s'il en voit\nune paire par terre,"],
+    [81.48,85.91,"il va immédiatement\nla ramasser et l'accrocher."],
+    [85.98,89.23,"Vous comprenez\nmaintenant son importance."],
+    [98.34,109.52,"Le chasseur doit connaître\nà la perfection son territoire,"],
+    [109.58,115.79,"le jour comme la nuit."],
+    [115.86,120.29,"La chasse est très dure"],
+    [120.35,125.75,"et il a beaucoup à faire."],
+    [125.81,132.99,"Il doit se déplacer\nsur de longues distances,"],
+    [133.06,137.49,"en transportant\nde lourdes charges."],
+    [137.55,141.09,"C'est un personnage\nimportant"],
+    [141.16,145.58,"et on s'en occupe bien."],
+    [145.65,153.73,"On lui fait ses vêtements,\non arrange ses prises"],
+    [153.79,158.22,"et on tresse ses raquettes."],
+    [158.29,165.45,"On a intérêt à bien\ns'occuper de lui."],
+    [165.52,171.86,"Pour tout dire,\nil est notre fierté."]
+  ],
+  "NI-050": [
+    [9.48,12.39,"Avant de songer à pénétrer\nson territoire,"],
+    [12.45,15.78,"l'Innu devait tout d'abord\nse fabriquer un canot"],
+    [15.85,17.88,"parfaitement adapté\nà sa mesure."],
+    [17.95,21.29,"Il était même possible,\nselon le nombre d'enfants"],
+    [21.35,23.39,"devant faire partie du voyage,"],
+    [23.45,25.91,"qu'il faille en construire\nun deuxième."],
+    [25.98,29.32,"Outil inestimable, le canot\nservait à plusieurs fins"],
+    [29.39,32.76,"dont la subsistance et\nle transport des équipements."]
+  ],
+  "NI-104": [
+    [2.42,9.08,"Il y a plusieurs sortes\nde neige."],
+    [9.14,20.63,"Une sorte est celle qui est fine\net qui part au vent."],
+    [20.69,24.45,"Lorsque celle-ci tombe,"],
+    [24.52,33.12,"on sait qu'il va y avoir\nde la poudrerie."],
+    [33.19,41.79,"Ensuite, il y a la neige\nqui tombe doucement"],
+    [41.86,45.62,"lorsqu'il ne vente pas."],
+    [45.68,53.32,"C'est ce qu'on appelle\nla neige du lièvre."],
+    [53.39,62.06,"C'est à ce moment\nque le lièvre se promène"],
+    [62.12,69.76,"et que tu pourras y voir\nses traces"],
+    [69.83,75.63,"ainsi que celles de la perdrix."]
+  ],
+  "NI-105": [
+    [1.55,10.58,"L'hiver, il y a une sorte\nde neige"],
+    [10.65,19.68,"que l'on appelle\nla neige de la perdrix."],
+    [19.75,28.78,"Elle est différente:\nil en tombera juste assez"],
+    [28.85,36.72,"pour que la perdrix puisse\nse promener."],
+    [36.78,45.81,"C'est à ce moment que\nl'on peut voir"],
+    [45.88,52.66,"plusieurs traces\nde perdrix sur la neige."]
+  ],
+  "NI-102": [
+    [2.42,15.29,"À l'automne, lors du gel,"],
+    [15.35,33.39,"avant que la neige\nne soit tombée,"],
+    [33.45,46.32,"les lacs commencent à craquer."],
+    [46.39,64.48,"Ils sont très bruyants,\nles gens disent"],
+    [64.55,79.99,"que les lacs demandent\nleurs couvertes."],
+    [80.06,100.65,"C'est signe qu'il va tomber\nde la neige."],
+    [100.72,121.39,"L'eau qui sort de la terre\nreprésente aussi"],
+    [121.45,134.32,"le mauvais\ntemps qui approche"],
+    [134.39,149.86,"et la neige qui va tomber."]
+  ],
+  "NI-099": [
+    [2.39,8.35,"Lorsqu'en regardant\nle soleil se coucher,"],
+    [8.42,17.39,"on constate que son reflet\nest comme une torche,"],
+    [17.45,25.46,"c'est signe qu'il fera froid\npendant la nuit."]
+  ],
+  "NI-055": [
+    [3.68,5.52,"La technique de\nJean-Baptiste Bellefleur"],
+    [5.58,6.78,"pour attraper un lièvre"],
+    [6.85,8.98,"est une technique apprise\nnaguère d'un aîné."],
+    [9.05,11.19,"Comme le lièvre est\nfriand de bouleau,"],
+    [11.25,12.75,"on place derrière le piège"],
+    [12.81,14.32,"des petites branches\nde bouleau,"],
+    [14.39,17.78,"ensuite on attache une corde\nà un bout de bois et"],
+    [17.85,21.25,"l'autre bout de la corde\nà une de ces petites branches."],
+    [21.32,24.42,"Entre les deux, on place\nun autre bout de bois"],
+    [24.48,26.35,"pour agir comme tête de pivot."],
+    [26.42,29.52,"C'est comme ça\nque je vais faire."],
+    [29.58,33.12,"Le lièvre va entrer par ici\ndans l'ouverture."],
+    [33.19,36.73,"C'est le seul endroit\noù il peut passer"],
+    [36.79,38.99,"pour aller manger le bouleau."],
+    [39.06,42.15,"Et s'il le fait,\nil va obligatoirement"],
+    [42.21,47.66,"couper la corde avec ses dents\net l'arbre va lui tomber dessus."],
+    [81.91,85.4,"Cette petite maison va devenir\ntrès attirante pour un lièvre."]
+  ],
+  "NI-210": [
+    [9.13,14.22,"Le mois de mai se dit: nissi-pishim.\nÇa veut dire « quand l'outarde arrive »."],
+    [16.08,19.2,"Alors, au printemps,\nles Innus qui avaient passé l'hiver dans le bois,"],
+    [19.2,22.23,"revenaient vers la côte pour un autre cycle de chasse."],
+    [24.11,29.09,"Encore aujourd'hui, quand les oiseaux migrateurs reviennent,\nnous sommes au rendez-vous."],
+    [60.21,65.27,"Mushum est capable de parler à l'outarde, de l'appeler.\nIl me l'a enseigné."],
+    [103.07,105.29,"Puis, après le temps de l'outarde,\nc'est le temps de la pêche!"],
+    [106.19,111.29,"Au début de l'été, le saumon sort de la mer et remonte la rivière\noù il est né pour aller se reproduire."],
+    [113,116.58,"Depuis toujours, les Innus de ma région\nse rassemblent à l'embouchure"],
+    [117,119.08,"de la rivière Moisie pour\nrencontrer le saumon."],
+    [120.06,124.07,"On passe un mois sur la rivière, on pêche, on fait des blagues."],
+    [143.19,147.03,"Moi, ce que j'aime de la pêche,\nc'est qu'on se retrouve plein de monde ensemble!"],
+    [147.25,149.28,"Ça me fait penser à ce que Mushum m'a dit, un jour..."],
+    [151.1,157.09,"Quand t'es un Innu, que tu vis en Innu, t'es jamais seul,\ntu fais partie d'un groupe, d'une grande famille."],
+    [159.12,163.19,"Tu travailles pour le bien-être de la communauté\net la communauté à son tour, s'occupe de toi."],
+    [165.23,169.25,"On a un mot pour parler de ces moments qu'on passe ensemble:\n« mamukataiak »."],
+    [171.14,177.14,"C'est un des mots les plus importants de notre langue,\ncar il résume bien ce que nous aimons, comment nous vivons."],
+    [198,201.03,"Quand c'est l'été, on ne peut pas aller dans le bois,\nparce qu'il y a trop de moustiques."],
+    [201.15,202.22,"Alors, on va à la mer!"]
+  ]
+};
+
+if (typeof module !== 'undefined') module.exports = { AI_SOUS_TITRES };

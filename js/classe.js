@@ -69,7 +69,8 @@ const CLASSE_REGLAGES = [
       { id: 'gram', label: '🏷️ Indices grammaticaux', note: 'Étiquettes Animé / Inanimé (NA, NI…) et encadré « Comment reconnaître le genre ? »', resume: 'indices grammaticaux' },
       { id: 'mot', label: '🔤 « Afficher ce mot » en mode oral', note: 'Pour les images dont le son est à venir', pour: 'oral', resume: 'mot écrit' },
       { id: 'nom', label: '🔬 Nom scientifique', note: 'Nom latin sous l’image des oiseaux, des arbres, des petits fruits, des animaux et des poissons', pour: 'ecrit', resume: 'nom scientifique' },
-      { id: 'derriere', label: '🔍 « Derrière le mot »', note: 'Petit dessin et explication facultative sur la provenance du mot (couleurs, mois, jours)', resume: 'Derrière le mot' }
+      { id: 'derriere', label: '🔍 « Derrière le mot »', note: 'Petit dessin et explication facultative sur la provenance du mot (couleurs, mois, jours)', resume: 'Derrière le mot' },
+      { id: 'aitun', label: '🎬 Bulle « Innu-aitun »', note: 'Courte vidéo d’archives facultative sur la culture, liée à certains mots; elle demande une connexion Internet', resume: 'Innu-aitun' }
     ] }
 
   /* Jeux de la section « Jouer avec la langue » (js/jeux.js) : un seul bloc dans classe.html (groupe: 'jeux'),
