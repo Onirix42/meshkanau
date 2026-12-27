@@ -539,11 +539,33 @@ function aitunAccueilHTML(trouver, oral, fr) {
       + '<div class="aituiles">' + ws.map(w => aitunTuile(w, oral, fr)).join('') + '</div></section>';
   }).join('');
   if (!mots) return '';
-  return '<section class="zone zaitun" id="zaitun" aria-labelledby="zai-titre"><div class="zhead">'
+  return '<section class="zone zaitun" id="zaitun" data-videos="' + vus.size + '" aria-labelledby="zai-titre"><div class="zhead">'
     + '<h2 id="zai-titre">' + aitunPic('zaipic') + '<span>Innu-aitun · La culture innue</span></h2>'
     + '<p>' + aitunTypo('Des vidéos d’archives qui montrent et racontent la culture innue, reliées aux mots du jeu. Touche une image pour ouvrir le mot et regarder ses vidéos.') + '</p>'
     + '<p class="zaitotal">' + vus.size + (vus.size > 1 ? ' vidéos' : ' vidéo') + ' · ' + mots + (mots > 1 ? ' mots' : ' mot') + ' · Le chiffre sur la raquette dit combien de vidéos a le mot.</p>'
     + '</div>' + html + '</section>';
+}
+
+/* Raccourci du haut de l'accueil, à côté de « Comment jouer ? » (bouton #aiAcces, index.html).
+   buildHome l'appelle après avoir refait l'accueil : le raccourci n'est montré que si la section existe. */
+function aitunAcces() {
+  const b = document.getElementById('aiAcces'), z = document.getElementById('zaitun');
+  if (!b) return;
+  b.hidden = !z;
+  if (!z) return;
+  const n = +z.dataset.videos || 0, nb = n > 1 ? n + ' vidéos' : 'une vidéo';
+  b.innerHTML = aitunPic() + '<span class="dmlabel">Innu-aitun</span><span class="ainb" aria-hidden="true">' + n + '</span>';
+  b.setAttribute('aria-label', 'Innu-aitun, la culture innue : ' + nb + '. Aller à la section, au bas de la page');
+  b.title = 'La culture innue : ' + nb + ', au bas de la page';
+}
+
+/* Descend jusqu'à la section. */
+function aitunVoir() {
+  const z = document.getElementById('zaitun'), h = document.getElementById('zai-titre');
+  if (!z) return;
+  const doux = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+  z.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' });
+  if (h) { h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {} }
 }
 
 /* Tuile de la section : ouvre la fiche du mot (Explorer), avec la bulle déjà ouverte. Rien ne joue tout seul. */

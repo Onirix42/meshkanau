@@ -300,8 +300,11 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       ouvre la fiche avec la bulle ouverte; le retour ramène à la tuile. En mode
       Classe : seulement les mots des thématiques de la séance, rien si la bulle
       est retirée.
+- [x] Raccourci vers la section dans le haut de l'accueil, à côté de « Comment
+      jouer ? » : bouton vert « Innu-aitun », avec la raquette et le nombre de
+      vidéos (27 déc. 2026, branche `bulle-innu-aitun`, à fusionner).
 - [ ] Plus tard : parcourir les capsules par vidéo (une vidéo, les mots qu'elle
-      illustre), et un raccourci vers la section dans le haut de l'accueil.
+      illustre).
 
 ## Phase 1 — Modèle de données : genre et noms dépendants
 
