@@ -10,7 +10,8 @@ Branche `cahier-virginie-2`. Ce document liste les 226 mots ajoutés au jeu à p
 - **Le dictionnaire tranche.** Quand le cahier et le dictionnaire divergent, le jeu affiche la graphie du dictionnaire et l’écart est noté ici. Le cahier peut contenir des erreurs; rien n’est écarté sans être signalé.
 - Colonne **Origine** : « cahier » = mot du cahier; « dictionnaire » = mot ajouté pour compléter la thématique.
 - Colonne **Son** : « Leçons d’innu » ou « dictionnaire (central) » = enregistrement du dialecte central, lu en ligne depuis son site. « à venir » = aucun enregistrement central; le jeu affiche « Son à venir ». Quand le dictionnaire n’a qu’un enregistrement d’un autre dialecte, il est nommé entre parenthèses et **n’est pas utilisé**.
-- **Aucun son n’est copié dans le dépôt.** Aucune voix de synthèse.
+- Aucun son des Leçons d’innu, du dictionnaire ou de l’Atlas n’est copié dans le dépôt. Aucune voix de synthèse.
+- Colonne **Son**, « Virginie Michel (vidéo du cahier) » : mot lu par Virginie Michel, ajouté le 28 décembre 2026 (branche `sons-virginie`). Ces clips sont dans `sons/virginie/` et restent à valider à l’oreille : voir `docs/sons-virginie-validation.md`.
 - **Aucune image du cahier n’est reprise.** Les illustrations sont générées par IA dans le style du jeu, un objet ou une action par image.
 - Les consultations du dictionnaire ont été faites dans le cadre de l’entente entre ITUM et l’Institut Tshakapesh.
 
@@ -73,9 +74,9 @@ Défis : 🧑‍🍳 Qui fait quoi ? (écrit : on reconnaît le verbe dans le no
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Katshishkutamatsheshishkueu** | Une enseignante | NA | cahier | à venir |  | [ ] |
+| **Katshishkutamatsheshishkueu** | Une enseignante | NA | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Katshishkutamatshesht** | Un enseignant | NAP | cahier | dictionnaire (central) |  | [ ] |
-| **Natukunish** | Un médecin | NA | cahier | à venir | Natukuńish | [ ] |
+| **Natukunish** | Un médecin | NA | cahier | Virginie Michel (vidéo du cahier) | Natukuńish | [ ] |
 | **Natukunishishkuess** | Une infirmière | NA | cahier | à venir (dictionnaire : Mushuau, Sheshatshiu) | Akushishkuess | [ ] |
 | **Natukunishiss** | Un infirmier | NA | cahier | à venir |  | [ ] |
 | **Kamanapiteitshesht** | Un dentiste | NAP | dictionnaire | à venir (dictionnaire : Sheshatshiu) | Kamanapitepishuesht | [ ] |
@@ -86,9 +87,9 @@ Défis : 🧑‍🍳 Qui fait quoi ? (écrit : on reconnaît le verbe dans le no
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Kaiashtueitshesht** | Un pompier | NAP | cahier | à venir |  | [ ] |
-| **Kamakunuesht** | Un policier | NAP | cahier | à venir |  | [ ] |
-| **Kauepinashusht** | Un éboueur | NAP | cahier | à venir |  | [ ] |
+| **Kaiashtueitshesht** | Un pompier | NAP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Kamakunuesht** | Un policier | NAP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Kauepinashusht** | Un éboueur | NAP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Mashinaikan-napeu** | Un facteur | NA | cahier | à venir | Kapimutatasht | [ ] |
 | **Kapimipanitasht** | Un chauffeur, un conducteur | NAP | dictionnaire | à venir |  | [ ] |
 | **Kapiminuesht** | Un cuisinier | NAP | dictionnaire | dictionnaire (central) |  | [ ] |
@@ -100,8 +101,8 @@ Défis : 🧑‍🍳 Qui fait quoi ? (écrit : on reconnaît le verbe dans le no
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Kamanutshesht** | Un charpentier | NAP | cahier | à venir |  | [ ] |
-| **Kapeshaitshesht** | Un peintre | NAP | cahier | à venir |  | [ ] |
+| **Kamanutshesht** | Un charpentier | NAP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Kapeshaitshesht** | Un peintre | NAP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Kautapanitshesht** | Un garagiste, un mécanicien | NAP | dictionnaire | à venir | Kapiuapishkutshesht | [ ] |
 | **Kanataut** | Un chasseur | NAP | dictionnaire | à venir |  | [ ] |
 | **Kakussesht** | Un pêcheur | NAP | dictionnaire | dictionnaire (central) | sens 2 dans le dictionnaire | [ ] |
@@ -117,29 +118,29 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel.
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Natukun** | Un médicament, un remède | NI | cahier | à venir | Natukuń | [ ] |
-| **Kakutakanit** | Une pilule | NIP | cahier | à venir |  | [ ] |
-| **Tshishtaikan** | Une seringue | NI | cahier | à venir |  | [ ] |
+| **Natukun** | Un médicament, un remède | NI | cahier | Virginie Michel (vidéo du cahier) | Natukuń | [ ] |
+| **Kakutakanit** | Une pilule | NIP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Tshishtaikan** | Une seringue | NI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Pishtishu-pitshu** | Un pansement (un diachylon) | NA | dictionnaire | à venir |  | [ ] |
 | **Shashkatamuneikan** | Un thermomètre (médical) | NI | dictionnaire | à venir | Tshishin-tipaikan (un thermomètre) | [ ] |
 | **Shashkautan** | Une béquille, une canne | NI | dictionnaire | à venir | Shashkauteun | [ ] |
-| **Katshishishunanut** | La fièvre | NIP | cahier | à venir |  | [ ] |
+| **Katshishishunanut** | La fièvre | NIP | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Kautatshikuminanut** | Le rhume, la grippe | NIP | dictionnaire | à venir |  | [ ] |
 
 ### D’autres mots du corps
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Umikᵘ** | Son sang | NID | cahier | à venir |  | [ ] |
-| **Ushkan** | Son os | NID | cahier | à venir |  | [ ] |
-| **Utip** | Son cerveau | NID | cahier | à venir |  | [ ] |
+| **Umikᵘ** | Son sang | NID | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Ushkan** | Son os | NID | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Utip** | Son cerveau | NID | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Upan** | Son poumon | NID | dictionnaire | à venir |  | [ ] |
 | **Utai** | Son estomac | NID | dictionnaire | à venir | Atutshimitshiman (l’estomac chez les humains; un garde-manger) | [ ] |
 | **Umikuiapi** | Sa veine | NID | dictionnaire | à venir |  | [ ] |
 | **Tshipai** | Un squelette | NA | cahier | dictionnaire (central) | sens du dictionnaire : un cadavre, un mort, un squelette; un revenant, un fantôme | [ ] |
 | **Ushkatai** | Son ventre | NID | cahier | Leçons d’innu |  | [ ] |
-| **Uishtui** | Son poil de barbe ou de moustache | NID | cahier | à venir |  | [ ] |
-| **Mitshishkapeu** | Une fesse | NA | cahier | à venir |  | [ ] |
+| **Uishtui** | Son poil de barbe ou de moustache | NID | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Mitshishkapeu** | Une fesse | NA | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 
 ## Les sports et les jeux · Metueuna
 
@@ -154,8 +155,8 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel.
 | **Kapapamashkuaitsheu-mishtikᵘ** | Un bâton de hockey | NI | dictionnaire | à venir (dictionnaire : Sheshatshiu) | Kapapamashkuaikan | [ ] |
 | **Shunashkuateussin** | Un patin | NI | cahier | à venir |  | [ ] |
 | **Kapapamashkuaitsheu-utakunishkueun** | Un casque de hockey | NI | dictionnaire | à venir |  | [ ] |
-| **Kashushkuateisht** | Un hockeyeur, un joueur de hockey | NAP | cahier | à venir | Kashushkuatiasht | [ ] |
-| **Katshipikapausht** | Le gardien de but | NAP | cahier | à venir | Kapapamashkuaitsheu-utshimau | [ ] |
+| **Kashushkuateisht** | Un hockeyeur, un joueur de hockey | NAP | cahier | Virginie Michel (vidéo du cahier) | Kashushkuatiasht | [ ] |
+| **Katshipikapausht** | Le gardien de but | NAP | cahier | Virginie Michel (vidéo du cahier) | Kapapamashkuaitsheu-utshimau | [ ] |
 | **Kashushkuateikanit** | Une patinoire; le hockey | NIP | dictionnaire | à venir | Kashunashkuateikanit; Kashushkuatiananut | [ ] |
 | **Utatinakanashkusham** | Un ski | NA | dictionnaire | à venir |  | [ ] |
 
@@ -169,7 +170,7 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel.
 | **Kaupashit** | Un cerf-volant | NAP | dictionnaire | à venir |  | [ ] |
 | **Tapaikan** | Un bilboquet | NI | dictionnaire | dictionnaire (central) |  | [ ] |
 | **Teuepitshikan** | Une toupie | NA | dictionnaire | à venir | aussi : un jouet bruyant fait d’osselets enfilés sur une ficelle | [ ] |
-| **Uikuai** | Un ballon de baudruche (une balloune) | NI | cahier | à venir | aussi : une ampoule électrique | [ ] |
+| **Uikuai** | Un ballon de baudruche (une balloune) | NI | cahier | Virginie Michel (vidéo du cahier) | aussi : une ampoule électrique | [ ] |
 | **Tuan-utamaikanashkᵘ** | Un bâton de baseball | NI | dictionnaire | à venir (dictionnaire : Mushuau) |  | [ ] |
 
 ## Au campement · Kauitshinanut
@@ -191,7 +192,7 @@ Défis : 🛶 Prépare le départ (écrit seulement, tant que les sons manquent)
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Passikan** | Un fusil, une carabine | NI | cahier | à venir |  | [ ] |
+| **Passikan** | Un fusil, une carabine | NI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Nakuakan** | Un collet | NI | dictionnaire | dictionnaire (central) |  | [ ] |
 | **Tishunakan** | Un piège | NI | dictionnaire | à venir | Tishuńakan; Assikuman (un piège en métal) | [ ] |
 | **Anapi** | Un filet de pêche | NA | dictionnaire | à venir (dictionnaire : Mushuau, Sheshatshiu) |  | [ ] |
@@ -218,7 +219,7 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel (objets seulement; les noms d
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Nipaiamianan** | Noël | NI | cahier | à venir | Nipaiamieun; Kanipaiamiananut | [ ] |
+| **Nipaiamianan** | Noël | NI | cahier | Virginie Michel (vidéo du cahier) | Nipaiamieun; Kanipaiamiananut | [ ] |
 | **Nipaiamianan-mishtikᵘ** | Un arbre de Noël | NA | dictionnaire | dictionnaire (central) | Nipaiamianan-tshishtapakun (un sapin de Noël) | [ ] |
 | **Manitikanau** | Le père Noël | NA | cahier | dictionnaire (central) | Manitikańau; aussi : un personnage costumé du Mardi gras ou de l’Halloween | [ ] |
 | **Atamishkatun** | Un cadeau | NI | dictionnaire | à venir | Atamishkatsheun | [ ] |
@@ -253,9 +254,9 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel (objets seulement; les noms d
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Putai** | Une bouteille | NI | cahier | à venir |  | [ ] |
+| **Putai** | Une bouteille | NI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Tshitshish-putai** | Un biberon | NI | dictionnaire | à venir |  | [ ] |
-| **Tshitshish** | Une tétine | NA | cahier | à venir | sens du dictionnaire : un sein, une mamelle; un mamelon, une tétine | [ ] |
+| **Tshitshish** | Une tétine | NA | cahier | Virginie Michel (vidéo du cahier) | sens du dictionnaire : un sein, une mamelle; un mamelon, une tétine | [ ] |
 | **Ashpishan** | Une couche de bébé | NI | cahier | dictionnaire (central) |  | [ ] |
 | **Shushupatshikan** | Une suce | NA | dictionnaire | à venir |  | [ ] |
 | **Shishikun** | Un hochet | NA | dictionnaire | à venir (dictionnaire : Mushuau, Sheshatshiu) |  | [ ] |
@@ -267,16 +268,16 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel (objets seulement; les noms d
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Kakussikuashupanit** | Une machine à coudre | NIP | cahier | à venir | Kakussikuashupańit | [ ] |
-| **Sheshtakuiapi** | Du fil à coudre | NA | cahier | à venir |  | [ ] |
-| **Mitashiapi** | De la laine | NI | cahier | à venir |  | [ ] |
+| **Kakussikuashupanit** | Une machine à coudre | NIP | cahier | Virginie Michel (vidéo du cahier) | Kakussikuashupańit | [ ] |
+| **Sheshtakuiapi** | Du fil à coudre | NA | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Mitashiapi** | De la laine | NI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Shatshipashun** | Un bouton | NI | dictionnaire | Leçons d’innu |  | [ ] |
 | **Patshuian** | De la toile, du coton | NI | cahier | à venir | aussi : une chemise | [ ] |
-| **Mitshishuakan-patshuian** | Une nappe | NI | cahier | à venir | Ashpi-mitshishuakan-patshuian | [ ] |
-| **Shuniau** | De l’argent | NI | cahier | à venir | Shuńiau | [ ] |
+| **Mitshishuakan-patshuian** | Une nappe | NI | cahier | Virginie Michel (vidéo du cahier) | Ashpi-mitshishuakan-patshuian | [ ] |
+| **Shuniau** | De l’argent | NI | cahier | Virginie Michel (vidéo du cahier) | Shuńiau | [ ] |
 | **Kaimimakak** | Un téléphone | NIP | dictionnaire | à venir | Tenepuan; Kaiminanut; Kaimitunanut | [ ] |
-| **Tshishtikanashkᵘ** | Un piquet de clôture | NI | cahier | à venir | Tshishtikanashkua (une clôture) | [ ] |
-| **Utatshishi** | Un boyau d’arrosage | NA/NI | cahier | à venir | sens 1 du dictionnaire : les tripes (d’un animal) | [ ] |
+| **Tshishtikanashkᵘ** | Un piquet de clôture | NI | cahier | Virginie Michel (vidéo du cahier) | Tshishtikanashkua (une clôture) | [ ] |
+| **Utatshishi** | Un boyau d’arrosage | NA/NI | cahier | Virginie Michel (vidéo du cahier) | sens 1 du dictionnaire : les tripes (d’un animal) | [ ] |
 
 ### Le ménage et la toilette
 
@@ -326,7 +327,7 @@ Défis : 🗂️ Trie les noms, ➕ Le bon pluriel (objets seulement; les noms d
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Kashtun** | Une tornade | NA/NI | cahier | à venir |  | [ ] |
+| **Kashtun** | Une tornade | NA/NI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 
 ## Les vêtements · Matshunisha
 
@@ -357,7 +358,7 @@ Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (éc
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Nikamu** | Il ou elle chante | VAI | cahier | à venir |  | [ ] |
+| **Nikamu** | Il ou elle chante | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Minu** | Il ou elle boit | VAI | dictionnaire | à venir |  | [ ] |
 | **Atusseu** | Il ou elle travaille | VAI | dictionnaire | à venir |  | [ ] |
 | **Shiuenu** | Il ou elle a faim | VAI | dictionnaire | à venir (dictionnaire : Mushuau) | Shiueńu | [ ] |
@@ -372,58 +373,58 @@ Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (éc
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Nipau** | Il ou elle dort | VAI | cahier | à venir |  | [ ] |
-| **Apishikushu** | Il ou elle se réveille | VAI | cahier | à venir |  | [ ] |
-| **Tshishuashpishu** | Il ou elle s’habille | VAI | cahier | à venir |  | [ ] |
-| **Tshishtapunitishu** | Il ou elle se lave | VAI | cahier | à venir | Tshishtapuńitishu | [ ] |
-| **Mitshishu** | Il ou elle mange | VAI | cahier | à venir |  | [ ] |
-| **Piminueu** | Il ou elle cuisine | VAI | cahier | à venir |  | [ ] |
-| **Apu** | Il ou elle est assis | VAI | cahier | à venir |  | [ ] |
-| **Uapanitshakumau** | Il ou elle se regarde dans le miroir | VAI | cahier | à venir |  | [ ] |
-| **Nauetshinashu** | Il ou elle plie du linge pour le ranger | VAI | cahier | à venir |  | [ ] |
-| **Mitshimashu** | Il ou elle fait son épicerie | VAI | cahier | à venir |  | [ ] |
+| **Nipau** | Il ou elle dort | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Apishikushu** | Il ou elle se réveille | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Tshishuashpishu** | Il ou elle s’habille | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Tshishtapunitishu** | Il ou elle se lave | VAI | cahier | Virginie Michel (vidéo du cahier) | Tshishtapuńitishu | [ ] |
+| **Mitshishu** | Il ou elle mange | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Piminueu** | Il ou elle cuisine | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Apu** | Il ou elle est assis | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Uapanitshakumau** | Il ou elle se regarde dans le miroir | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Nauetshinashu** | Il ou elle plie du linge pour le ranger | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Mitshimashu** | Il ou elle fait son épicerie | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Tshishaitsheu** | Il ou elle passe le balai | VAI | dictionnaire | à venir |  | [ ] |
-| **Aiamiau** | Il ou elle prie | VAI | cahier | à venir |  | [ ] |
+| **Aiamiau** | Il ou elle prie | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 
 ### Bouger et aller dehors
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Kuashkutu** | Il ou elle saute | VAI | cahier | à venir |  | [ ] |
-| **Uitshauiu** | Il ou elle court | VAI | cahier | à venir |  | [ ] |
-| **Pakashimu** | Il ou elle se baigne, nage | VAI | cahier | à venir |  | [ ] |
-| **Shushukueu** | Il ou elle glisse sur une pente | VAI | cahier | à venir |  | [ ] |
-| **Pimishkau** | Il ou elle avironne, se déplace en canot | VAI | cahier | à venir |  | [ ] |
-| **Tashkamuteu** | Il ou elle traverse à pied | VAI | cahier | à venir |  | [ ] |
-| **Tshiueuiu** | Il ou elle se retourne sur lui-même | VAI | cahier | à venir |  | [ ] |
-| **Mutshitshipanu** | Il ou elle tombe la tête la première | VAI | cahier | à venir |  | [ ] |
+| **Kuashkutu** | Il ou elle saute | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Uitshauiu** | Il ou elle court | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Pakashimu** | Il ou elle se baigne, nage | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Shushukueu** | Il ou elle glisse sur une pente | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Pimishkau** | Il ou elle avironne, se déplace en canot | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Tashkamuteu** | Il ou elle traverse à pied | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Tshiueuiu** | Il ou elle se retourne sur lui-même | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Mutshitshipanu** | Il ou elle tombe la tête la première | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Kusseu** | Il ou elle pêche à la ligne | VAI | dictionnaire | dictionnaire (central) |  | [ ] |
 
 ### Monter, descendre, entrer, sortir
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Akushiu** | Il ou elle monte, grimpe | VAI | cahier | à venir |  | [ ] |
-| **Nitapakushiu** | Il ou elle descend l’escalier | VAI | cahier | à venir |  | [ ] |
+| **Akushiu** | Il ou elle monte, grimpe | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Nitapakushiu** | Il ou elle descend l’escalier | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Amatshueu** | Il ou elle monte la côte | VAI | cahier | dictionnaire (central) |  | [ ] |
-| **Pinashueu** | Il ou elle descend la côte | VAI | cahier | à venir |  | [ ] |
-| **Pitutsheu** | Il ou elle entre | VAI | cahier | à venir |  | [ ] |
-| **Unuiu** | Il ou elle sort | VAI | cahier | à venir |  | [ ] |
+| **Pinashueu** | Il ou elle descend la côte | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Pitutsheu** | Il ou elle entre | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Unuiu** | Il ou elle sort | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 
 ### À l’école et au jeu
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Mashinaitsheu** | Il ou elle écrit | VAI | cahier | à venir |  | [ ] |
+| **Mashinaitsheu** | Il ou elle écrit | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Itashinaitsheu** | Il ou elle dessine | VAI | cahier | à venir | sens du dictionnaire : il dessine, trace de telle façon | [ ] |
-| **Peshaitsheu** | Il ou elle peint, colorie | VAI | cahier | à venir |  | [ ] |
+| **Peshaitsheu** | Il ou elle peint, colorie | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Tshishkutamatishu** | Il ou elle étudie | VAI | cahier | à venir |  | [ ] |
 | **Tshishkutamatsheu** | Il ou elle enseigne | VAI | dictionnaire | à venir |  | [ ] |
-| **Atuaitsheu** | Il ou elle montre du doigt | VAI | cahier | à venir |  | [ ] |
+| **Atuaitsheu** | Il ou elle montre du doigt | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Tepueu** | Il ou elle crie | VAI | cahier | dictionnaire (central) |  | [ ] |
 | **Metueu** | Il ou elle joue, s’amuse | VAI | dictionnaire | à venir |  | [ ] |
 | **Kanieu** | Il ou elle gagne | VAI | cahier | dictionnaire (central) |  | [ ] |
-| **Tshimutu** | Il ou elle vole, triche | VAI | cahier | à venir |  | [ ] |
+| **Tshimutu** | Il ou elle vole, triche | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Shunashkuateimᵘ** | Il ou elle patine, joue au hockey | VTI | cahier | à venir |  | [ ] |
 | **Assimataitsheu** | Il ou elle tricote | VAI | cahier | à venir (dictionnaire : Mushuau, Sheshatshiu) |  | [ ] |
 
@@ -431,52 +432,52 @@ Défis : 👆 Qui le fait ?, 🗣️ La bonne forme, 🎙️ À toi de dire (éc
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Mau** | Il ou elle pleure | VAI | cahier | à venir |  | [ ] |
+| **Mau** | Il ou elle pleure | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Tshishuapu** | Il ou elle est fâché | VAI | cahier | dictionnaire (central) |  | [ ] |
 | **Ushtuenitamᵘ** | Il ou elle a de la peine | VTI | cahier | à venir (dictionnaire : Mushuau) |  | [ ] |
 | **Mashkatenitamᵘ** | Il ou elle est surpris | VTI | cahier | à venir (dictionnaire : Mushuau) |  | [ ] |
 | **Mamitunenitamᵘ** | Il ou elle pense, réfléchit | VTI | cahier | dictionnaire (central) | Mamituneńitamᵘ | [ ] |
-| **Uitimushiutshenitamᵘ** | Il ou elle se sent amoureux | VTI | cahier | à venir |  | [ ] |
-| **Kushtatshikushu** | Il ou elle fait un cauchemar | VAI | cahier | à venir |  | [ ] |
+| **Uitimushiutshenitamᵘ** | Il ou elle se sent amoureux | VTI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Kushtatshikushu** | Il ou elle fait un cauchemar | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 
 ### Le corps et la santé
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Animu** | Il ou elle éternue | VAI | cahier | à venir | Ańimu | [ ] |
-| **Shaniku** | Il ou elle se mouche | VAI | cahier | à venir |  | [ ] |
-| **Pakumu** | Il ou elle vomit | VAI | cahier | à venir |  | [ ] |
-| **Nanamipanu** | Il ou elle tremble | VAI | cahier | à venir |  | [ ] |
-| **Tshishkuepanu** | Il ou elle a un étourdissement | VAI | cahier | à venir |  | [ ] |
-| **Ushikuitishu** | Il ou elle se blesse | VAI | cahier | à venir |  | [ ] |
-| **Uinatshikueu** | Il ou elle a la morve au nez | VAI | cahier | à venir |  | [ ] |
-| **Ashuapamaushu** | Elle est enceinte | VAI | cahier | à venir | sens du dictionnaire; le cahier montre « elle attend un enfant » | [ ] |
+| **Animu** | Il ou elle éternue | VAI | cahier | Virginie Michel (vidéo du cahier) | Ańimu | [ ] |
+| **Shaniku** | Il ou elle se mouche | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Pakumu** | Il ou elle vomit | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Nanamipanu** | Il ou elle tremble | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Tshishkuepanu** | Il ou elle a un étourdissement | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Ushikuitishu** | Il ou elle se blesse | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Uinatshikueu** | Il ou elle a la morve au nez | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Ashuapamaushu** | Elle est enceinte | VAI | cahier | Virginie Michel (vidéo du cahier) | sens du dictionnaire; le cahier montre « elle attend un enfant » | [ ] |
 
 ### Avec quelqu’un
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
 | **Uauitshieu** | Il ou elle l’aide | VTA | cahier | à venir (dictionnaire : Ouest) |  | [ ] |
-| **Shuenimeu** | Il ou elle le chérit, l’embrasse | VTA | cahier | à venir | Shueńimeu | [ ] |
-| **Tapitsheimueu** | Il ou elle le peigne | VTA | cahier | à venir |  | [ ] |
+| **Shuenimeu** | Il ou elle le chérit, l’embrasse | VTA | cahier | Virginie Michel (vidéo du cahier) | Shueńimeu | [ ] |
+| **Tapitsheimueu** | Il ou elle le peigne | VTA | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Nashueu** | Il ou elle le poursuit | VTA | cahier | à venir | le cahier écrit Papami-nashueu | [ ] |
-| **Shiukapishtueu** | Il ou elle lui fait un clin d’œil | VTA | cahier | à venir |  | [ ] |
-| **Nushanieu** | Elle l’allaite | VTA | cahier | à venir | Nushańieu | [ ] |
-| **Pamitatshimaushu** | Il ou elle promène un enfant | VAI | cahier | à venir |  | [ ] |
-| **Uakameu** | Il ou elle l’agace | VTA | cahier | à venir | sens du dictionnaire : il l’agace par ses paroles ou ses pleurs | [ ] |
+| **Shiukapishtueu** | Il ou elle lui fait un clin d’œil | VTA | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Nushanieu** | Elle l’allaite | VTA | cahier | Virginie Michel (vidéo du cahier) | Nushańieu | [ ] |
+| **Pamitatshimaushu** | Il ou elle promène un enfant | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Uakameu** | Il ou elle l’agace | VTA | cahier | Virginie Michel (vidéo du cahier) | sens du dictionnaire : il l’agace par ses paroles ou ses pleurs | [ ] |
 
 ### Avec quelque chose
 
 | Mot affiché | Français | Cat. | Origine | Son | Variante ou remarque du dictionnaire | Valide ? |
 |---|---|---|---|---|---|---|
-| **Shashkaimᵘ** | Il ou elle allume | VTI | cahier | à venir |  | [ ] |
+| **Shashkaimᵘ** | Il ou elle allume | VTI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Ashtueimᵘ** | Il ou elle éteint | VTI | cahier | à venir (dictionnaire : Sheshatshiu) |  | [ ] |
-| **Utshikutau** | Il ou elle fait couler quelque chose | VAI | cahier | à venir |  | [ ] |
+| **Utshikutau** | Il ou elle fait couler quelque chose | VAI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 | **Pitshipimeu** | Il ou elle met de l’essence | VAI | cahier | dictionnaire (central) |  | [ ] |
-| **Uepimitamᵘ** | Il ou elle lance quelque chose | VTI | cahier | à venir |  | [ ] |
-| **Akunamᵘ** | Il ou elle photographie | VTI | cahier | à venir |  | [ ] |
-| **Uteu** | Ça bout | VII | cahier | à venir |  | [ ] |
-| **Pikutin** | C’est brisé | VII | cahier | à venir |  | [ ] |
+| **Uepimitamᵘ** | Il ou elle lance quelque chose | VTI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Akunamᵘ** | Il ou elle photographie | VTI | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Uteu** | Ça bout | VII | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
+| **Pikutin** | C’est brisé | VII | cahier | Virginie Michel (vidéo du cahier) |  | [ ] |
 
 ## Écarts entre le cahier et le dictionnaire
 

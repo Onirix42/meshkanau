@@ -652,6 +652,29 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 
 ## Phase 6 — Hors ligne et enregistrements locaux
 
+### Sons de Virginie Michel (branche `sons-virginie`, 28 décembre 2026, à tester)
+
+- [x] Vidéo de Virginie Michel lisant son cahier de vocabulaire (11 min 48 s)
+      découpée mot par mot : 401 clips.
+- [x] 181 fiches branchées (180 clips dans `sons/virginie/`) : 172 sons ajoutés,
+      9 remplacés (variante ou deux formes dans l'ancien enregistrement, dont
+      « meshkanau » pour la bulle de l'entête). Fiches avec son : 378 → 537 sur 783.
+- [x] Les fiches qui ont déjà un enregistrement du mot lui-même gardent leur voix.
+- [x] Tanite : shipa, tashtuit, upime, shenakanu et tshipaikanu ont leur son.
+- [x] `audioUrl` accepte les chemins `sons/…`; première exception à la règle
+      « aucun son copié dans le dépôt » (les sons des sites restent lus en ligne).
+- [x] Grille : `docs/sons-virginie-validation.md`.
+- [ ] Faire écouter les 180 clips (Virginie, Hubert, Noëlla) : aucun n'a été
+      validé à l'oreille; 22 sont à écouter d'abord.
+- [ ] Trancher les six clips retirés (Itashinaitsheu, Tshakunau, Utenikuma,
+      Shunashkuateimᵘ, Shunashkuateussin, Kamashkutshit) : Virginie semble dire
+      autre chose que le mot de la fiche.
+- [ ] Réenregistrer pitashue et minun (la vidéo dit « Pitishu » et « Uminun »).
+- [ ] Confirmer par écrit l'accord de Virginie pour la publication de sa voix.
+- [ ] Décider si l'on veut la voix de Virginie aussi pour les 175 fiches qui
+      gardent leur enregistrement actuel.
+- [ ] Fusionner dans `main` après l'essai d'Eric.
+
 - [ ] Enregistrements de Uashat faits avec Hubert, Virginie ou d'autres
       locuteurs, avec un consentement signé.
 - [ ] Enregistrer le mot et sa phrase dans la même séance, avec la même voix.

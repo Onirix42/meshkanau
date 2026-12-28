@@ -11,8 +11,9 @@
    (shenakanu c'est ouvert, tshipaikanu c'est fermé : des verbes, gardés pour la phase des
    verbes, donc hors des défis). Pitukamit (dedans, pour un bâtiment) est au lexique.
    Droite et gauche : vues par l'élève qui regarde l'image, comme sur les cartes (à valider).
-   Sons : enregistrements de Uashat des Leçons d'innu (AUDIO_BASE). Pas encore de son pour
-   shipa, tashtuit, upime, shenakanu et tshipaikanu : l'enseignant dit le mot.
+   Sons : enregistrements de Uashat des Leçons d'innu (AUDIO_BASE). Shipa, tashtuit, upime,
+   shenakanu et tshipaikanu sont lus par Virginie Michel (sons/virginie/, 28 déc. 2026, à valider
+   à l'oreille). Pitashue et minun seront réenregistrés (autre forme dans le cahier filmé).
    Comme les autres thématiques de mots : 🎯 Trouver le repère et 🧩 Choisir le son / le mot
    (11 déc. 2026), sur la planche des douze images. Quatre défis, à l'oral comme à l'écrit :
      🧍 Place la fillette (glisser-déposer ou toucher la scène), 👀 Où est-elle ?,
@@ -25,22 +26,23 @@
 const TANITE_MODES = ['tplace', 'tou', 'tmot', 'tbouge'];
 const TANITE_SCENES = { ta1: { title: 'Où est la fillette ?' }, ta2: { title: 'La boîte' } };
 
-/* Les mots. audio : nom du fichier des Leçons d'innu (Uashat), '' si pas encore de son */
+/* Les mots. audio : nom du fichier des Leçons d'innu (Uashat), chemin sons/virginie/….mp3
+   (lu par Virginie Michel), ou '' si pas encore de son */
 const TANITE_MOTS = [
   { id: 'takut', innu: 'takut', fr: 'sur, dessus', audio: 'takut', aide: 'La fillette est sur la boîte.' },
-  { id: 'shipa', innu: 'shipa', fr: 'sous, en dessous', audio: '', aide: 'La fillette est sous la boîte.' },
+  { id: 'shipa', innu: 'shipa', fr: 'sous, en dessous', audio: 'sons/virginie/shipa.mp3', aide: 'La fillette est sous la boîte.' },
   { id: 'nikan', innu: 'nikan', fr: 'devant', audio: 'nikan', aide: 'La fillette est devant la boîte : on la voit tout entière, la boîte est derrière elle.' },
   { id: 'utat', innu: 'utat', fr: 'derrière', audio: 'utat', aide: 'La fillette est derrière la boîte : la boîte cache ses jambes.' },
   { id: 'pitashue', innu: 'pitashue', fr: 'dedans, à l’intérieur', audio: 'pitashue', aide: 'La fillette est dans la boîte.', note: 'Pour dire « dedans » quand on parle d’un bâtiment (dans la maison, dans l’école), on dit plutôt pitukamit.' },
   { id: 'unuitimit', innu: 'unuitimit', fr: 'dehors, à l’extérieur', audio: 'unuitimit', aide: 'La fillette est sortie de la boîte : elle est dehors.' },
-  { id: 'tashtuit', innu: 'tashtuit', fr: 'entre, au milieu', audio: '', aide: 'La fillette est entre les deux boîtes.' },
+  { id: 'tashtuit', innu: 'tashtuit', fr: 'entre, au milieu', audio: 'sons/virginie/tashtuit.mp3', aide: 'La fillette est entre les deux boîtes.' },
   { id: 'pessish', innu: 'pessish', fr: 'près', audio: 'pessish', aide: 'La fillette est près de la boîte.' },
   { id: 'katak', innu: 'katakᵘ', fr: 'loin', audio: 'katakw', aide: 'La fillette est loin de la boîte.' },
-  { id: 'upime', innu: 'upime', fr: 'à côté', audio: '', aide: 'La fillette est à côté de la boîte, tout contre elle.' },
+  { id: 'upime', innu: 'upime', fr: 'à côté', audio: 'sons/virginie/upime.mp3', aide: 'La fillette est à côté de la boîte, tout contre elle.' },
   { id: 'minun', innu: 'minun', fr: 'à droite', audio: 'minun', aide: 'La fillette est à droite de la boîte.', note: 'Droite et gauche : regarde l’image. La fillette est du côté de ta main droite.' },
   { id: 'nashpat', innu: 'nashpat', fr: 'à gauche', audio: 'nashpat', aide: 'La fillette est à gauche de la boîte.', note: 'Droite et gauche : regarde l’image. La fillette est du côté de ta main gauche.' },
-  { id: 'shenakanu', innu: 'shenakanu', fr: 'c’est ouvert', audio: '', aide: 'La boîte est ouverte.', verbe: true },
-  { id: 'tshipaikanu', innu: 'tshipaikanu', fr: 'c’est fermé', audio: '', aide: 'La boîte est fermée.', verbe: true }
+  { id: 'shenakanu', innu: 'shenakanu', fr: 'c’est ouvert', audio: 'sons/virginie/shenakanu.mp3', aide: 'La boîte est ouverte.', verbe: true },
+  { id: 'tshipaikanu', innu: 'tshipaikanu', fr: 'c’est fermé', audio: 'sons/virginie/tshipaikanu.mp3', aide: 'La boîte est fermée.', verbe: true }
 ];
 /* Au lexique seulement */
 const TANITE_LEX = [{ id: 'pitukamit', innu: 'pitukamit', fr: 'dedans (dans un bâtiment)', audio: 'pitukamit' }];

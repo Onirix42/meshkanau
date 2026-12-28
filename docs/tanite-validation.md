@@ -29,25 +29,25 @@ Les trois choix évitent de mettre ensemble des images trop semblables : près, 
 
 ## Les mots
 
-| id | mot | sens | son de Uashat (Leçons d'innu) | source | statut | validé par |
+| id | mot | sens | son de Uashat (Leçons d'innu, ou Virginie Michel) | source | statut | validé par |
 |---|---|---|---|---|---|---|
 | takut | takut | sur, dessus | takut | cahier, Leçon 4 (tâkut) | à valider | |
-| shipa | shipa | sous | — | cahier, Leçon 4 (shîpâ) | à valider | |
+| shipa | shipa | sous | Virginie Michel (vidéo du cahier) | cahier, Leçon 4 (shîpâ) | à valider | |
 | nikan | nikan | devant | nikan | cahier (corrigé par Virginie), Leçon 4 (nîkân) | à valider | |
 | utat | utat | derrière | utat | cahier (corrigé par Virginie), Leçon 4 (utât) | à valider | |
 | pitashue | pitashue | dedans | pitashue | cahier (le manuel Atlas donne pitute) | à valider | |
 | unuitimit | unuitimit | dehors | unuitimit | cahier | à valider | |
-| tashtuit | tashtuit | entre | — | cahier, Oxford 2007 (tâshtuît) | à valider | |
+| tashtuit | tashtuit | entre | Virginie Michel (vidéo du cahier) | cahier, Oxford 2007 (tâshtuît) | à valider | |
 | pessish | pessish | près | pessish | cahier, Leçon 4 (pessîsh) | à valider | |
 | katak | katakᵘ | loin | katakw | cahier, Leçon 4 (katâku) | à valider | |
-| upime | upime | à côté | — | cahier, Oxford 2007 (« près, à l'écart ») | à valider | |
+| upime | upime | à côté | Virginie Michel (vidéo du cahier) | cahier, Oxford 2007 (« près, à l'écart ») | à valider | |
 | minun | minun | à droite | minun | cahier | à valider | |
 | nashpat | nashpat | à gauche | nashpat | cahier | à valider | |
 | pitukamit | pitukamit | dedans (dans un bâtiment) | pitukamit | cahier (lexique seulement) | à valider | |
-| shenakanu | shenakanu | c'est ouvert (verbe) | — | cahier | à valider | |
-| tshipaikanu | tshipaikanu | c'est fermé (verbe) | — | cahier | à valider | |
+| shenakanu | shenakanu | c'est ouvert (verbe) | Virginie Michel (vidéo du cahier) | cahier | à valider | |
+| tshipaikanu | tshipaikanu | c'est fermé (verbe) | Virginie Michel (vidéo du cahier) | cahier | à valider | |
 
-Sons : `https://lessons.innu.atlas-ling.ca/files/sounds/central/<nom>.mp3` (vérifiés le 11 déc. 2026).
+Sons : `https://lessons.innu.atlas-ling.ca/files/sounds/central/<nom>.mp3` (vérifiés le 11 déc. 2026). Sons de Virginie Michel : `sons/virginie/<mot>.mp3`.
 
 ## Questions
 
@@ -56,7 +56,7 @@ Sons : `https://lessons.innu.atlas-ling.ca/files/sounds/central/<nom>.mp3` (vér
 3. Minun et nashpat : la droite et la gauche de celui qui regarde l'image (choix actuel, comme sur les cartes) ou de la fillette ?
 4. Shenakanu et tshipaikanu : graphie (Drapeau écrit sheikanu ?) et sens.
 5. Le titre Tanite (Où ?), avec le nom français « À quel endroit ? », convient-il ? Il est attesté dans la Leçon 4 : « Tânite tekuâk ûsh ? » (Où est le canot ?).
-6. Sons à enregistrer : shipa, tashtuit, upime, shenakanu, tshipaikanu.
+6. Sons à valider à l'oreille : shipa, tashtuit, upime, shenakanu et tshipaikanu, lus par Virginie Michel (branche `sons-virginie`, 28 déc. 2026; `docs/sons-virginie-validation.md`). Sons à réenregistrer avec Virginie : pitashue et minun (la vidéo du cahier dit encore « Pitishu » et « Uminun »).
 7. Plus tard : la phrase complète avec le locatif du nom (par exemple « boîte-it + particule »).
 
 ## Sources
