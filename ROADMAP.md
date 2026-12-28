@@ -201,6 +201,44 @@ Demande d'Hubert : garder les élèves concentrés sur l'exercice voulu.
 - [ ] Essai sur de vrais appareils (iPad, téléphone, TBI) : les tests ont été faits dans
       un navigateur simulé.
 
+### Défis à contenant et « Fruit ou légume ? » (branche `defis-ux`, 28 décembre 2026)
+
+Demande d'Eric : revoir les défis les moins soignés, avec un vrai contenant où
+l'on dépose les images, dans l'esprit de « Prépare le panier » (Les mots qui
+relient) et de « Trie les noms ». Branche à essayer; pas encore fusionnée.
+
+- [x] Plateau (cuisine), panier (fruits et légumes), sac (école) et canot
+      (campement) : une seule carte avec la commande, le contenant dessiné, les
+      boutons et les images à choisir (`js/contenants.js`). Les images se glissent
+      dans le contenant ou se touchent; on les retire en les touchant ou en les
+      glissant dehors. L'ancien encadré pointillé avec vignettes est retiré.
+- [x] Quatre illustrations générées au crayon de couleur : `img/ct_plateau.webp`,
+      `img/ct_sac.webp`, `img/ct_canot.webp`, `img/ct_bol.webp`. Le panier
+      reprend `img/li_panier.webp`.
+- [x] Campement : le défi parle maintenant du canot (« Ton canot est prêt »).
+      Le canot et le sac d'école ne sont plus demandés dans les commandes, puisqu'ils
+      servent de contenant.
+- [x] Après trois essais, le bon contenu s'affiche dans le contenant; on touche
+      les images pour réentendre les mots.
+- [x] Prépare les muffins : les ingrédients vont dans un bol et le matériel sur
+      le plateau. Le contenant et le bouton Vérifier sont placés au-dessus de la
+      liste, pour rester à l'écran.
+- [x] Nouveau défi 🍎 Fruit ou légume ? (thématique Les fruits et les légumes,
+      oral et écrit) : huit aliments, deux paniers étiquetés. Il remplace
+      l'ancienne branche `thematique-fruits-legumes`, supprimée.
+- [x] Sur téléphone : toucher seulement, contenant et boutons gardés en haut
+      de l'écran pendant que la page défile.
+- [x] Défis laissés tels quels après revue : Trie les noms, Prépare le panier
+      (Les mots qui relient), Place la fillette, Le bon pluriel, Construis le
+      nombre, La date d'aujourd'hui, Nomme la forme et la couleur, Reconnais le
+      plumage, les défis des lettres et les six jeux.
+- [ ] Valider les quatre illustrations (plateau, sac, canot, bol).
+- [ ] Valider le classement fruit ou légume : il suit la fiche (citrouille avec
+      les fruits, tomate avec les légumes). Les noms des deux catégories n'ont
+      pas d'enregistrement.
+- [ ] Essai sur de vrais appareils (iPad, téléphone, TBI) : les tests ont été
+      faits dans un navigateur simulé.
+
 ### « Derrière le mot » (directement dans `main`, 24 novembre 2026)
 Volet facultatif des fiches : un petit dessin au trait et une courte explication
 sur la provenance du mot. Il enrichit la fiche sans nuire au jeu.

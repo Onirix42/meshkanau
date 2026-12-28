@@ -562,4 +562,5 @@ Ces mots sont dans le lexique de leur thématique et dans la recherche, mais pas
 - **À qui ?** : les nouveaux noms du corps (Umikᵘ, Ushkan, Utip, Upan, Utai, Umikuiapi, Ushkatai, Uishtui) n’y sont pas ajoutés : leurs formes ni- et tshi- ne sont pas attestées dans nos sources.
 - **Jouer avec la langue** : les sept nouvelles thématiques sont offertes dans les six jeux. Les souhaits (expressions) sont exclus de Trouve les paires.
 - **Recherche** et **mode Classe** : les nouvelles thématiques et leurs défis y sont offerts.
+- **Défis à contenant** (branche `defis-ux`, 28 déc. 2026) : dans « Prépare ton sac » et « Prépare le départ », les images se déposent dans un sac d’école et dans un canot dessinés. Le sac d’école et le canot ne sont plus demandés dans les commandes, puisqu’ils servent de contenant. Les illustrations du plateau, du sac, du canot et du bol sont à valider.
 
