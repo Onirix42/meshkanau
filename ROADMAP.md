@@ -652,7 +652,7 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 
 ## Phase 6 — Hors ligne et enregistrements locaux
 
-### Sons de Virginie Michel (branche `sons-virginie`, 28 décembre 2026, à tester)
+### Sons de Virginie Michel (28 décembre 2026, fusionnés dans `main`)
 
 - [x] Vidéo de Virginie Michel lisant son cahier de vocabulaire (11 min 48 s)
       découpée mot par mot : 401 clips.
@@ -673,7 +673,8 @@ en une seule phase, sans attendre la fiche de Virginie. Grille de validation :
 - [ ] Confirmer par écrit l'accord de Virginie pour la publication de sa voix.
 - [ ] Décider si l'on veut la voix de Virginie aussi pour les 175 fiches qui
       gardent leur enregistrement actuel.
-- [ ] Fusionner dans `main` après l'essai d'Eric.
+- [x] Fusionné dans `main` le 28 décembre 2026, à la demande d'Eric (branche
+      `sons-virginie`). La validation à l'oreille reste à faire.
 
 - [ ] Enregistrements de Uashat faits avec Hubert, Virginie ou d'autres
       locuteurs, avec un consentement signé.
