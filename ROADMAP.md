@@ -343,13 +343,18 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
       vidéos (27 déc. 2026, fusionné dans main).
 - [x] Section revue (branche `aitun-tuiles`, 28 déc. 2026, à essayer avant la
       fusion) : l'accueil ne montre plus les 40 mots, mais quatre tuiles, une par
-      catégorie, avec trois images, le nombre de vidéos et le nombre de mots. La
+      catégorie, avec une illustration, le nombre de vidéos et le nombre de mots. La
       section garde la même taille quand des mots s'ajoutent.
 - [x] Dans la fiche ouverte à partir d'une tuile : navigation ‹ mot › avec un menu
       des mots de la catégorie, comme le sélecteur d'illustrations. Le retour à
       l'accueil ramène à la tuile de la catégorie.
-- [ ] Décider si les quatre tuiles gardent leurs trois images de mots ou
-      reçoivent chacune une illustration dessinée, comme les thématiques.
+- [x] Une illustration dessinée par tuile, dans le style des thématiques
+      (28 déc. 2026, `img/themes/aitun_*.webp`) : un grand-père montre le ciel du
+      soir à sa petite-fille; un homme en raquettes tire une tabagane chargée
+      devant la tente; un grand-père montre un collet à lièvre à un garçon; une
+      grand-mère raconte une histoire aux enfants, l'été, devant l'école.
+- [ ] Faire valider les quatre illustrations (personnes, vêtements, tente,
+      tabagane, collet, village) avec les capsules, pour le 4 janv. 2027.
 - [ ] Plus tard : parcourir les capsules par vidéo (une vidéo, les mots qu'elle
       illustre).
 

@@ -131,6 +131,11 @@ d'âge, pas à retirer une vidéo.
 20. **Une vidéo pour plusieurs mots.** Feu, bois de chauffage et écorce; lac et tabagane;
    rivière et chemin : faut-il une amorce différente pour chaque mot ?
 21. **Tishunakan.** Le piège de bois de la vidéo est-il bien un tishunakan ?
+22. **Les illustrations des quatre tuiles.** Elles sont dessinées pour le jeu (aucune photo, aucune
+   image d'une vidéo) : un grand-père montre le ciel du soir à sa petite-fille; un homme en raquettes
+   tire une tabagane chargée devant la tente; un grand-père montre un collet à lièvre à un garçon;
+   une grand-mère raconte une histoire aux enfants, l'été, devant l'école. Les personnes, les
+   vêtements, la tente, la tabagane, le collet et le village sont-ils justes ? Faut-il en refaire une ?
 
 ## Droits
 

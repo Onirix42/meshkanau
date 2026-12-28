@@ -368,25 +368,27 @@ const AI_MOTS = {
    L'accueil montre une tuile par catégorie (aitunAccueilHTML); les mots s'ouvrent ensuite un à un,
    avec une navigation ‹ mot › dans la fiche (aitunNavHTML).
    - ids  : les mots de la catégorie; l'ordre des listes est l'ordre de la navigation.
-   - couv : trois mots dont les images illustrent la tuile (à défaut, les trois premiers mots offerts).
+   - image : illustration de la tuile (640 × 360, dessinée dans le style des tuiles de thématiques).
+   - couv : trois mots dont les images illustrent la tuile quand il n'y a pas d'illustration
+            (à défaut, les trois premiers mots offerts).
    Un mot de AI_MOTS absent de ces listes est ajouté à la fin, dans « Autres mots » : aucun mot relié
    à une capsule n'est oublié. */
 const AI_GROUPES = [
   { nom: 'Le temps et les saisons',
     ids: ['me_groundsnow', 'me_ice', 'me_cold', 'me_wind', 'me_rain', 'me_cloud', 'me_sun', 'me_star', 'ar_branch',
           'me_spring', 'tf_newyear', 'm01', 'm02', 'm04', 'm05'],
-    couv: ['me_groundsnow', 'me_sun', 'me_wind'] },
+    image: 'img/themes/aitun_temps.webp', couv: ['me_groundsnow', 'me_sun', 'me_wind'] },
   { nom: 'Le campement et les déplacements',
     ids: ['ca_tent', 'te_campfire', 'ca_firewood', 'ar_bark', 'ca_snowshoe', 'ca_canoe', 't_toboggan',
           'te_road', 'te_river', 'te_lake'],
-    couv: ['ca_tent', 'ca_snowshoe', 'ca_canoe'] },
+    image: 'img/themes/aitun_campement.webp', couv: ['ca_tent', 'ca_snowshoe', 'ca_canoe'] },
   { nom: 'Les animaux, la chasse et la trappe',
     ids: ['a_caribou', 'a_hare', 'a_marmot', 'a_beaver', 'oi_nishk', 'oi_innineu', 'oi_inniship', 'g_g1_7',
           'ca_snare', 'ca_trap'],
-    couv: ['a_caribou', 'a_hare', 'oi_nishk'] },
+    image: 'img/themes/aitun_animaux.webp', couv: ['a_caribou', 'a_hare', 'oi_nishk'] },
   { nom: 'La famille et la communauté',
     ids: ['fa_grandmother', 'fa_grandchild', 'fa_ggmother', 'bt_school', 'mt_singer'],
-    couv: ['fa_grandmother', 'bt_school', 'mt_singer'] }
+    image: 'img/themes/aitun_famille.webp', couv: ['fa_grandmother', 'bt_school', 'mt_singer'] }
 ];
 
 /* Dessin au trait du bouton (viewBox 0 0 40 40), comme les dessins de « Derrière le mot » : une raquette (asham),
@@ -527,7 +529,8 @@ let AI_NAV = -1;
 
 const aitunNb = (n, un, plusieurs) => n + ' ' + (n > 1 ? plusieurs : un);
 
-/* Tuile d'une catégorie : trois images de ses mots, la raquette avec le nombre de vidéos, le nom et le compte. */
+/* Tuile d'une catégorie : son illustration (ou, à défaut, trois images de ses mots), la raquette avec le nombre
+   de vidéos, le nom et le compte. */
 function aitunCategorie(g, i, ws, videos) {
   const offerts = new Set(ws.map(w => w.id));
   const couv = (g.couv || []).filter(id => offerts.has(id)).map(id => ws.find(w => w.id === id))
@@ -535,7 +538,9 @@ function aitunCategorie(g, i, ws, videos) {
   const compte = aitunNb(videos, 'vidéo', 'vidéos') + ' · ' + aitunNb(ws.length, 'mot', 'mots');
   return '<div class="aicat"><button type="button" class="aicmain" data-aig="' + i + '" onclick="aitunGroupe(' + i + ')" aria-label="'
     + aitunEsc(g.nom) + ' : ' + compte + '">'
-    + '<span class="aicart" style="--k:' + (couv.length || 1) + '">' + couv.map(w => '<img src="' + (w.img || w.simg) + '" alt="" loading="lazy" decoding="async">').join('')
+    + (g.image
+      ? '<span class="aicart aicimg"><img src="' + g.image + '" alt="" width="640" height="360" loading="lazy" decoding="async">'
+      : '<span class="aicart" style="--k:' + (couv.length || 1) + '">' + couv.map(w => '<img src="' + (w.img || w.simg) + '" alt="" loading="lazy" decoding="async">').join(''))
     + '<span class="aitnb" aria-hidden="true">' + aitunPic() + videos + '</span></span>'
     + '<span class="aictxt"><b>' + aitunEsc(g.nom) + '</b><small>' + compte + '</small></span></button></div>';
 }
