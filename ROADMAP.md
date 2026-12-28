@@ -1,6 +1,6 @@
 # Meshkanau : feuille de route
 
-Dernière mise à jour : 1er décembre 2026
+Dernière mise à jour : 28 décembre 2026
 
 Outil web gratuit et non commercial pour apprendre le vocabulaire et les bases
 grammaticales de l'innu-aimun (dialecte de Uashat mak Mani-utenam), en classe
@@ -238,6 +238,28 @@ relient) et de « Trie les noms ». Branche à essayer; pas encore fusionnée.
       pas d'enregistrement.
 - [ ] Essai sur de vrais appareils (iPad, téléphone, TBI) : les tests ont été
       faits dans un navigateur simulé.
+
+### Défi « L'horloge » (branche `defi-horloge`, 28 décembre 2026)
+
+Lire l'heure sur une horloge à aiguilles en revoyant les nombres (thématique Les
+chiffres, `js/horloge.js`).
+
+- [x] Trois étapes de six manches : petite aiguille (heures), grande aiguille
+      (minutes, de 5 en 5), les deux aiguilles. « Règle l'horloge », puis « Lis
+      l'horloge ». Heures en orange, minutes en vert.
+- [x] Oral et écrit. À l'oral, seuls les nombres enregistrés sont demandés.
+- [x] Corrections qui nomment l'erreur : heure suivante lue trop tôt, aiguilles
+      inversées, nombre de l'horloge lu au lieu de compter par 5.
+- [x] Après la correction, forme de l'heure du dictionnaire (1 à 10), midi,
+      minuit, demi-heure. Aucune phrase « heure + minutes » n'est formée.
+- [x] Bouton « Défis » : nombre de défis offerts dans la thématique.
+- [x] À propos, « Utiliser l'appli en classe » : ramené à l'essentiel; le détail
+      de chaque défi reste dans « Comment jouer ? ».
+- [ ] Essai sur iPad et au TBI, puis fusion dans `main`.
+- [ ] Validation : `docs/horloge-validation.md` (dire l'heure avec les minutes,
+      11 et 12 heures, nom de la petite aiguille).
+- [ ] Après validation : faire construire « Nishtutipaikana takuan », puis
+      l'heure avec les minutes.
 
 ### « Derrière le mot » (directement dans `main`, 24 novembre 2026)
 Volet facultatif des fiches : un petit dessin au trait et une courte explication

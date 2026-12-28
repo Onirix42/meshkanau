@@ -108,7 +108,11 @@ const Interface = (() => {
     const actif = menu && offerts.includes(mode);
     B.classList.toggle('active', actif);
     el('defisNom').textContent = actif ? el(mode).textContent.replace(/^\S+\s/, '') : 'Défis';
-    B.title = actif ? 'Défi en cours : ' + el(mode).textContent + '. Toucher pour voir les autres défis.' : 'Voir les défis de cette thématique';
+    /* Le chiffre dit combien de défis sont offerts ici (selon l'oral ou l'écrit, et le mode Classe). */
+    const nd = offerts.length, cb = nd > 1 ? nd + ' défis offerts' : '1 défi offert';
+    if (el('defisNb')) { el('defisNb').textContent = nd; el('defisNb').hidden = !menu; }
+    B.title = actif ? 'Défi en cours : ' + el(mode).textContent + '. ' + cb + ' dans cette thématique.' : 'Voir les défis de cette thématique (' + cb + ')';
+    B.setAttribute('aria-label', actif ? 'Défi en cours : ' + el(mode).textContent.replace(/^\S+\s/, '') + '. ' + cb + '.' : 'Défis : ' + cb);
 
     /* Singulier | Pluriel : dans la barre pour la tuile pluriel, sinon dans les réglages. */
     const nb = el('nbBar');
