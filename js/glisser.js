@@ -107,11 +107,11 @@ const Glisser = (() => {
     ? (muf && (muf.stage === 2 || muf.stage === 3) && !muf.ok ? { pick: muf.pick, tap: mufTap } : null)
     : (mode === 'tray' && tray && !tray.done && tray.step < tray.rounds.length ? { pick: tray.pick, tap: trayTap } : null);
   regle({
-    quand: () => !!plateau(), prise: '#drawing .spot.card[data-id]', cible: '#panel .trayb',
+    quand: () => !!plateau(), prise: '#drawing .spot.card[data-id], #drawing .cttile[data-id]', cible: '.ctdrop',
     depose: t => { const P = plateau(); if (P && !P.pick.includes(t.dataset.id)) P.tap(t.dataset.id); }
   });
   regle({
-    quand: () => !!plateau(), prise: '#panel .trayb .thumbs [data-id]', cible: '#panel .trayb',
+    quand: () => !!plateau(), prise: '.ctdrop .ctitem[data-id]', cible: '.ctdrop',
     depose: () => { }, dehors: t => { const P = plateau(); if (P && P.pick.includes(t.dataset.id)) P.tap(t.dataset.id); }
   });
 
