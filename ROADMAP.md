@@ -239,7 +239,7 @@ relient) et de « Trie les noms ». Branche à essayer; pas encore fusionnée.
 - [ ] Essai sur de vrais appareils (iPad, téléphone, TBI) : les tests ont été
       faits dans un navigateur simulé.
 
-### Défi « L'horloge » (branche `defi-horloge`, 28 décembre 2026)
+### Défi « L'horloge » (28 décembre 2026, fusionné dans `main`)
 
 Lire l'heure sur une horloge à aiguilles en revoyant les nombres (thématique Les
 chiffres, `js/horloge.js`).
@@ -255,7 +255,9 @@ chiffres, `js/horloge.js`).
 - [x] Bouton « Défis » : nombre de défis offerts dans la thématique.
 - [x] À propos, « Utiliser l'appli en classe » : ramené à l'essentiel; le détail
       de chaque défi reste dans « Comment jouer ? ».
-- [ ] Essai sur iPad et au TBI, puis fusion dans `main`.
+- [x] Fusionné dans `main` le 28 décembre 2026, à la demande d'Eric (branche
+      `defi-horloge`).
+- [ ] Essai sur iPad et au TBI.
 - [ ] Validation : `docs/horloge-validation.md` (dire l'heure avec les minutes,
       11 et 12 heures, nom de la petite aiguille).
 - [ ] Après validation : faire construire « Nishtutipaikana takuan », puis

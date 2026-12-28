@@ -1,6 +1,6 @@
 # L'horloge : points à valider
 
-Défi « 🕒 L'horloge » de la thématique Les chiffres (branche `defi-horloge`,
+Défi « 🕒 L'horloge » de la thématique Les chiffres (dans `main` depuis le
 28 déc. 2026, `js/horloge.js`). L'élève revoit les nombres en innu-aimun et apprend
 à lire une horloge à aiguilles. Tout est « à valider » tant que Noëlla Mckenzie,
 Hubert Lessart ou Virginie Michel ne l'ont pas confirmé.
