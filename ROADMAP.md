@@ -341,8 +341,7 @@ au mot. Meshkanau relie ainsi un mot à ce que la communauté a filmé à son su
 - [x] Raccourci vers la section dans le haut de l'accueil, à côté de « Comment
       jouer ? » : bouton vert « Innu-aitun », avec la raquette et le nombre de
       vidéos (27 déc. 2026, fusionné dans main).
-- [x] Section revue (branche `aitun-tuiles`, 28 déc. 2026, à essayer avant la
-      fusion) : l'accueil ne montre plus les 40 mots, mais quatre tuiles, une par
+- [x] Section revue (28 déc. 2026, fusionné dans main) : l'accueil ne montre plus les 40 mots, mais quatre tuiles, une par
       catégorie, avec une illustration, le nombre de vidéos et le nombre de mots. La
       section garde la même taille quand des mots s'ajoutent.
 - [x] Dans la fiche ouverte à partir d'une tuile : navigation ‹ mot › avec un menu
