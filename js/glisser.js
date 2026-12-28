@@ -115,9 +115,10 @@ const Glisser = (() => {
     depose: () => { }, dehors: t => { const P = plateau(); if (P && P.pick.includes(t.dataset.id)) P.tap(t.dataset.id); }
   });
 
-  /* --- Construis le nombre, La date d'aujourd'hui : les mots vont dans la réponse --- */
+  /* --- Construis le nombre, La date d'aujourd'hui, L'horloge : les mots vont dans la réponse --- */
   const phrase = () => mode === 'build' ? (bld && bld.level && !bld.done && bld.step < bld.rounds.length ? bld : null)
-    : mode === 'date' ? (dte && !dte.done && dte.step < dte.rounds.length ? dte : null) : null;
+    : mode === 'date' ? (dte && !dte.done && dte.step < dte.rounds.length ? dte : null)
+    : mode === 'horloge' ? Horloge.phrase() : null;
   regle({
     quand: () => !!phrase(), prise: '#panel .bank .chip[data-t]', cible: '#panel .answer',
     depose: (t, c, e) => { const S = phrase(); if (!S) return; S.pick.splice(rang(c, e), 0, t.dataset.t); S.msg = ''; render(); }
