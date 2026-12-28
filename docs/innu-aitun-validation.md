@@ -157,5 +157,6 @@ contenu. À obtenir par écrit :
 - La section « Innu-aitun · La culture innue », au bas de l'accueil (27 déc. 2026) : les élèves
   la trouvent-ils ? Les quatre groupes sont-ils les bons (le temps et les saisons; le campement
   et les déplacements; les animaux, la chasse et la trappe; la famille et la communauté) ?
-  À l'oral, les tuiles n'ont que l'image : les quatre mois se ressemblent. Faut-il un titre en
-  innu-aimun pour la section et pour chaque groupe ?
+  Depuis la branche `aitun-tuiles` (28 déc. 2026), l'accueil montre une tuile par groupe et les
+  mots se parcourent dans la fiche, avec les flèches ‹ › et un menu. À l'oral, le menu dit
+  seulement « Mot 3 sur 15 ». Faut-il un titre en innu-aimun pour la section et pour chaque groupe ?
